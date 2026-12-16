@@ -7,5 +7,8 @@ docgen/target/
 # Generated manual pages (built from docs-src/ via docgen)
 docs/builder/
 
+# Staged static-site output (GitHub Pages deploy)
+_site/
+
 # OS
 .DS_Store

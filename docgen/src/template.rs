@@ -71,7 +71,7 @@ pub fn render_page_html(
   <meta property="og:title" content="{title_esc} — {section_esc} — Lumina">
   <meta property="og:description" content="{desc_esc}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/assets/og-image.png">
+  <meta property="og:image" content="https://lumina-rs.org/assets/og-image.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {theme_init_html}
   <link rel="stylesheet" href="../../style.css">

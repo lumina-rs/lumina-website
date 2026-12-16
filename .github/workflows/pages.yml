@@ -1,0 +1,118 @@
+# Build and deploy lumina-rs.org to GitHub Pages.
+#
+# Runs automatically on pushes to main once the repository is public (GitHub
+# Pages on private repos requires a paid plan, and skipping while private also
+# avoids burning private-repo Actions minutes). Manual workflow_dispatch works
+# anytime — e.g. to refresh the embedded WASM apps after lumina or
+# lumina-builder updates.
+
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      # Sibling layout: demo/ and builder-app/ reach sibling crates via `../../<repo>`.
+      - uses: actions/checkout@v4
+        with:
+          path: lumina-website
+      - uses: actions/checkout@v4
+        with:
+          repository: lumina-rs/lumina
+          ssh-key: ${{ secrets.LUMINA_DEPLOY_KEY }}
+          path: lumina
+      - uses: actions/checkout@v4
+        with:
+          repository: lumina-rs/lumina-ui
+          ssh-key: ${{ secrets.LUMINA_UI_DEPLOY_KEY }}
+          path: lumina-ui
+      - uses: actions/checkout@v4
+        with:
+          repository: lumina-rs/lumina-builder
+          ssh-key: ${{ secrets.LUMINA_BUILDER_DEPLOY_KEY }}
+          path: lumina-builder
+      - uses: actions/checkout@v4
+        with:
+          repository: lumina-rs/fontdf
+          ssh-key: ${{ secrets.FONTDF_DEPLOY_KEY }}
+          path: fontdf
+      - uses: actions/checkout@v4
+        with:
+          repository: lumina-rs/lumina-devtools
+          ssh-key: ${{ secrets.LUMINA_DEVTOOLS_DEPLOY_KEY }}
+          path: lumina-devtools
+      - uses: actions/checkout@v4
+        with:
+          repository: lumina-rs/cargo-ship
+          ssh-key: ${{ secrets.CARGO_SHIP_DEPLOY_KEY }}
+          path: cargo-ship
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            lumina-website/docgen
+            lumina-website/demo
+            lumina-builder
+          key: pages-wasm32-release
+          cache-on-failure: true
+
+      - name: Install trunk
+        run: |
+          curl -fsSL https://github.com/trunk-rs/trunk/releases/download/v0.21.14/trunk-x86_64-unknown-linux-gnu.tar.gz \
+            | tar -xz -C "$HOME/.cargo/bin" trunk
+
+      - name: Build docs, widget-gallery demo, and Lumina Builder WASM apps
+        run: ./build.sh
+        working-directory: lumina-website
+
+      - name: Stage static site artifact
+        working-directory: lumina-website
+        run: |
+          rm -rf _site
+          mkdir -p _site/demo _site/builder-app
+          cp *.html *.css site.js favicon.svg _site/
+          cp -r assets docs _site/
+          cp -r demo/dist _site/demo/dist
+          cp -r builder-app/dist _site/builder-app/dist
+          touch _site/.nojekyll
+          printf 'lumina-rs.org\n' > _site/CNAME
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: lumina-website/_site
+
+  deploy:
+    needs: build
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
