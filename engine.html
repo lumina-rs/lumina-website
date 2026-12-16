@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engine — Lumina</title>
+  <meta name="description" content="lumina-engine: GPU-accelerated compositor and renderer in safe Rust. Backdrop blur, glass materials, SDF shapes, spring physics, text shaping, and accessibility.">
+  <meta property="og:title" content="Engine — Lumina">
+  <meta property="og:description" content="GPU-accelerated compositor and renderer in safe Rust. Backdrop blur, glass materials, SDF shapes, spring physics, and accessibility.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- chrome:nav active="engine" -->
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </a>
+    <div class="nav-links">
+      <a href="/builder.html">Builder</a>
+      <a href="/engine.html" class="nav-link-active" aria-current="page">Engine</a>
+      <a href="/docs/">Docs</a>
+      <a href="https://github.com/lumina-rs/lumina/tree/main/examples">Examples</a>
+      <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
+    <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
+    <a href="https://github.com/lumina-rs/lumina/tree/main/examples" onclick="closeMobileMenu()">Examples</a>
+    <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
+  </div>
+</nav>
+<!-- /chrome:nav -->
+
+<main id="main">
+
+<!-- ─── HERO ─── -->
+<header class="page-hero engine-hero">
+  <div class="page-hero-tag">lumina-engine &middot; use lumina::</div>
+  <h1>From state to&nbsp;pixel</h1>
+  <p>
+    <code>lumina-engine</code> is a GPU-accelerated compositor and renderer written in safe Rust.
+    It handles layout, text shaping, SDF rendering, backdrop blur, spring-physics animation, and
+    accessibility — so widget toolkits and applications can share one rendering&nbsp;layer.
+  </p>
+  <div class="engine-hero-stats">
+    <div class="engine-stat">
+      <div class="engine-stat-value">50K</div>
+      <div class="engine-stat-label">shapes in a 120Hz frame (instance&nbsp;API)</div>
+    </div>
+    <div class="engine-stat">
+      <div class="engine-stat-value">&lt;8ms</div>
+      <div class="engine-stat-label">input-to-pixel design&nbsp;budget</div>
+    </div>
+    <div class="engine-stat">
+      <div class="engine-stat-value">240Hz</div>
+      <div class="engine-stat-label">physics simulation&nbsp;step</div>
+    </div>
+    <div class="engine-stat">
+      <div class="engine-stat-value">~2 MB</div>
+      <div class="engine-stat-label">engine footprint</div>
+    </div>
+  </div>
+  <p class="platform-note">
+    Latency and frame budgets are architectural targets, not guarantees on every GPU. The 50K figure
+    is the instance API on one desktop GPU in September 2026; the styled <code>Quad</code> API used
+    by <code>ViewTree</code> apps converts visible quads per frame and held 60fps past 30K on the
+    same machine. Measure both on your own hardware:
+    <code>cargo run --release --example benchmark -- 50000 instances</code>
+  </p>
+</header>
+
+<!-- ─── VISUAL EFFECTS ─── -->
+<section class="section section-alt" id="effects">
+  <div class="section-inner">
+    <h2>Compositor-level materials everywhere</h2>
+    <p class="section-lead">
+      Lumina brings backdrop blur, glass materials, optical distortion, and vibrant text into a
+      portable GPU pipeline. As of mid-2026, none of the established Rust toolkits — iced, egui,
+      Slint, or Floem — ships backdrop blur or material effects; Lumina treats them as core
+      primitives. Every image below was rendered directly by&nbsp;Lumina.
+    </p>
+
+    <div class="effects-grid">
+      <div class="effect-card">
+        <div class="effect-visual">
+          <img
+            src="/assets/effect-glass.png"
+            alt="Real Lumina render of a frosted glass panel with multi-pass backdrop blur and rounded corners over warm geometric shapes."
+            width="960"
+            height="540"
+            loading="lazy"
+          >
+          <span class="effect-capture-tag">Rendered by lumina</span>
+        </div>
+        <div class="effect-info">
+          <div>
+            <h3>Backdrop blur &amp; glass materials</h3>
+            <p>
+              Real-time multi-pass Gaussian and Kawase blur with rounded-corner masking and
+              configurable tinting. Includes regular, clear, and frosted material presets for both
+              light and dark schemes, with up to 16 simultaneous blur regions per&nbsp;frame.
+            </p>
+          </div>
+          <code class="effect-api">Material::glass(GlassVariant::Regular, ColorScheme::Dark)</code>
+        </div>
+      </div>
+
+      <div class="effect-card">
+        <div class="effect-visual">
+          <img
+            src="/assets/effect-liquid.png"
+            alt="Real Lumina render of a convex glass lens refracting a geometric grid behind it."
+            width="800"
+            height="450"
+            loading="lazy"
+          >
+          <span class="effect-capture-tag">Rendered by lumina</span>
+        </div>
+        <div class="effect-info">
+          <div>
+            <h3>Optical distortion &amp; refractive glass</h3>
+            <p>
+              Convex and concave lenses, ripple displacement, heat haze, and swirl — computed on
+              the GPU via SDF distortion fields, interactive and&nbsp;animatable.
+            </p>
+          </div>
+          <code class="effect-api">.displacement(DisplacementShape::ConvexLens, 0.15, 0.08, 1.5)</code>
+        </div>
+      </div>
+
+      <div class="effect-card">
+        <div class="effect-visual">
+          <img
+            src="/assets/effect-vibrant.png"
+            alt="Real Lumina render showing vibrant text adapting across light and dark backdrop tones."
+            width="800"
+            height="450"
+            loading="lazy"
+          >
+          <span class="effect-capture-tag">Rendered by lumina</span>
+        </div>
+        <div class="effect-info">
+          <div>
+            <h3>Vibrant text</h3>
+            <p>
+              Text samples and adapts to the luminance behind it in real time so labels remain
+              legible over translucent glass and varying&nbsp;backdrops.
+            </p>
+          </div>
+          <code class="effect-api">TextContent::new("Label").vibrant_auto()</code>
+        </div>
+      </div>
+
+      <div class="effect-card">
+        <div class="effect-visual">
+          <img
+            src="/assets/effect-sdf.png"
+            alt="Real Lumina render of crisp signed-distance-field shapes — rounded square, five-point star, hexagon, and circle — with soft analytical shadows."
+            width="800"
+            height="450"
+            loading="lazy"
+          >
+          <span class="effect-capture-tag">Rendered by lumina</span>
+        </div>
+        <div class="effect-info">
+          <div>
+            <h3>SDF shape rendering</h3>
+            <p>
+              Rounded rectangles, squircles, ellipses, stars, and polygons evaluated analytically
+              in the fragment shader — sharp at any scale with smooth soft shadows and zero
+              shape texture&nbsp;atlases.
+            </p>
+          </div>
+          <code class="effect-api">.shape(Shape::star(5, 0.45))</code>
+        </div>
+      </div>
+
+      <div class="effect-card">
+        <div class="effect-visual">
+          <img
+            src="/assets/effect-spring.png"
+            alt="Real Lumina render showing stepped positions of an interruptible spring trajectory."
+            width="800"
+            height="450"
+            loading="lazy"
+          >
+          <span class="effect-capture-tag">Rendered by lumina</span>
+        </div>
+        <div class="effect-info">
+          <div>
+            <h3>Spring-physics animation</h3>
+            <p>
+              Interruptible damped springs stepped at 240Hz, decoupled from the display refresh
+              loop so motion stays smooth and responsive on 60Hz, 120Hz, and high-refresh&nbsp;displays.
+            </p>
+          </div>
+          <code class="effect-api">Transition::spring(Duration::from_millis(300), 0.25)</code>
+        </div>
+      </div>
+
+      <div class="effect-card">
+        <div class="effect-visual">
+          <img
+            src="/assets/effect-ripple.png"
+            alt="Real Lumina render of concentric GPU interaction ripples expanding across a button surface."
+            width="800"
+            height="450"
+            loading="lazy"
+          >
+          <span class="effect-capture-tag">Rendered by lumina</span>
+        </div>
+        <div class="effect-info">
+          <div>
+            <h3>Interaction feedback</h3>
+            <p>
+              Pointer ripples, cursor-tracking reveal highlights, and procedural surface effects
+              driven directly in shaders without per-frame heap&nbsp;allocations.
+            </p>
+          </div>
+          <code class="effect-api">Style::new().ripple(accent_color)</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ARCHITECTURE ─── -->
+<section class="section" id="architecture">
+  <div class="section-inner section-narrow">
+    <h2>How it works</h2>
+    <p class="section-lead">
+      Lumina is a retained-mode compositor. You describe a tree of views with styles; the engine
+      diffs, lays out, animates, and renders on the&nbsp;GPU.
+    </p>
+    <p class="section-lead" style="margin-top: -24px;">
+      <strong>GPU-only by design:</strong> Lumina targets devices with a modern GPU (Vulkan, Metal,
+      DX12, or WebGPU) rather than maintaining a parallel CPU renderer. If you need software
+      rendering for headless servers, CI without a GPU, or e-ink displays, tools like Vello's CPU
+      backend or egui are a better&nbsp;fit.
+    </p>
+
+    <div class="arch-pipeline">
+      <div class="arch-stage">
+        <div class="arch-stage-label">Your code</div>
+        <div class="arch-stage-detail">View tree + Signals</div>
+      </div>
+      <div class="arch-arrow" aria-hidden="true"></div>
+      <div class="arch-stage">
+        <div class="arch-stage-label">Diff</div>
+        <div class="arch-stage-detail">Only changed nodes rebuild</div>
+      </div>
+      <div class="arch-arrow" aria-hidden="true"></div>
+      <div class="arch-stage">
+        <div class="arch-stage-label">Layout</div>
+        <div class="arch-stage-detail">Taffy flexbox + grid</div>
+      </div>
+      <div class="arch-arrow" aria-hidden="true"></div>
+      <div class="arch-stage">
+        <div class="arch-stage-label">Animate</div>
+        <div class="arch-stage-detail">240Hz spring physics</div>
+      </div>
+      <div class="arch-arrow" aria-hidden="true"></div>
+      <div class="arch-stage">
+        <div class="arch-stage-label">Render</div>
+        <div class="arch-stage-detail">SDF quads &rarr; GPU</div>
+      </div>
+      <div class="arch-arrow" aria-hidden="true"></div>
+      <div class="arch-stage">
+        <div class="arch-stage-label">Composite</div>
+        <div class="arch-stage-detail">Blur &rarr; overlay &rarr; present</div>
+      </div>
+    </div>
+
+    <div class="arch-details">
+      <div class="arch-detail">
+        <strong>Instanced draw calls</strong>
+        <p>Shapes share a single unit-quad pipeline so thousands of rounded rects, ellipses, stars, and polygons batch into minimal GPU dispatches.</p>
+      </div>
+      <div class="arch-detail">
+        <strong>Compact GPU buffers</strong>
+        <p>Instances write straight into the GPU buffer — a 68-byte geometry row per quad plus a 128-byte appearance row shared across matching styles. The styled API adds one conversion step per visible quad in front of that.</p>
+      </div>
+      <div class="arch-detail">
+        <strong>Damage tracking &amp; zero-power idle</strong>
+        <p>Only changed regions re-render, and the occlusion-aware frame pacer sleeps the event loop when nothing is moving or the window is hidden.</p>
+      </div>
+      <div class="arch-detail">
+        <strong>Linear color blending</strong>
+        <p>Compositing runs in linear light rather than gamma-encoded sRGB, avoiding dark halos around soft shadows and blurred edges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TEXT ─── -->
+<section class="section section-alt" id="text">
+  <div class="section-inner section-narrow">
+    <h2>Text that works&nbsp;everywhere</h2>
+    <p class="section-lead">
+      Shaping, fallback, IME, and selection make up most of a real UI. Lumina builds them into
+      the core text pipeline rather than bolting them on&nbsp;later.
+    </p>
+
+    <div class="text-features">
+      <div class="text-feature">
+        <strong>cosmic-text</strong>
+        <p>Pure-Rust text shaping from System76 — Unicode line breaking, bidirectional text, and font fallback chains.</p>
+      </div>
+      <div class="text-feature">
+        <strong>MTSDF glyph atlas</strong>
+        <p>Optional multi-channel signed distance field text (via <code>fontdf</code>) keeps zoomed and animated glyphs sharp without re-rasterizing the glyph atlas.</p>
+      </div>
+      <div class="text-feature">
+        <strong>IME composition</strong>
+        <p>CJK input method composition, preedit underlines, and cursor positioning wired into platform input events.</p>
+      </div>
+      <div class="text-feature">
+        <strong>Rich text editing</strong>
+        <p>Hit-testing, drag selection, double/triple-click, platform-aware keyboard shortcuts, inline styling, and scroll integration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PLATFORMS ─── -->
+<section class="section section-platforms" id="platforms">
+  <div class="section-inner">
+    <h2>One renderer, every GPU&nbsp;target</h2>
+    <p class="section-lead">
+      Your app brings the same scene graph, shaders, and materials to Linux, macOS, Windows, and
+      WebGPU browsers — without per-platform drawing backends.
+    </p>
+
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="platform-name">Vulkan</div>
+        <div class="platform-os">Linux &middot; SteamOS &middot; Windows</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Metal</div>
+        <div class="platform-os">macOS</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">DirectX 12</div>
+        <div class="platform-os">Windows</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">WebGPU</div>
+        <div class="platform-os">Modern browsers</div>
+      </div>
+      <div class="platform-card platform-card-special">
+        <div class="platform-name">DRM/KMS</div>
+        <div class="platform-os">Embedded &middot; kiosks (experimental)</div>
+      </div>
+    </div>
+
+    <p class="platform-note">
+      Visual features are verified with headless pixel assertions and same-run reftests across
+      backends. The DRM/KMS direct-display path builds and passes its tests as of September 2026,
+      and has not yet been verified on physical kiosk hardware.
+    </p>
+  </div>
+</section>
+
+<!-- ─── EXAMPLES (4 categories = 2x2) ─── -->
+<section class="section section-alt" id="examples">
+  <div class="section-inner">
+    <h2>Runnable examples</h2>
+    <p class="section-lead">
+      The <code>lumina</code> repository includes 49 runnable examples covering materials, optical
+      effects, text, accessibility, and performance. Clone the repo and run any of them&nbsp;locally.
+    </p>
+
+    <div class="example-categories">
+      <div class="example-category">
+        <h3>Glass &amp; optical effects</h3>
+        <div class="example-list">
+          <div class="example-item">
+            <code>material_gallery</code>
+            <span>Frosted, clear, and tinted glass materials over layered content</span>
+          </div>
+          <div class="example-item">
+            <code>optical_materials_demo</code>
+            <span>Side-by-side optical presets with live parameter controls</span>
+          </div>
+          <div class="example-item">
+            <code>refractive_glass_demo</code>
+            <span>Interactive lens refraction — drag across the backdrop to inspect distortion</span>
+          </div>
+          <div class="example-item">
+            <code>displacement_demo</code>
+            <span>Convex lens, concave lens, ripple, heat haze, and swirl fields</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-category">
+        <h3>Shapes, motion &amp; surfaces</h3>
+        <div class="example-list">
+          <div class="example-item">
+            <code>shapes_demo</code>
+            <span>Ellipses, stars, hexagons, callouts, and arcs rendered via SDF</span>
+          </div>
+          <div class="example-item">
+            <code>high_refresh_demo</code>
+            <span>240Hz spring physics + 120fps rendering with state interpolation</span>
+          </div>
+          <div class="example-item">
+            <code>ripple_demo</code>
+            <span>GPU-driven pointer ripples and cursor-tracking surface highlights</span>
+          </div>
+          <div class="example-item">
+            <code>benchmark</code>
+            <span>10K–100K animated quads through the styled or instance API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-category">
+        <h3>Applications &amp; text</h3>
+        <div class="example-list">
+          <div class="example-item">
+            <code>starter</code>
+            <span>Small, clean reference app using design tokens and safe defaults</span>
+          </div>
+          <div class="example-item">
+            <code>rich_text_editor_demo</code>
+            <span>Selection, keyboard nav, inline styling, and scroll integration</span>
+          </div>
+          <div class="example-item">
+            <code>vibrant_text_demo</code>
+            <span>Backdrop-adaptive text contrast over changing backgrounds</span>
+          </div>
+          <div class="example-item">
+            <code>music_visualizer</code>
+            <span>Particle visualizer with trails and frosted control panels</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-category">
+        <h3>Platform &amp; accessibility</h3>
+        <div class="example-list">
+          <div class="example-item">
+            <code>a11y_demo</code>
+            <span>AccessKit screen reader integration — VoiceOver, NVDA, Orca</span>
+          </div>
+          <div class="example-item">
+            <code>ime_demo</code>
+            <span>CJK input method composition and preedit handling</span>
+          </div>
+          <div class="example-item">
+            <code>kiosk_demo</code>
+            <span>Direct rendering without a window manager (DRM/KMS)</span>
+          </div>
+          <div class="example-item">
+            <code>render_to_png</code>
+            <span>Headless GPU rendering directly to PNG files</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-cta">
+      <div class="copy-box">
+        <code>git clone https://github.com/lumina-rs/lumina &amp;&amp; cd lumina &amp;&amp; cargo run --example material_gallery</code>
+        <button type="button" class="copy-btn" onclick="copyText('git clone https://github.com/lumina-rs/lumina && cd lumina && cargo run --example material_gallery', this)">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="section section-cta">
+  <div class="section-inner section-narrow">
+    <h2>Build on Lumina</h2>
+    <p class="section-lead">
+      Use <code>lumina-engine</code> directly for custom frameworks and full control, or start with
+      <a href="/docs/getting-started.html"><code>lumina-ui</code></a> for widgets and themes out of the&nbsp;box.
+    </p>
+    <div class="cta-links">
+      <a href="https://github.com/lumina-rs/lumina" class="btn-primary">GitHub</a>
+      <a href="https://docs.rs/lumina-engine" class="btn-secondary">Engine API Docs</a>
+      <a href="/docs/getting-started.html" class="btn-secondary">Getting Started</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- chrome:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </div>
+    <div class="footer-meta">
+      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html">AI built</a> &middot; <a href="/gift.html">Gift</a></p>
+      <p>From state to pixel, the compiler has your&nbsp;back.</p>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+
+<script src="site.js"></script>
+</body>
+</html>

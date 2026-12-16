@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — Lumina</title>
+  <meta name="description" content="Lumina documentation — getting started tutorial, crate overview, quick reference, and API docs for building GPU-accelerated UI in Rust.">
+  <meta property="og:title" content="Documentation — Lumina">
+  <meta property="og:description" content="Guides, quick reference, and API docs for lumina-engine, lumina-ui, and lumina-builder.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="docs-body">
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- chrome:nav active="docs" -->
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </a>
+    <div class="nav-links">
+      <a href="/builder.html">Builder</a>
+      <a href="/engine.html">Engine</a>
+      <a href="/docs/" class="nav-link-active" aria-current="page">Docs</a>
+      <a href="https://github.com/lumina-rs/lumina/tree/main/examples">Examples</a>
+      <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
+    <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
+    <a href="https://github.com/lumina-rs/lumina/tree/main/examples" onclick="closeMobileMenu()">Examples</a>
+    <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
+  </div>
+</nav>
+<!-- /chrome:nav -->
+
+<div class="docs-layout">
+  <div class="docs-mobile-bar">
+    <button type="button" class="docs-sidebar-toggle" aria-expanded="false" aria-controls="docs-sidebar" onclick="toggleDocsSidebar(this)">
+      Docs menu
+    </button>
+  </div>
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation">
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Start Here</div>
+      <a href="/docs/" class="sidebar-link sidebar-active" aria-current="page">Overview</a>
+      <a href="/docs/getting-started.html" class="sidebar-link">Getting Started</a>
+      <a href="/docs/getting-started.html#first-app" class="sidebar-link">Your First App</a>
+      <a href="/docs/getting-started.html#widgets" class="sidebar-link">Adding Widgets</a>
+      <a href="/docs/getting-started.html#state" class="sidebar-link">Reactive State</a>
+      <a href="/docs/getting-started.html#layout" class="sidebar-link">Layout</a>
+      <a href="/docs/getting-started.html#theming" class="sidebar-link">Theming</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Builder Manual</div>
+      <a href="/docs/builder/" class="sidebar-link">Overview &amp; Quickstart</a>
+      <a href="/docs/builder/core-concepts.html" class="sidebar-link">Core Concepts</a>
+      <a href="/docs/builder/screens-and-layout.html" class="sidebar-link">Screens &amp; Layout</a>
+      <a href="/docs/builder/flow-and-navigation.html" class="sidebar-link">Flow &amp; Navigation</a>
+      <a href="/docs/builder/theme-studio.html" class="sidebar-link">Theme Studio</a>
+      <a href="/docs/builder/materials.html" class="sidebar-link">Materials</a>
+      <a href="/docs/builder/distribute.html" class="sidebar-link">Distribute (cargo-ship)</a>
+      <a href="/docs/builder/events-and-reactions.html" class="sidebar-link">Events &amp; Validation</a>
+      <a href="/docs/builder/repeaters-and-states.html" class="sidebar-link">Repeaters &amp; States</a>
+      <a href="/docs/builder/custom-widgets.html" class="sidebar-link">Custom Widgets &amp; Slots</a>
+      <a href="/docs/builder/export-and-codegen.html" class="sidebar-link">Export &amp; Re-Exporting</a>
+      <a href="/docs/builder/project-safety.html" class="sidebar-link">Safety &amp; Shortcuts</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Reference</div>
+      <a href="/builder.html" class="sidebar-link">Lumina Builder</a>
+      <a href="/engine.html" class="sidebar-link">Engine Overview</a>
+      <a href="https://docs.rs/lumina-ui" class="sidebar-link">lumina-ui API (docs.rs)</a>
+      <a href="https://docs.rs/lumina-engine" class="sidebar-link">lumina-engine API (docs.rs)</a>
+      <a href="https://github.com/lumina-rs/lumina/tree/main/examples" class="sidebar-link">Engine Examples</a>
+      <a href="https://github.com/lumina-rs/lumina-ui/tree/main/examples" class="sidebar-link">Widget Examples</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Planned Guides</div>
+      <span class="sidebar-planned">Widget Catalog</span>
+      <span class="sidebar-planned">Views, Styles &amp; Materials</span>
+      <span class="sidebar-planned">Custom Themes (.theme.toml)</span>
+      <span class="sidebar-planned">Accessibility Testing</span>
+      <span class="sidebar-planned">Deploying to WebAssembly</span>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <main id="main" class="docs-main">
+
+    <div class="docs-hero">
+      <div class="docs-hero-tag">Documentation</div>
+      <h1>Learn Lumina</h1>
+      <p>Guides, quick reference, and crate links for building GPU-accelerated desktop and WebGPU interfaces in Rust.</p>
+    </div>
+
+    <!-- Live entry cards (6 working cards = 3x2) -->
+    <div class="docs-cards">
+      <a href="/docs/getting-started.html" class="docs-card docs-card-primary">
+        <div class="docs-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <div class="docs-card-body">
+          <h2>Getting Started</h2>
+          <p>Install the crates, open a window, compose widgets, and wire up reactive state in five minutes.</p>
+        </div>
+        <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
+      </a>
+
+      <a href="/docs/builder/" class="docs-card docs-card-primary">
+        <div class="docs-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="12" x2="21" y2="12"/>
+          </svg>
+        </div>
+        <div class="docs-card-body">
+          <h2>Builder Manual</h2>
+          <p>In-depth 12-chapter guide covering all five workspaces, repeaters, node states, custom widgets, codegen, and <code>cargo-ship</code>.</p>
+        </div>
+        <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
+      </a>
+
+      <a href="/engine.html" class="docs-card">
+        <div class="docs-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
+            <line x1="12" y1="22" x2="12" y2="15.5"/>
+            <polyline points="22 8.5 12 15.5 2 8.5"/>
+          </svg>
+        </div>
+        <div class="docs-card-body">
+          <h2>Engine Overview</h2>
+          <p>How <code>lumina-engine</code> handles backdrop blur, SDF shapes, text shaping, layout, and 240Hz spring physics.</p>
+        </div>
+        <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
+      </a>
+
+      <a href="https://docs.rs/lumina-ui" class="docs-card">
+        <div class="docs-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+        </div>
+        <div class="docs-card-body">
+          <h2>Widget API Docs</h2>
+          <p>Generated rustdoc for every widget, layout helper, theme type, and app-runner option in <code>lumina-ui</code>.</p>
+        </div>
+        <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
+      </a>
+
+      <a href="https://github.com/lumina-rs/lumina-ui/tree/main/examples" class="docs-card">
+        <div class="docs-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+        </div>
+        <div class="docs-card-body">
+          <h2>Runnable Examples</h2>
+          <p>Complete apps you can clone and run locally — widget gallery, glass workshop, forms, menus, and scroll views.</p>
+        </div>
+        <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
+      </a>
+
+      <a href="/try-builder.html" class="docs-card">
+        <div class="docs-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </div>
+        <div class="docs-card-body">
+          <h2>Try Builder in Browser</h2>
+          <p>Launch the full WebGPU build of Lumina Builder directly in your browser and inspect the Taskflow sample.</p>
+        </div>
+        <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
+      </a>
+    </div>
+
+    <!-- Quick reference -->
+    <div class="docs-quickref">
+      <h2>Quick Reference</h2>
+      <div class="quickref-grid">
+        <div class="quickref-block">
+          <div class="quickref-label">Install</div>
+          <pre><code>cargo add lumina-engine lumina-ui</code></pre>
+        </div>
+        <div class="quickref-block">
+          <div class="quickref-label">Run widget gallery</div>
+          <pre><code>cargo run --example widgets_demo</code></pre>
+        </div>
+        <div class="quickref-block">
+          <div class="quickref-label">Run test suite</div>
+          <pre><code>cargo test</code></pre>
+        </div>
+        <div class="quickref-block">
+          <div class="quickref-label">Build for WASM</div>
+          <pre><code>rustup target add wasm32-unknown-unknown
+cargo install trunk
+trunk build --release</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="docs-ecosystem">
+      <h2>Ecosystem Crates</h2>
+      <div class="ecosystem-grid">
+        <div class="ecosystem-card">
+          <div class="ecosystem-name">lumina-engine</div>
+          <p>GPU compositor, SDF renderer, text shaping, layout engine, reactive signals, and AccessKit integration. Imported in Rust as <code>use lumina::</code>.</p>
+          <div class="ecosystem-links">
+            <a href="https://github.com/lumina-rs/lumina">GitHub</a>
+            <a href="https://docs.rs/lumina-engine">docs.rs</a>
+          </div>
+        </div>
+        <div class="ecosystem-card ecosystem-card-accent">
+          <div class="ecosystem-name">lumina-ui</div>
+          <p>Widget toolkit — buttons, inputs, sliders, toggles, menus, overlays, themes, navigation, and app runner.</p>
+          <div class="ecosystem-links">
+            <a href="https://github.com/lumina-rs/lumina-ui">GitHub</a>
+            <a href="https://docs.rs/lumina-ui">docs.rs</a>
+          </div>
+        </div>
+        <div class="ecosystem-card">
+          <div class="ecosystem-name">lumina-builder</div>
+          <p>Visual interface editor built with <code>lumina-ui</code>. Arrange real widgets on a live canvas and export clean Rust source files.</p>
+          <div class="ecosystem-links">
+            <a href="/docs/builder/">Manual</a>
+            <a href="/try-builder.html">Try in browser</a>
+            <a href="/builder.html">Overview</a>
+            <a href="https://github.com/lumina-rs/lumina-builder">GitHub</a>
+          </div>
+        </div>
+        <div class="ecosystem-card">
+          <div class="ecosystem-name">lumina-devtools</div>
+          <p>Live element tree inspector, frame profiler, tracing, and MCP server for inspecting running Lumina apps.</p>
+          <div class="ecosystem-links">
+            <a href="https://github.com/lumina-rs/lumina-devtools">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="docs-planned">
+      <h2>More guides in progress</h2>
+      <div class="planned-note">
+        <strong>Pre-1.0 docs:</strong> Long-form guides for the widget catalog, custom <code>.theme.toml</code> authoring,
+        accessibility testing, and WebAssembly packaging are still being written. Until they land,
+        the crate rustdocs (<a href="https://docs.rs/lumina-ui">lumina-ui</a>,
+        <a href="https://docs.rs/lumina-engine">lumina-engine</a>) and the runnable examples in both
+        repositories are kept up to date with every API change.
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- chrome:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </div>
+    <div class="footer-meta">
+      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html">AI built</a> &middot; <a href="/gift.html">Gift</a></p>
+      <p>From state to pixel, the compiler has your&nbsp;back.</p>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+
+<script src="../site.js"></script>
+</body>
+</html>

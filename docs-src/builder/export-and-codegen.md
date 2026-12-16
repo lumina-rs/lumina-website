@@ -1,0 +1,108 @@
++++
+title = "Exported Crate & Re-Exporting"
+lead = "Understand every file Builder writes to your Cargo crate, how UiState and AppState connect, and how .lumina-export-manifest.json keeps round-trip re-exports safe."
+meta = ["Codegen Reference", "Round-Trip Safety"]
++++
+
+Lumina Builder exports a standard, standalone Cargo crate with zero proprietary runtime dependency — just `lumina-engine` and `lumina-ui`.
+
+## Exported crate layout
+
+Press <kbd>Cmd+Shift+E</kbd> (<kbd>Ctrl+Shift+E</kbd>) (or choose **File → Export**) to generate or update a crate directory:
+
+```text
+my-app/
+├── my-app.lumina                # Design source — saved here on first export of an unsaved project
+├── Cargo.toml                   # User-owned — scaffolded once
+├── index.html                   # User-owned — Trunk web shell, scaffolded once
+├── .gitignore                   # User-owned — scaffolded once (/target, /dist, *.lumina.history/)
+├── .lumina-export-manifest.json # Generated — structural baseline for re-export diffs
+├── assets/                      # Copied project image/SVG assets
+└── src/
+    ├── ui.rs                    # GENERATED — overwritten on every export
+    ├── main.rs                  # GENERATED — overwritten on every export
+    ├── theme.toml               # GENERATED — written when using a custom theme (.toml/.json)
+    ├── app.rs                   # USER-OWNED — scaffolded once, never overwritten
+    └── slots.rs                 # USER-OWNED — scaffolded once when custom slots exist
+```
+
+### Where your `.lumina` file lives & reopening in Builder
+
+Codegen is one-way (`.lumina` → Rust) — Builder cannot reconstruct a visual project from Rust source alone. Keeping your `.lumina` file inside the exported crate root puts both design and implementation in one portable git repository:
+
+- **Unsaved projects (including Taskflow):** The Export modal defaults **Save `<crate-slug>.lumina` in crate folder** to on, writing `<crate-slug>.lumina` alongside `Cargo.toml` with `export.directory = "."`. Exported crates also include `*.lumina.history/` in `.gitignore` so local version-history snapshots stay untracked.
+- **Already-saved projects:** Builder never moves or duplicates an existing `.lumina` file. It remembers `export.directory` as `"."` when co-located with the `.lumina` file, as a relative path when underneath the `.lumina` file's parent folder, or as an absolute path otherwise.
+- **Reopening later:** Use **File → Open…** on the `.lumina` file, **File → Open Folder…** on the exported crate directory (auto-opens a single `.lumina` file or lets you pick if several exist), or pass the file or crate folder path on the command line (`lumina-builder ./my-app`).
+
+### What each file owns
+
+| File | Ownership | Contents |
+|---|---|---|
+| `<crate>.lumina` | **Design source** | Portable JSON project file holding screens, themes, materials, reactions, and `export.directory`. |
+| `src/ui.rs` | **Regenerated** | `enum Screen`, `struct UiState` (control signals & node-state enums), custom `TOKEN_*` constants, `view(&AppState)` (with optional shared App Shell wrapping `NavigationStack`), per-screen builder functions, navigation & overlay wiring, toast/guard wiring. |
+| `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, initial `ThemeContext` installation, app keyboard shortcuts, and `Escape → Back`. |
+| `src/app.rs` | **Yours** | `struct AppState` (holds `nav`, `ui: UiState`, signal-native repeater collections `Signal<Vec<Item>>`, and any domain signals you add), `AppState::new()`, and one `pub fn` handler per named event. |
+| `src/slots.rs` | **Yours** | Custom view functions for manifest-less [Custom Widget Slots](./custom-widgets.md#manifest-less-slots-src-slots-rs). |
+| `Cargo.toml` | **Yours** | Standard Cargo manifest with lean `default-features = false` project-scoped `lumina-ui` features and a size-optimized `[profile.release]` (`opt-level = "z"`, fat LTO, stripped). |
+
+## How `UiState` and `AppState` work together
+
+Interactive inputs you design in Builder (`TextInput`, `TextArea`, `NumberInput`, `Slider`, `Toggle`, `Checkbox`, `Select`, `Tabs`, `RadioGroup`) and [Node States](./repeaters-and-states.md#node-states) automatically get reactive `Signal<T>` fields on `UiState` inside `src/ui.rs`.
+
+`AppState` holds `pub ui: crate::ui::UiState`, so your handlers in `src/app.rs` read or mutate designed controls directly without wiring manual plumbing:
+
+```rust
+use lumina::Signal;
+use lumina_ui::NavPath;
+
+use crate::ui::{Screen, UiState};
+
+#[derive(Clone)]
+pub struct AppState {
+    pub nav: NavPath<Screen>,
+    pub ui: UiState,
+    pub status: Signal<String>,
+}
+
+pub fn save_clicked(state: &AppState) {
+    let filename = state.ui.filename.get();
+    state.status.set(format!("Saved {filename}"));
+    state.nav.push(Screen::Confirmation);
+}
+```
+
+> [!TIP]
+> Give important input widgets explicit **Names** in the Inspector (for example, `filename` or `search_query`). Builder derives `UiState` field names from widget names first, making `state.ui.filename` far clearer than auto-numbered names.
+
+## Safe re-exporting & drift reporting
+
+Whenever you export into an existing crate directory, Builder:
+
+1. Overwrites `src/ui.rs` and `src/main.rs` (plus custom theme file and updated assets).
+2. Preserves `src/app.rs`, `src/slots.rs`, `Cargo.toml`, `index.html`, and `.gitignore` (automatically enabling any newly required `lumina-ui` feature such as `serde`, `svg`, `raster-images`, `overlays`, or `toast` in place if your design adds one, without touching user comments or edits).
+3. Compares the new export against the previous `.lumina-export-manifest.json` and prints a clear **re-export diff report** listing:
+   - **New named events** — exact `pub fn <handler>(&AppState, ...)` signature to add to `src/app.rs`.
+   - **Removed events** — handlers in `src/app.rs` that are now unused.
+   - **Changed start screen** — reminds you if `AppState::new()` still seeds the old initial screen.
+   - **Added / removed / modified Node States** — enum names, `UiState` fields, and variant changes.
+   - **Added / removed custom Slots** — functions to add or retire in `src/slots.rs`.
+   - **Orphaned reactions** — project-level toasts or guards whose trigger event no longer exists.
+
+Because Builder never patches or parses your `src/app.rs`, it can never corrupt comments, formatting, async tasks, or custom types you wrote by hand.
+
+## Pre-export validation & Design Lint warnings
+
+Before writing files, Builder runs structural checks and surfaces any blockers in the Export modal:
+
+- Broken `NavigateTo` or `PresentOverlay` screen references.
+- Duplicate or invalid Rust identifier collisions.
+- Orphaned toast reactions or confirmation guards.
+- Document invariant checks (`crate::validation`).
+
+Active [Design Lint](./screens-and-layout.md#design-lint) findings also appear in the Export modal as a compact **non-blocking** warning bar with a direct **Open Design Lint** shortcut so you can inspect or fix contrast, layout, and accessibility issues before shipping — or export immediately. Exported warnings are recorded in `.lumina-export-manifest.json`.
+
+Any widget metadata configured in the Inspector's **Accessibility** section exports directly as standard `lumina` `View` modifiers (`.role(...)`, `.label(...)`, `.a11y_description(...)`, `.a11y_hidden(true)`, `.focusable(true)`). Design token bindings emit `theme.colors().*`, `Space::*`, `Radius::*`, `theme.shadow_preset(ShadowLevel::*)`, `TextTier::*`, and `TOKEN_*` constants — see [Design Tokens & Reactive Theming](./design-tokens.md#how-tokens-export-to-rust). For automated CI checks, run `lumina-builder audit <project.lumina>` — see [Accessibility & Auditing](./accessibility.md#headless-ci-auditing-lumina-builder-audit).
+
+## Graduating to hand-written Rust
+
+Every line in `src/ui.rs` is formatted with `rustfmt`-clean, idiomatic `lumina-ui` Rust — no macros, no hidden DSL, and no binary runtime assets. If a screen eventually outgrows visual editing, you can stop re-exporting and maintain the crate directly as a normal Rust project with zero lock-in.

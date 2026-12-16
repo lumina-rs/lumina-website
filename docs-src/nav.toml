@@ -1,0 +1,117 @@
+[site]
+section_title = "Builder Manual"
+base_url = "/docs/builder"
+output_dir = "docs/builder"
+breadcrumb_root_label = "Docs"
+breadcrumb_root_href = "/docs/"
+
+[[groups]]
+title = "Start Here"
+default_open = true
+
+[[groups.pages]]
+slug = "index"
+title = "Overview & Quickstart"
+source = "builder/index.md"
+
+[[groups.pages]]
+slug = "core-concepts"
+title = "Core Concepts"
+source = "builder/core-concepts.md"
+
+[[groups]]
+title = "Workspaces"
+default_open = true
+
+[[groups.pages]]
+slug = "screens-and-layout"
+title = "Screens & Layout"
+source = "builder/screens-and-layout.md"
+
+[[groups.pages]]
+slug = "flow-and-navigation"
+title = "Flow & Navigation"
+source = "builder/flow-and-navigation.md"
+
+[[groups.pages]]
+slug = "theme-studio"
+title = "Theme Studio"
+source = "builder/theme-studio.md"
+
+[[groups.pages]]
+slug = "design-tokens"
+title = "Design Tokens"
+source = "builder/design-tokens.md"
+
+[[groups.pages]]
+slug = "materials"
+title = "Materials"
+source = "builder/materials.md"
+
+[[groups.pages]]
+slug = "distribute"
+title = "Distribute (cargo-ship)"
+source = "builder/distribute.md"
+
+[[groups]]
+title = "Dynamic & Interactive UI"
+default_open = true
+
+[[groups.pages]]
+slug = "events-and-reactions"
+title = "Events, Reactions & Validation"
+source = "builder/events-and-reactions.md"
+
+[[groups.pages]]
+slug = "repeaters-and-states"
+title = "Repeaters & Node States"
+source = "builder/repeaters-and-states.md"
+
+[[groups.pages]]
+slug = "custom-widgets"
+title = "Custom Widgets & Slots"
+source = "builder/custom-widgets.md"
+
+[[groups.pages]]
+slug = "accessibility"
+title = "Accessibility & Auditing"
+source = "builder/accessibility.md"
+
+[[groups.pages]]
+slug = "live-connect"
+title = "Live Connect (Runtime Inspector)"
+source = "builder/live-connect.md"
+
+[[groups]]
+title = "Reference"
+default_open = false
+
+[[groups.pages]]
+slug = "export-and-codegen"
+title = "Exported Crate & Re-Exporting"
+source = "builder/export-and-codegen.md"
+
+[[groups.pages]]
+slug = "project-safety"
+title = "Safety, History & Shortcuts"
+source = "builder/project-safety.md"
+
+[[external_links]]
+label = "Docs Overview"
+href = "/docs/"
+
+[[external_links]]
+label = "Getting Started (Rust)"
+href = "/docs/getting-started.html"
+
+[[external_links]]
+label = "Try Builder in Browser"
+href = "/try-builder.html"
+
+[[external_links]]
+label = "lumina-ui API (docs.rs)"
+href = "https://docs.rs/lumina-ui"
+
+[[external_links]]
+label = "lumina-builder GitHub"
+href = "https://github.com/lumina-rs/lumina-builder"

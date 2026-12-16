@@ -1,0 +1,58 @@
++++
+title = "Theme Studio"
+lead = "Shape your app's visual language progressively from macro DNA sliders down to semantic tokens and per-widget overrides, with live WCAG AA contrast health and .theme.toml export."
+meta = ["Workspace 3 of 5", "Theming & Accessibility"]
++++
+
+The **Theme** workspace lets you design and verify your application's entire look without editing raw style maps by hand. Because Builder's own chrome stays in the **Studio** theme, you can inspect light, dark, high-contrast, or experimental app themes without losing legibility in the editor.
+
+## Built-in themes & auto-forking
+
+The left sidebar lists 16 built-in themes covering modern, classic desktop, and WCAG AAA high-contrast baselines:
+
+- **Modern:** `Frosted` (light glass), `Obsidian` (dark vibrancy), `Glass` (dark backdrop blur), `Default` (neutral light), `Ember` (warm dark with amber accent), `Solstice` (deep indigo dark)
+- **Desktop & Classic:** `Windows 11 Light`, `Windows 11 Dark` (Fluent 2 / WinUI 3), `Breeze Light`, `Breeze Dark`, `Aqua`, `Aqua Graphite`, `Vista`, `Vista Graphite`
+- **Accessible AAA (7:1+):** `High Contrast`, `High Contrast Dark`
+
+Built-in themes are read-only starting points. The moment you adjust any control on the right, Builder **auto-forks** a project custom theme (`AppTheme::Custom`) so you can iterate freely without mutating the built-in presets.
+
+### Single vs. Follow OS appearance (`AppearanceMode`)
+
+At the top of the left sidebar, choose how your exported app handles OS light/dark settings:
+
+- **Single:** Pins the app to one chosen theme (and locks the renderer's `ColorScheme` override to match), ignoring the OS light/dark setting.
+- **Follow OS (`Adaptive`):** Pairs a Light theme and a Dark theme (`ThemeContext::new(light, dark)`), switching automatically when the user toggles system appearance (for example, pairing `Windows 11 Light` with `Windows 11 Dark`, or `Frosted` with `Obsidian`).
+
+## Progressive customization: DNA → Tokens → Widgets
+
+The right-hand editor is organized from broadest to finest control. Work left to right and drop into a deeper tab only when a macro control isn't specific enough:
+
+1. **DNA:** Macro sliders that move the whole visual system coherently — primary accent hue, surface polarity, corner radius scale, spacing density, and spring motion feel.
+2. **Tokens:** Direct editing of the semantic color matrix (`background`, `surface`, `primary`, `text`, `text_secondary`, `border`, status colors) and typography/spacing scales. To inspect token consumers across screens, bind custom tokens onto individual widgets, or run single-undo batch edits, see [Design Tokens & Reactive Theming](./design-tokens.md).
+3. **Widgets:** Targeted per-widget overrides (buttons, inputs, panels, tabs, checkboxes, sliders) when one control family needs bespoke treatment beyond token inheritance.
+
+## Verification tools on the center stage
+
+The center viewport provides four live inspection modes:
+
+- **Specimen:** A dense stress-test gallery rendering buttons, inputs, toggles, badges, tables, menus, and alerts simultaneously so you spot contrast or spacing issues immediately.
+- **Current Screen:** Renders your actual active project screen under the edited theme in real time.
+- **Split Diff:** Compare your custom theme against any built-in reference using either an interactive **Curtain wipe** slider or **Side-by-Side** view.
+- **TOML / JSON Drawer:** Inspect or copy the exact serialized `.theme.toml` or `.theme.json` document generated from your edits.
+
+> [!TIP]
+> Toggle **Preview on Builder** to temporarily apply your theme to Builder's own window chrome — an effective way to test long-session eye comfort across dense panels and text inputs.
+
+## WCAG AA Contrast Health & Auto-Fix
+
+A collapsible **Contrast Health** header at the top of the right-hand inspector checks foreground/background token pairs against WCAG AA contrast ratios on every edit.
+
+- Passing pairs report green (`8/8 AA`); any text, muted label, focus ring, or button foreground that drops below WCAG AA is flagged immediately with its measured ratio.
+- Click **Fix** on any failing row (hover for a tooltip explaining which token or widget override will change) to nudge the offending color back above the AA threshold while staying as close as possible to your chosen hue.
+
+## Exporting and sharing custom themes
+
+Custom themes serialize as plain `.theme.toml` or `.theme.json` files (`ThemeFileFormat`). When you export your project:
+
+- Builder writes the custom theme to `src/theme.toml` (or `src/theme.json`) inside the exported crate and loads it in `src/main.rs` before the first frame.
+- You can also import an existing `.theme.toml` / `.theme.json` file from disk on the left sidebar to share one visual system across multiple Lumina apps.

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Builder — Lumina</title>
+  <meta name="description" content="Lumina Builder is a visual interface editor for Rust built with lumina-ui. Design screens, author optical materials, export signal-native Rust, and package native installers via cargo-ship.">
+  <meta property="og:title" content="Lumina Builder — Visual UI Editor for Rust">
+  <meta property="og:description" content="Design screens visually, author optical materials on a live GPU stage, export plain signal-native Rust, and package native apps with cargo-ship.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="builder.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- chrome:nav active="builder" -->
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </a>
+    <div class="nav-links">
+      <a href="/builder.html" class="nav-link-active" aria-current="page">Builder</a>
+      <a href="/engine.html">Engine</a>
+      <a href="/docs/">Docs</a>
+      <a href="https://github.com/lumina-rs/lumina/tree/main/examples">Examples</a>
+      <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
+    <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
+    <a href="https://github.com/lumina-rs/lumina/tree/main/examples" onclick="closeMobileMenu()">Examples</a>
+    <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
+  </div>
+</nav>
+<!-- /chrome:nav -->
+
+<main id="main">
+
+<!-- ─── HERO ─── -->
+<header class="page-hero builder-hero">
+  <div class="page-hero-tag">lumina-builder &middot; Visual UI Editor</div>
+  <h1>Design the real UI.<br>Export <em>plain Rust</em>.</h1>
+  <p>
+    Lumina Builder is a visual interface editor written with <code>lumina-ui</code> itself.
+    Arrange widgets on a live canvas, author optical materials, wire navigation and events,
+    and export readable Rust crates whose logic files are never&nbsp;overwritten.
+  </p>
+  <div class="builder-hero-actions">
+    <a href="/try-builder.html" class="btn-primary">Try Builder in browser</a>
+    <a href="/docs/builder/" class="btn-secondary">Read the Manual</a>
+    <a href="#run" class="btn-secondary">Run locally</a>
+    <a href="https://github.com/lumina-rs/lumina-builder" class="btn-secondary">View on GitHub</a>
+  </div>
+
+  <figure class="builder-figure">
+    <div class="builder-frame">
+      <img
+        src="/assets/builder-preview.png"
+        alt="Lumina Builder Screens workspace showing the Screens list, Layers tree, and Widget Palette on the left, the live Taskflow Dashboard canvas in Obsidian theme in the center, and the HStack Inspector on the right."
+        width="1440"
+        height="860"
+        loading="eager"
+      >
+    </div>
+    <figcaption class="builder-caption">
+      Screenshot of Lumina Builder running natively, editing the built-in Taskflow sample in the Studio palette.
+    </figcaption>
+  </figure>
+</header>
+
+<!-- ─── FIVE WORKSPACES ─── -->
+<section class="section section-alt" id="workspaces">
+  <div class="section-inner">
+    <h2>Five workspaces, one&nbsp;project</h2>
+    <p class="section-lead">
+      Switch between composing screens, mapping navigation flows, tuning themes, authoring optical
+      materials, and packaging native installers — all backed by the same portable JSON project&nbsp;file.
+    </p>
+
+    <div class="workspace-tabs" role="tablist" aria-label="Lumina Builder workspaces">
+      <button type="button" class="workspace-tab" role="tab" id="tab-screens" aria-selected="true" aria-controls="panel-screens" onclick="selectWorkspace('screens')">Screens</button>
+      <button type="button" class="workspace-tab" role="tab" id="tab-flow" aria-selected="false" aria-controls="panel-flow" tabindex="-1" onclick="selectWorkspace('flow')">Flow</button>
+      <button type="button" class="workspace-tab" role="tab" id="tab-theme" aria-selected="false" aria-controls="panel-theme" tabindex="-1" onclick="selectWorkspace('theme')">Theme</button>
+      <button type="button" class="workspace-tab" role="tab" id="tab-materials" aria-selected="false" aria-controls="panel-materials" tabindex="-1" onclick="selectWorkspace('materials')">Materials</button>
+      <button type="button" class="workspace-tab" role="tab" id="tab-distribute" aria-selected="false" aria-controls="panel-distribute" tabindex="-1" onclick="selectWorkspace('distribute')">Distribute</button>
+    </div>
+
+    <!-- Screens -->
+    <div class="workspace-panel active" id="panel-screens" role="tabpanel" aria-labelledby="tab-screens">
+      <div class="workspace-panel-copy">
+        <div>
+          <h3>Live canvas &amp; typed inspector</h3>
+          <p>
+            The center canvas runs the real <code>lumina-ui</code> widget tree under your chosen
+            app theme — Frosted, Obsidian, Breeze, Default, Ember, Solstice, or a custom
+            <code>.theme.toml</code> — while Builder's own panels stay calm in the Studio theme.
+            <a href="/docs/builder/screens-and-layout.html">Read the Screens &amp; Layout guide &rarr;</a>
+          </p>
+        </div>
+        <ul class="workspace-bullets">
+          <li><strong>No mockup layer:</strong> what you arrange on the canvas is rendered by the same engine and theme tokens that ship in your app.</li>
+          <li><strong>Responsive &amp; dynamic:</strong> define Compact/Regular/Expanded overrides, Repeaters, Node States, Validation rules, and Custom Widgets.</li>
+          <li><strong>Live Design Linting &amp; Accessibility Auditing:</strong> flags WCAG AA/AAA contrast, color-blind contrast, touch-target, focus-order, role, and navigation issues with one-click fixes, a Keyboard Navigation Overlay (Shift+T), HTML/PDF/JSON reports, and a headless <code>lumina-builder audit</code> CI command.</li>
+          <li><strong>Live Preview (Cmd+P):</strong> test interactions, transitions, overlays, guards, toasts, and accessibility simulation modes (Screen Reader, Reduced Motion, High Contrast, 200% Text, and GPU Color Vision filters) inside the artboard frame.</li>
+          <li><strong>Live Connect (Runtime Inspector):</strong> attach Builder on desktop to any running <code>lumina-ui</code> app (<code>--features devtools</code>) over WebSocket to inspect its live widget tree, scaled layout wireframe, box model, and accessibility state with bidirectional <code>F12</code> picking. <a href="/docs/builder/live-connect.html">Read the Live Connect guide &rarr;</a></li>
+        </ul>
+      </div>
+      <figure class="builder-figure" style="margin-bottom: 0;">
+        <div class="builder-frame">
+          <img
+            src="/assets/builder-preview.png"
+            alt="Lumina Builder Screens workspace showing the Screens list, Layers tree, Palette, live Taskflow Dashboard canvas with Stats selected, and the right-hand Inspector."
+            width="1440"
+            height="860"
+            loading="lazy"
+          >
+        </div>
+      </figure>
+    </div>
+
+    <!-- Flow -->
+    <div class="workspace-panel" id="panel-flow" role="tabpanel" aria-labelledby="tab-flow">
+      <div class="workspace-panel-copy">
+        <div>
+          <h3>Interactive navigation graph &amp; overlays</h3>
+          <p>
+            See every screen card and directed transition arrow on one pannable graph. Configure
+            <code>Push</code>, <code>Replace</code>, and <code>Reset</code> stack modes, pick
+            per-edge animations, design Modal/Sheet/Drawer/Fullscreen overlay screens, and preview
+            any transition live.
+            <a href="/docs/builder/flow-and-navigation.html">Read the Flow &amp; Navigation guide &rarr;</a>
+          </p>
+        </div>
+        <ul class="workspace-bullets">
+          <li><strong>Zero routing boilerplate:</strong> <code>NavigateTo</code>, <code>NavigateBack</code>, and overlay actions lower directly to <code>state.nav</code>.</li>
+          <li><strong>Broken-link alerts:</strong> dangling arrows highlight in red whenever a target screen is removed.</li>
+          <li><strong>Auto-layout &amp; edge preview:</strong> Reset Layout fans cards cleanly outward from the entry screen, and Preview plays any edge live.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <div class="workspace-panel" id="panel-theme" role="tabpanel" aria-labelledby="tab-theme">
+      <div class="workspace-panel-copy">
+        <div>
+          <h3>Progressive Theme Studio &amp; contrast health</h3>
+          <p>
+            Start from any of 16 built-in themes (including Windows 11 Light/Dark) and customize left to right — macro <strong>DNA</strong>
+            sliders, reactive <strong>Design Tokens</strong>, and targeted <strong>Widget</strong> overrides —
+            while inspecting Specimen galleries, Split Diff wipes, and live WCAG AA contrast ratios.
+            <a href="/docs/builder/theme-studio.html">Read the Theme Studio guide &rarr;</a>
+            &middot;
+            <a href="/docs/builder/design-tokens.html">Design Tokens &rarr;</a>
+          </p>
+        </div>
+        <ul class="workspace-bullets">
+          <li><strong>Single or Follow OS:</strong> pin one theme or pair Light and Dark themes for automatic OS appearance switching.</li>
+          <li><strong>WCAG AA Contrast Health:</strong> flags failing token pairs live and offers one-click Auto-Fix.</li>
+          <li><strong>Portable <code>.theme.toml</code> / <code>.json</code>:</strong> inspect the live serialized drawer and export straight into your crate.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Materials -->
+    <div class="workspace-panel" id="panel-materials" role="tabpanel" aria-labelledby="tab-materials">
+      <div class="workspace-panel-copy">
+        <div>
+          <h3>Optical materials on a live stage</h3>
+          <p>
+            Tune backdrop blur, vibrancy, refractive lens strength, specular highlights, and
+            surface effects interactively on a GPU stage. Save them as named project materials
+            and bind them to any panel or card across your&nbsp;screens.
+            <a href="/docs/builder/materials.html">Read the Materials guide &rarr;</a>
+          </p>
+        </div>
+        <ul class="workspace-bullets">
+          <li><strong>Auto-fork presets:</strong> pick any of 17 presets across five families and tweak a slider — Builder forks it into your project automatically.</li>
+          <li><strong>Reusable by name:</strong> update a named material once and every screen referencing it updates together on re-export.</li>
+          <li><strong>Copy Rust:</strong> emits standard <code>lumina::Material</code> builder calls using the exact same emitter as export.</li>
+        </ul>
+      </div>
+      <figure class="builder-figure" style="margin-bottom: 0;">
+        <div class="builder-frame">
+          <img
+            src="/assets/builder-materials.png"
+            alt="Lumina Builder Materials workspace showing built-in glass, specialty, and functional presets on the left, a live Refractive Glass card over color shapes in the center, and Backdrop Blur, Vibrancy, and Displacement controls on the right."
+            width="1440"
+            height="860"
+            loading="lazy"
+          >
+        </div>
+      </figure>
+    </div>
+
+    <!-- Distribute -->
+    <div class="workspace-panel" id="panel-distribute" role="tabpanel" aria-labelledby="tab-distribute">
+      <div class="workspace-panel-copy">
+        <div>
+          <h3>Native packaging via <code>cargo-ship</code></h3>
+          <p>
+            Turn an exported crate into native desktop installers — <code>.app</code>/<code>.dmg</code>
+            on macOS, <code>.deb</code>/AppImage/pacman on Linux, NSIS/WiX on Windows, and Web/PWA
+            bundles — using the integrated <a href="https://github.com/lumina-rs/cargo-ship"><code>cargo-ship</code></a>
+            pipeline right inside the&nbsp;editor.
+            <a href="/docs/builder/distribute.html">Read the Distribute guide &rarr;</a>
+          </p>
+        </div>
+        <ul class="workspace-bullets">
+          <li><strong>Preflight &amp; Dry Run:</strong> verifies toolchain targets, icons, and bundle metadata before kicking off a release build.</li>
+          <li><strong>Live build stream:</strong> runs on a background thread so the editor stays responsive while compiling and bundling.</li>
+          <li><strong>Secrets stay out of git:</strong> signing passwords and notarization tokens read from <code>SHIP_*</code> environment variables, never stored in project files.</li>
+        </ul>
+      </div>
+      <figure class="builder-figure" style="margin-bottom: 0;">
+        <div class="builder-frame">
+          <img
+            src="/assets/builder-distribute.png"
+            alt="Lumina Builder Distribute workspace showing the Export Crate path, Target Platform status for macOS, Linux, Windows, and WebAssembly, Package Formats, Identity fields, and the cargo-ship Pipeline Preview."
+            width="1440"
+            height="860"
+            loading="lazy"
+          >
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROUND-TRIP EXPORT ─── -->
+<section class="section" id="export">
+  <div class="section-inner">
+    <h2>Signal-native Rust, safe to&nbsp;re-export</h2>
+    <p class="section-lead">
+      Builder generates a standard Cargo crate with a clean wall between generated UI code and
+      your hand-written logic. No message-enum boilerplate, no proprietary runtime, and no merge
+      conflicts when you revisit a&nbsp;design.
+    </p>
+
+    <div class="export-layout">
+      <div class="file-tree-card">
+        <div class="code-card-header">Exported crate layout</div>
+        <div class="file-tree-list">
+          <div class="file-row">
+            <div class="file-row-head">
+              <code>src/ui.rs</code>
+              <span class="file-badge file-badge-gen">regenerated</span>
+            </div>
+            <p><code>Screen</code> enum, <code>UiState</code> control bindings, and <code>view(&amp;AppState)</code> widget trees.</p>
+          </div>
+          <div class="file-row">
+            <div class="file-row-head">
+              <code>src/main.rs</code>
+              <span class="file-badge file-badge-gen">regenerated</span>
+            </div>
+            <p>Window setup, chosen theme, Escape-to-back shortcut, and <code>lumina_ui::app</code> entry point.</p>
+          </div>
+          <div class="file-row">
+            <div class="file-row-head">
+              <code>src/app.rs</code>
+              <span class="file-badge file-badge-yours">yours</span>
+            </div>
+            <p><code>AppState</code> fields and one plain Rust handler per named event. Scaffolded once and never overwritten.</p>
+          </div>
+          <div class="file-row">
+            <div class="file-row-head">
+              <code>Cargo.toml</code>
+              <span class="file-badge file-badge-yours">yours</span>
+            </div>
+            <p>Standard Cargo manifest referencing <code>lumina-engine</code> and <code>lumina-ui</code>; add any crates you need.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="export-code-stack">
+        <div class="code-card">
+          <div class="code-card-header">src/ui.rs &middot; regenerated on every export</div>
+          <pre><code><span class="kw">pub fn</span> <span class="fn">view</span>(state: &amp;AppState) -&gt; View {
+    vstack([
+        label(<span class="str">"New Document"</span>).title().build(),
+        text_input(&amp;state.ui.filename).build(),
+        hstack([
+            button(<span class="str">"Settings"</span>).variant(ButtonVariant::Ghost).build().on_click({
+                <span class="kw">let</span> nav = state.nav.clone();
+                <span class="kw">move</span> || nav.push(Screen::Settings)
+            }),
+            button(<span class="str">"Save"</span>).variant(ButtonVariant::Primary).build().on_click({
+                <span class="kw">let</span> state = state.clone();
+                <span class="kw">move</span> || <span class="kw">crate</span>::app::save_clicked(&amp;state)
+            }),
+        ]).gap(Space::Sm).build(),
+    ]).gap(Space::Md).build()
+}</code></pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-header">src/app.rs &middot; scaffolded once, never overwritten</div>
+          <pre><code><span class="kw">pub fn</span> <span class="fn">save_clicked</span>(state: &amp;AppState) {
+    <span class="kw">let</span> name = state.ui.filename.get();
+    state.status.set(<span class="fn">format!</span>(<span class="str">"Saved {name}"</span>));
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="drift-note">
+      <strong>Safe iteration:</strong> Your <code>.lumina</code> design file can live right beside
+      <code>Cargo.toml</code> (saved there automatically on first export of an unsaved project), so
+      one repository holds both design and code — reopen the folder in Builder anytime. When you
+      add or remove a named event and re-export, Builder regenerates <code>ui.rs</code> and reports
+      exactly which handlers are new or unused in <code>app.rs</code> — without ever modifying your
+      existing code. Because the exported Rust is idiomatic <code>lumina-ui</code>, you can also
+      graduate to hand-editing whenever you want.
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES (6 cards = 3x2) ─── -->
+<section class="section section-alt" id="features">
+  <div class="section-inner">
+    <h2>Built for day-to-day&nbsp;work</h2>
+    <p class="section-lead">
+      Builder is also our flagship proof of <code>lumina-ui</code> — every panel, tree view,
+      inspector field, and dialog is built with the same widgets it&nbsp;exports.
+    </p>
+
+    <div class="properties-grid">
+      <div class="property">
+        <div class="property-title">Dogfooded in <code>lumina-ui</code></div>
+        <p>Written in pure safe Rust (<code>unsafe_code = "forbid"</code>) directly on <code>lumina-engine</code> and <code>lumina-ui</code>. Pain points in the editor become fixes in the toolkit.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Git-friendly JSON projects</div>
+        <p>Screens, layout trees, materials, and metadata save as clean JSON files, paired with full undo/redo and local version-history snapshots.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Live multi-theme preview</div>
+        <p>Inspect your UI under Frosted, Obsidian, Glass, Windows 11 Light/Dark, Breeze Light/Dark, Default, Ember, Solstice, High Contrast, Aqua, Vista, or custom <code>.theme.toml</code> files.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">The Studio design system</div>
+        <p>Builder's own chrome uses warm stone neutrals and a quiet amber accent designed for dense inspectors and long editing sessions in light or dark mode.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Built-in accessibility auditing</div>
+        <p>Author semantic roles and labels with live screen reader previews, visualize Tab order on the canvas, simulate color vision and low-vision modes on the GPU, and gate WCAG AA/AAA regressions in CI. <a href="/docs/builder/accessibility.html">Read the Accessibility guide &rarr;</a></p>
+      </div>
+      <div class="property">
+        <div class="property-title">Desktop native &amp; WebGPU</div>
+        <p>Runs natively on Metal, Vulkan, and DX12 with integrated <code>cargo-ship</code> packaging, and compiles to WebAssembly/WebGPU for browser previews.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RUN IT ─── -->
+<section class="section section-cta" id="run">
+  <div class="section-inner">
+    <h2>Try Lumina Builder</h2>
+    <p class="section-lead">
+      Use the full Builder directly in any WebGPU-capable browser, or clone it alongside sibling
+      checkouts of <code>lumina</code> and <code>lumina-ui</code> to run natively with local file
+      saving, version history, and <code>cargo-ship</code>&nbsp;packaging.
+    </p>
+    <div class="cta-command builder-run-command">
+      <div class="copy-box">
+        <code>git clone https://github.com/lumina-rs/lumina-builder &amp;&amp; cd lumina-builder &amp;&amp; cargo run</code>
+        <button type="button" class="copy-btn" onclick="copyText('git clone https://github.com/lumina-rs/lumina-builder && cd lumina-builder && cargo run', this)">Copy</button>
+      </div>
+    </div>
+    <div class="cta-links">
+      <a href="/try-builder.html" class="btn-primary">Try in browser</a>
+      <a href="/docs/builder/" class="btn-secondary">Builder Manual</a>
+      <a href="https://github.com/lumina-rs/lumina-builder" class="btn-secondary">GitHub</a>
+      <a href="/docs/getting-started.html" class="btn-secondary">Getting Started</a>
+      <a href="/engine.html" class="btn-secondary">Engine Overview</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- chrome:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </div>
+    <div class="footer-meta">
+      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html">AI built</a> &middot; <a href="/gift.html">Gift</a></p>
+      <p>From state to pixel, the compiler has your&nbsp;back.</p>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+
+<script src="site.js"></script>
+<script>
+const WORKSPACES = ['screens', 'flow', 'theme', 'materials', 'distribute'];
+function selectWorkspace(id) {
+  WORKSPACES.forEach(function(name) {
+    const tab = document.getElementById('tab-' + name);
+    const panel = document.getElementById('panel-' + name);
+    const active = name === id;
+    if (tab) {
+      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+    }
+    if (panel) {
+      panel.classList.toggle('active', active);
+    }
+  });
+}
+
+document.querySelectorAll('.workspace-tab').forEach(function(tab, idx) {
+  tab.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : WORKSPACES.length - 1)) % WORKSPACES.length;
+      const nextId = WORKSPACES[nextIdx];
+      selectWorkspace(nextId);
+      const nextTab = document.getElementById('tab-' + nextId);
+      if (nextTab) nextTab.focus();
+    }
+  });
+});
+</script>
+</body>
+</html>

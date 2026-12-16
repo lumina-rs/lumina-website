@@ -1,0 +1,13 @@
+[build]
+target = "index.html"
+dist = "dist"
+# Must match the serving path relative to the website root
+public_url = "/builder-app/dist/"
+
+[watch]
+watch = ["index.html", "../../lumina-builder/src"]
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 8091
+open = false

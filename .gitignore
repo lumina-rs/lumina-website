@@ -1,0 +1,11 @@
+# Rust/WASM build artifacts
+demo/target/
+demo/dist/
+builder-app/dist/
+docgen/target/
+
+# Generated manual pages (built from docs-src/ via docgen)
+docs/builder/
+
+# OS
+.DS_Store

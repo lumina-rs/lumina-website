@@ -1,0 +1,13 @@
+[build]
+target = "index.html"
+dist = "dist"
+# Must match the serving path relative to the website root
+public_url = "/demo/dist/"
+
+[watch]
+watch = ["src", "index.html"]
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 8090
+open = false

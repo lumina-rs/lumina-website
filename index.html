@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina — GPU-Accelerated UI for Rust</title>
+  <meta name="description" content="GPU-accelerated, cross-platform UI compositor, widget toolkit, and visual builder for Rust. Small native binaries, real accessibility, and consistent visual effects across desktop and web.">
+  <meta name="keywords" content="rust gui, rust ui, rust widget toolkit, native ui, gpu compositor, cross-platform, wgpu, accessibility">
+  <meta property="og:title" content="Lumina — GPU-Accelerated UI for Rust">
+  <meta property="og:description" content="GPU-accelerated compositor, widget toolkit, and visual builder for Rust. Desktop, WebGPU, and real accessibility out of the box.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/assets/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ─── NAV ─── -->
+<!-- chrome:nav active="home" -->
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="logo" aria-current="page">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </a>
+    <div class="nav-links">
+      <a href="/builder.html">Builder</a>
+      <a href="/engine.html">Engine</a>
+      <a href="/docs/">Docs</a>
+      <a href="https://github.com/lumina-rs/lumina/tree/main/examples">Examples</a>
+      <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
+    <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
+    <a href="https://github.com/lumina-rs/lumina/tree/main/examples" onclick="closeMobileMenu()">Examples</a>
+    <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
+  </div>
+</nav>
+<!-- /chrome:nav -->
+
+<main id="main">
+
+<!-- ─── HERO ─── -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Open-source Rust UI ecosystem</div>
+    <h1>GPU-accelerated UI<br>for <em>Rust</em>.</h1>
+    <p class="hero-sub">
+      Lumina is a compositor, widget toolkit, and visual builder written in safe Rust.
+      Build desktop and WebGPU apps with small native binaries, built-in accessibility,
+      and compositor-level materials from one&nbsp;codebase.
+    </p>
+    <div class="hero-actions">
+      <a href="/docs/getting-started.html" class="btn-primary">Get started</a>
+      <a href="/engine.html" class="btn-secondary">Explore the engine</a>
+    </div>
+    <p class="hero-note">
+      MIT / Apache-2.0 &middot; Vulkan, Metal, DX12 &amp; WebGPU &middot; Pre-1.0
+    </p>
+  </div>
+
+  <!-- Live widget gallery — real Lumina UI compiled to WASM -->
+  <div class="hero-demo">
+    <div class="demo-surface demo-surface-live" id="hero-demo-canvas">
+      <iframe
+        id="hero-demo-iframe"
+        src="demo/dist/index.html"
+        data-theme-iframe="lumina-demo-ready"
+        title="Interactive Lumina UI widget gallery compiled to WebAssembly"
+        loading="eager"
+      ></iframe>
+      <div class="demo-badge" id="hero-demo-badge">Live WASM &middot; WebGPU</div>
+    </div>
+    <p class="hero-demo-caption">
+      Interactive <code>lumina-ui</code> widgets running in your browser via WebAssembly &amp; WebGPU.
+    </p>
+  </div>
+</header>
+
+<!-- ─── ECOSYSTEM OVERVIEW ─── -->
+<section class="section section-alt" id="ecosystem">
+  <div class="section-inner">
+    <h2>Three layers, use what you&nbsp;need</h2>
+    <p class="section-lead">
+      Lumina is split into focused crates so you can adopt the full widget toolkit,
+      design visually in Builder, or build your own framework directly on the rendering&nbsp;engine.
+    </p>
+
+    <div class="ecosystem-cards">
+      <div class="eco-card">
+        <div class="eco-card-role">Compositor &amp; Renderer</div>
+        <h3>lumina-engine</h3>
+        <p>
+          GPU compositor, SDF shapes, text shaping via <code>cosmic-text</code>, flexbox/grid
+          layout via <code>taffy</code>, backdrop blur, glass materials, spring physics, and
+          AccessKit integration. Imported in code as <code>use lumina::</code>.
+        </p>
+        <a href="/engine.html" class="eco-card-link">Explore the engine &rarr;</a>
+      </div>
+
+      <div class="eco-card">
+        <div class="eco-card-role">Widget Toolkit</div>
+        <h3>lumina-ui</h3>
+        <p>
+          Ready-to-use widgets — buttons, text inputs, sliders, toggles, menus, overlays,
+          dialogs — paired with built-in light, dark, high-contrast, and custom
+          <code>.theme.toml</code> themes.
+        </p>
+        <a href="/docs/getting-started.html" class="eco-card-link">Read getting started &rarr;</a>
+      </div>
+
+      <div class="eco-card">
+        <div class="eco-card-role">Visual Editor</div>
+        <h3>lumina-builder</h3>
+        <p>
+          A visual application builder written in <code>lumina-ui</code> itself. Arrange real
+          widgets on a live canvas, tune properties and themes, and export clean Rust code
+          that keeps your hand-written logic&nbsp;separate.
+        </p>
+        <a href="/builder.html" class="eco-card-link">Explore Lumina Builder &rarr;</a>
+      </div>
+    </div>
+
+    <div class="tradeoff-note">
+      <strong>Where Lumina fits:</strong> Web technologies and wrappers like Electron or Tauri are
+      a great fit when you already have a web app or web team. Lumina is for projects that want a
+      single native binary talking directly to the GPU — no embedded browser runtime, smaller memory
+      footprint, and consistent blur, glass, and motion across macOS, Windows, Linux, and&nbsp;WebGPU.
+    </div>
+  </div>
+</section>
+
+<!-- ─── CODE ─── -->
+<section class="section" id="code">
+  <div class="section-inner">
+    <h2>Plain Rust, no&nbsp;DSL</h2>
+    <p class="section-lead">
+      No template language and no proc-macro compile overhead. Widgets are ordinary functions
+      that return a <code>View</code>, and reactive state lives in <code>Signal&lt;T&gt;</code>.
+    </p>
+
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-header">A minimal app</div>
+        <pre><code><span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="kw">fn</span> <span class="fn">main</span>() -&gt; <span class="fn">Result</span>&lt;(), lumina_ui::AppRunError&gt; {
+    lumina_ui::app(<span class="str">"My App"</span>)
+        .size(<span class="num">800</span>, <span class="num">600</span>)
+        .build(|_cx| {
+            button(<span class="str">"Hello, Lumina!"</span>)
+                .variant(ButtonVariant::Primary)
+                .build()
+                .on_click(|| println!(<span class="str">"Clicked!"</span>))
+        })
+        .run()
+}</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-header">Reactive state</div>
+        <pre><code><span class="kw">use</span> lumina::Signal;
+<span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="kw">let</span> count = Signal::new(<span class="num">0i32</span>);
+
+vstack([
+    label(&amp;<span class="fn">format!</span>(<span class="str">"Count: {}"</span>, count.get())).title().build(),
+    hstack([
+        button(<span class="str">"-"</span>).build().on_click({
+            <span class="kw">let</span> count = count.clone();
+            <span class="kw">move</span> || count.update(|n| *n -= <span class="num">1</span>)
+        }),
+        button(<span class="str">"+"</span>).variant(ButtonVariant::Primary).build().on_click({
+            <span class="kw">let</span> count = count.clone();
+            <span class="kw">move</span> || count.update(|n| *n += <span class="num">1</span>)
+        }),
+    ]).gap(Space::Sm).build(),
+]).gap(Space::Md).build()</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-header">Theming as data</div>
+        <pre><code><span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="cm">// Set a light/dark theme pair for the app</span>
+ThemeContext::set_current(ThemeContext::new(
+    FrostedTheme::new(),
+    ObsidianTheme::new(),
+));
+
+<span class="cm">// Or load a custom theme from TOML (`serde` feature)</span>
+<span class="kw">let</span> theme = CustomTheme::from_file(<span class="str">"studio.theme.toml"</span>)?;</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-header">Accessibility out of the box</div>
+        <pre><code><span class="kw">use</span> lumina::Signal;
+<span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="cm">// Widgets ship with AccessKit roles, labels,</span>
+<span class="cm">// focus rings, and keyboard navigation by default.</span>
+<span class="kw">let</span> volume = Signal::new(<span class="num">75.0_f32</span>);
+
+<span class="kw">let</span> control = slider(&amp;volume)
+    .range(<span class="num">0.0</span>, <span class="num">100.0</span>)
+    .build()
+    .label(<span class="str">"Volume"</span>);</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BUILDER ─── -->
+<section class="section section-alt" id="builder">
+  <div class="section-inner">
+    <h2>Design visually. Export clean&nbsp;Rust.</h2>
+    <p class="section-lead">
+      Lumina Builder is a visual interface editor built with <code>lumina-ui</code>. Arrange
+      widgets on a live canvas, adjust properties and themes in the inspector, and export
+      standard Rust source files. The canvas renders the actual Lumina view&nbsp;tree.
+    </p>
+
+    <figure class="builder-figure">
+      <div class="builder-frame">
+        <img
+          src="/assets/builder-preview.png"
+          alt="Lumina Builder Screens workspace showing the Screens list, Layers tree, and Widget Palette on the left, the live Taskflow Dashboard canvas in Obsidian theme in the center, and the HStack Inspector on the right."
+          width="1440"
+          height="860"
+          loading="lazy"
+        >
+      </div>
+      <figcaption class="builder-caption">
+        Screenshot of Lumina Builder running natively, editing the built-in Taskflow sample in the Studio palette.
+      </figcaption>
+    </figure>
+
+    <div class="builder-workflow">
+      <div class="builder-step">
+        <div class="builder-step-num">1</div>
+        <div class="builder-step-body">
+          <strong>Design</strong>
+          <p>Place widgets from the palette, adjust spacing and properties in the inspector, and preview themes live.</p>
+        </div>
+      </div>
+      <div class="builder-step">
+        <div class="builder-step-num">2</div>
+        <div class="builder-step-body">
+          <strong>Name interactions</strong>
+          <p>Give a button an event name like <code>SaveClicked</code>, or point it directly at another screen for navigation.</p>
+        </div>
+      </div>
+      <div class="builder-step">
+        <div class="builder-step-num">3</div>
+        <div class="builder-step-body">
+          <strong>Export</strong>
+          <p>Builder regenerates <code>ui.rs</code> and <code>main.rs</code> on every export, and scaffolds <code>app.rs</code> once without overwriting it.</p>
+        </div>
+      </div>
+      <div class="builder-step">
+        <div class="builder-step-num">4</div>
+        <div class="builder-step-body">
+          <strong>Wire logic</strong>
+          <p>Fill in plain handler functions in <code>app.rs</code> that update <code>Signal</code> values on <code>AppState</code>; the view rebuilds reactively.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="builder-export-preview">
+      <div class="code-card">
+        <div class="code-card-header">ui.rs &middot; regenerated on export</div>
+        <pre><code><span class="cm">// Generated from the design — re-export freely</span>
+<span class="kw">pub fn</span> <span class="fn">view</span>(state: &amp;AppState) -&gt; View {
+    vstack([
+        label(<span class="str">"New Document"</span>).title().build(),
+        text_input(&amp;state.ui.filename).build(),
+        hstack([
+            button(<span class="str">"Cancel"</span>).variant(ButtonVariant::Ghost).build(),
+            button(<span class="str">"Save"</span>).variant(ButtonVariant::Primary).build().on_click({
+                <span class="kw">let</span> state = state.clone();
+                <span class="kw">move</span> || <span class="kw">crate</span>::app::save_clicked(&amp;state)
+            }),
+        ]).gap(Space::Sm).build(),
+    ]).gap(Space::Md).build()
+}</code></pre>
+      </div>
+      <div class="code-card">
+        <div class="code-card-header">app.rs &middot; yours</div>
+        <pre><code><span class="cm">// Scaffolded once — re-exporting never touches your code</span>
+<span class="kw">pub fn</span> <span class="fn">save_clicked</span>(state: &amp;AppState) {
+    <span class="kw">let</span> name = state.ui.filename.get();
+    state.status.set(<span class="fn">format!</span>(<span class="str">"Saved {name}"</span>));
+}</code></pre>
+      </div>
+    </div>
+
+    <p class="builder-coda">
+      Visual layout stays in <code>ui.rs</code> and application behavior stays in <code>app.rs</code>,
+      so designers and programmers can iterate on the same app without stepping on each other's&nbsp;edits.
+      <a href="/try-builder.html">Try Builder in your browser &rarr;</a> &middot;
+      <a href="/builder.html">Explore all three workspaces &rarr;</a>
+    </p>
+  </div>
+</section>
+
+<!-- ─── PROPERTIES (6 cards = 3x2) ─── -->
+<section class="section" id="properties">
+  <div class="section-inner">
+    <h2>What's built in</h2>
+    <p class="section-lead">
+      Foundational pieces handled in the toolkit and engine so every app doesn't have to wire them up from&nbsp;scratch.
+    </p>
+
+    <div class="properties-grid">
+      <div class="property">
+        <div class="property-title">Dual-licensed MIT / Apache-2.0</div>
+        <p>Permissively licensed with no commercial tier or single-vendor gatekeeping. Use it for personal tools, open-source projects, or commercial products.</p>
+      </div>
+      <div class="property">
+        <div class="property-title"><code>unsafe_code = "forbid"</code></div>
+        <p>Both <code>lumina-engine</code> and <code>lumina-ui</code> forbid <code>unsafe</code> at the crate level — enforced by the compiler across every target.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Cross-platform GPU pipeline</div>
+        <p>macOS, Windows, Linux, and WebAssembly via <code>wgpu</code> (Metal, DX12, Vulkan, WebGPU), plus an experimental DRM/KMS backend for embedded displays.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Accessible by default</div>
+        <p>Widgets carry AccessKit roles, labels, focus rings, and keyboard navigation so screen readers like VoiceOver, NVDA, and Orca work out of the box.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Text shaping, IME &amp; i18n</div>
+        <p>Pure-Rust shaping via <code>cosmic-text</code> with Unicode line breaking, font fallback, rich text editing, and CJK IME composition.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Spring motion &amp; zero-power idle</div>
+        <p>Interruptible spring animations simulated at 240Hz, paired with an occlusion-aware frame pacer that draws zero frames when the UI is idle or hidden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECURITY (4 cards = 2x2) ─── -->
+<section class="section section-alt" id="security">
+  <div class="section-inner section-narrow">
+    <h2>Smaller surface, simpler&nbsp;security</h2>
+    <p class="section-lead">
+      Shipping a focused Rust binary instead of a bundled browser engine leaves out whole
+      categories of web-runtime complexity and maintenance.
+    </p>
+
+    <div class="security-grid">
+      <div class="security-item security-gone">
+        <div class="security-label">No browser attack surface</div>
+        <p>With no HTML parser, JavaScript runtime, or cookies in the app, browser-engine vulnerability classes like XSS, DOM clobbering, and prototype pollution aren't part of the stack.</p>
+      </div>
+      <div class="security-item security-gone">
+        <div class="security-label">No embedded Chromium CVEs</div>
+        <p>Keeping a bundled browser patched is an ongoing operational cost. A Lumina app tracks only its Rust crate dependencies and the host OS graphics stack.</p>
+      </div>
+      <div class="security-item security-rust">
+        <div class="security-label">Memory safety &amp; auditing</div>
+        <p><code>unsafe_code = "forbid"</code> across core crates, zero C dependencies in core, bounded GPU buffers, and CI checks against RustSec via <code>cargo-deny</code> and <code>cargo-audit</code>.</p>
+      </div>
+      <div class="security-item security-honest">
+        <div class="security-label">What still matters</div>
+        <p>Application logic bugs, network protocols, supply-chain dependencies, and GPU drivers still require normal care. Lumina shrinks the UI runtime surface; it doesn't replace good security engineering.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STACK & ECOSYSTEM PEERS ─── -->
+<section class="section" id="community">
+  <div class="section-inner section-narrow">
+    <h2>The stack &amp; our&nbsp;neighbors</h2>
+    <p class="section-lead">
+      Lumina is built on crates from the broader Rust ecosystem and sits alongside several
+      active UI toolkits, each making different trade-offs.
+    </p>
+
+    <div class="stack-diagram">
+      <div class="stack-layer stack-you">
+        <div class="stack-label">Your Application</div>
+        <div class="stack-detail">Hand-written Rust, or visual designs exported from Lumina Builder</div>
+      </div>
+      <div class="stack-layer stack-ui">
+        <div class="stack-label">lumina-ui</div>
+        <div class="stack-detail">Widgets, layouts, themes, navigation, overlays</div>
+      </div>
+      <a href="/engine.html" class="stack-layer stack-engine stack-layer-link">
+        <div class="stack-label">lumina-engine <span style="font-weight:400; color:var(--text-muted);">(use lumina::)</span></div>
+        <div class="stack-detail">GPU compositor, SDF renderer, text, layout, signals, accessibility</div>
+        <div class="stack-link-hint">Explore the engine &rarr;</div>
+      </a>
+      <div class="stack-layer stack-gpu">
+        <div class="stack-label">wgpu &amp; winit</div>
+        <div class="stack-detail">Vulkan &middot; Metal &middot; DX12 &middot; WebGPU</div>
+      </div>
+    </div>
+
+    <div class="shoulders-grid">
+      <div class="shoulder"><strong>egui</strong> is one of the fastest paths from idea to working tool — immediate mode at its most&nbsp;productive.</div>
+      <div class="shoulder"><strong>iced</strong> pairs the Elm architecture with clean APIs and ships time-travel debugging Lumina doesn't have&nbsp;yet.</div>
+      <div class="shoulder"><strong>Slint</strong> brings declarative UI from desktops down to microcontrollers, with live-preview hot&nbsp;reload.</div>
+      <div class="shoulder"><strong>Floem</strong> drives the Lapce editor with fine-grained reactivity and a browser-style&nbsp;inspector.</div>
+      <div class="shoulder"><strong>GPUI</strong> powers Zed — proving Rust can carry a flagship high-refresh desktop&nbsp;application.</div>
+      <div class="shoulder"><strong>Vello</strong>, Xilem, and the Linebender crates push GPU and CPU vector rendering&nbsp;forward.</div>
+      <div class="shoulder"><strong>Tauri</strong> makes cross-platform desktop apps approachable for millions of web&nbsp;developers.</div>
+      <div class="shoulder"><strong>AccessKit</strong> makes cross-platform accessibility possible across Rust UI — Lumina depends on&nbsp;it.</div>
+    </div>
+
+    <p class="community-close">
+      Where does Lumina focus? Treating compositor-level visuals — backdrop blur, glass
+      materials, per-region optical effects, and 240Hz spring physics — as shared rendering
+      infrastructure on every GPU platform. If egui, iced, Slint, or Tauri fits your project
+      better, use them. Reach for Lumina when you want a GPU compositor and widget toolkit
+      built around those visual primitives from day&nbsp;one.
+    </p>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="section section-cta">
+  <div class="section-inner section-narrow">
+    <h2>Try it out</h2>
+    <p class="section-lead">
+      Add the crates to a Rust project or clone the repo to run the examples on your own&nbsp;machine.
+    </p>
+    <div class="cta-command">
+      <div class="copy-box">
+        <code>cargo add lumina-engine lumina-ui</code>
+        <button type="button" class="copy-btn" onclick="copyText('cargo add lumina-engine lumina-ui', this)">Copy</button>
+      </div>
+    </div>
+    <div class="cta-links">
+      <a href="/docs/getting-started.html" class="btn-primary">Getting Started</a>
+      <a href="/engine.html" class="btn-secondary">Engine Overview</a>
+      <a href="https://github.com/lumina-rs/lumina" class="btn-secondary">GitHub</a>
+      <a href="https://github.com/lumina-rs/lumina/tree/main/examples" class="btn-secondary">Examples</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<!-- chrome:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </div>
+    <div class="footer-meta">
+      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html">AI built</a> &middot; <a href="/gift.html">Gift</a></p>
+      <p>From state to pixel, the compiler has your&nbsp;back.</p>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+
+<script src="site.js"></script>
+<script>
+window.addEventListener('message', function(e) {
+  if (e.data && e.data.type === 'lumina-demo-fallback') {
+    var badge = document.getElementById('hero-demo-badge');
+    if (badge) badge.textContent = 'Captured frame · WebGPU unavailable';
+  }
+});
+</script>
+</body>
+</html>

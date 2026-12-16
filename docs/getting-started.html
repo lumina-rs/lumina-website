@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started — Lumina</title>
+  <meta name="description" content="Install lumina-engine and lumina-ui, open a GPU-accelerated window, add widgets, and wire up reactive signals in five minutes.">
+  <meta property="og:title" content="Getting Started — Lumina">
+  <meta property="og:description" content="Install lumina-engine and lumina-ui, create a window, add widgets, and wire up reactive state.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="docs-body">
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- chrome:nav active="docs-section" -->
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </a>
+    <div class="nav-links">
+      <a href="/builder.html">Builder</a>
+      <a href="/engine.html">Engine</a>
+      <a href="/docs/" class="nav-link-active">Docs</a>
+      <a href="https://github.com/lumina-rs/lumina/tree/main/examples">Examples</a>
+      <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
+    <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
+    <a href="https://github.com/lumina-rs/lumina/tree/main/examples" onclick="closeMobileMenu()">Examples</a>
+    <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
+  </div>
+</nav>
+<!-- /chrome:nav -->
+
+<div class="docs-layout">
+  <div class="docs-mobile-bar">
+    <button type="button" class="docs-sidebar-toggle" aria-expanded="false" aria-controls="docs-sidebar" onclick="toggleDocsSidebar(this)">
+      On this page
+    </button>
+  </div>
+
+  <aside class="docs-sidebar" id="docs-sidebar" aria-label="Getting started">
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Getting Started</div>
+      <a href="#prerequisites" class="sidebar-link" onclick="closeDocsSidebar()">Prerequisites</a>
+      <a href="#install" class="sidebar-link" onclick="closeDocsSidebar()">Installation</a>
+      <a href="#first-app" class="sidebar-link" onclick="closeDocsSidebar()">Your First App</a>
+      <a href="#widgets" class="sidebar-link" onclick="closeDocsSidebar()">Adding Widgets</a>
+      <a href="#state" class="sidebar-link" onclick="closeDocsSidebar()">Reactive State</a>
+      <a href="#layout" class="sidebar-link" onclick="closeDocsSidebar()">Layout</a>
+      <a href="#theming" class="sidebar-link" onclick="closeDocsSidebar()">Theming</a>
+      <a href="#release-builds" class="sidebar-link" onclick="closeDocsSidebar()">Release Builds</a>
+      <a href="#next" class="sidebar-link" onclick="closeDocsSidebar()">Next Steps</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Also see</div>
+      <a href="/docs/" class="sidebar-link">Docs Overview</a>
+      <a href="/docs/builder/" class="sidebar-link">Builder Manual</a>
+      <a href="/builder.html" class="sidebar-link">Lumina Builder</a>
+      <a href="/engine.html" class="sidebar-link">Engine Overview</a>
+      <a href="https://docs.rs/lumina-ui" class="sidebar-link">lumina-ui API</a>
+      <a href="https://docs.rs/lumina-engine" class="sidebar-link">lumina-engine API</a>
+      <a href="https://github.com/lumina-rs/lumina-ui/tree/main/examples" class="sidebar-link">Widget Examples</a>
+    </div>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <article class="docs-article">
+
+      <div class="article-header">
+        <div class="article-breadcrumb"><a href="/docs/">Docs</a> / Getting Started</div>
+        <h1>Getting Started</h1>
+        <p class="article-lead">
+          Install the crates, open a window, compose interactive widgets, and connect reactive state.
+        </p>
+        <div class="article-meta">
+          <span>~5 min read</span>
+          <span>Rust 1.94+</span>
+          <span>macOS / Windows / Linux / WebGPU</span>
+        </div>
+      </div>
+
+      <!-- ─── Prerequisites ─── -->
+      <section id="prerequisites">
+        <h2>Prerequisites</h2>
+        <p>You need a current Rust toolchain. If you don't have one installed yet:</p>
+        <pre class="code-block"><code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code></pre>
+        <p>
+          Lumina requires <strong>Rust 1.94 or later</strong> and a GPU supporting Vulkan, Metal,
+          DirectX 12, or WebGPU.
+        </p>
+      </section>
+
+      <!-- ─── Installation ─── -->
+      <section id="install">
+        <h2>Installation</h2>
+        <p>Create a new binary project and add the crates:</p>
+        <pre class="code-block"><code>cargo new my-app
+<span class="kw">cd</span> my-app
+cargo add lumina-engine lumina-ui</code></pre>
+
+        <p>
+          Note that the engine publishes on crates.io as <code>lumina-engine</code> while its
+          library name is <code>lumina</code>, so your code imports <code>use lumina::...</code>
+          and <code>use lumina_ui::...</code>. Everything compiles from Rust source via Cargo —
+          no C++ toolchains or system UI libraries required.
+        </p>
+
+        <div class="callout callout-info">
+          <div class="callout-title">Feature flags</div>
+          <p>
+            Default features include overlays, toasts, accessibility, SVG icons, common raster
+            images (PNG, JPEG, WebP), bundled Inter fonts (WOFF2), clipboard, and the app runner.
+            Enable extra formats, native file dialogs, or custom themes as needed:
+          </p>
+          <pre><code># Enable CustomTheme::from_file / TOML serialization, file dialogs, or extra image codecs
+lumina-ui = { version = "0.1", features = ["serde", "file-dialogs", "raster-images-extra"] }
+
+# Lean embedded profile (DRM/KMS + text)
+lumina-ui = { version = "0.1", default-features = false, features = ["embedded"] }</code></pre>
+        </div>
+      </section>
+
+      <!-- ─── First App ─── -->
+      <section id="first-app">
+        <h2>Your First App</h2>
+        <p>Replace <code>src/main.rs</code> with:</p>
+
+        <pre class="code-block"><code><span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="kw">fn</span> <span class="fn">main</span>() -&gt; <span class="fn">Result</span>&lt;(), lumina_ui::AppRunError&gt; {
+    lumina_ui::app(<span class="str">"My First App"</span>)
+        .size(<span class="num">800</span>, <span class="num">600</span>)
+        .build(|_cx| {
+            button(<span class="str">"Hello, Lumina!"</span>)
+                .variant(ButtonVariant::Primary)
+                .build()
+                .on_click(|| println!(<span class="str">"Clicked!"</span>))
+        })
+        .run()
+}</code></pre>
+
+        <pre class="code-block"><code>cargo run</code></pre>
+
+        <p>
+          A window opens with a styled primary button. Hover and press animations run on spring
+          physics, and the button already exposes an AccessKit role, label, focus ring, and
+          keyboard activation out of the box.
+        </p>
+
+        <div class="callout callout-note">
+          <div class="callout-title">What just happened?</div>
+          <p>
+            <code>lumina_ui::app</code> opened a <code>winit</code> window, initialized the
+            <code>wgpu</code> renderer, wired up AccessKit, and started the event loop. Your
+            <code>build</code> closure returned a <code>View</code> — a lightweight description
+            of the interface — which Lumina diffs and lays out via Taffy whenever state changes.
+          </p>
+        </div>
+      </section>
+
+      <!-- ─── Adding Widgets ─── -->
+      <section id="widgets">
+        <h2>Adding Widgets</h2>
+        <p>
+          Widgets are ordinary functions that return a <code>View</code>. Call the constructor,
+          chain configuration methods, and finish with <code>.build()</code>. Spacing comes from
+          the <code>Space</code> token scale so layouts stay consistent across themes.
+        </p>
+
+        <pre class="code-block"><code><span class="kw">use</span> lumina::{Signal, View};
+<span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="kw">fn</span> <span class="fn">settings_panel</span>(
+    wifi: &amp;Signal&lt;<span class="kw">bool</span>&gt;,
+    notifications: &amp;Signal&lt;<span class="kw">bool</span>&gt;,
+    volume: &amp;Signal&lt;<span class="kw">f32</span>&gt;,
+) -&gt; View {
+    vstack([
+        label(<span class="str">"Settings"</span>).title().build(),
+        toggle(wifi, <span class="str">"Wi-Fi"</span>).build(),
+        toggle(notifications, <span class="str">"Notifications"</span>).build(),
+        label(<span class="str">"Volume"</span>).caption().build(),
+        slider(volume).range(<span class="num">0.0</span>, <span class="num">100.0</span>).build().label(<span class="str">"Volume"</span>),
+    ])
+    .gap(Space::Md)
+    .padding(Space::Xl)
+    .build()
+}</code></pre>
+
+        <p>Every widget follows this pattern — plain Rust functions and structs, no macros or DSL.</p>
+
+        <div class="widget-grid">
+          <div class="widget-preview">
+            <code>button("Label")</code>
+            <span class="widget-tag">Primary, Secondary, Ghost, Danger</span>
+          </div>
+          <div class="widget-preview">
+            <code>toggle(&amp;signal, "Label")</code>
+            <span class="widget-tag">On/off switch with spring animation</span>
+          </div>
+          <div class="widget-preview">
+            <code>slider(&amp;signal)</code>
+            <span class="widget-tag">Draggable value track with keyboard support</span>
+          </div>
+          <div class="widget-preview">
+            <code>checkbox(&amp;signal, "Label")</code>
+            <span class="widget-tag">Checkmark with hover, focus, and press states</span>
+          </div>
+          <div class="widget-preview">
+            <code>select(&amp;options, &amp;selected, &amp;open)</code>
+            <span class="widget-tag">Dropdown with overlay menu</span>
+          </div>
+          <div class="widget-preview">
+            <code>tabs(&amp;labels, &amp;active)</code>
+            <span class="widget-tag">Tab bar with active indicator</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Reactive State ─── -->
+      <section id="state">
+        <h2>Reactive State</h2>
+        <p>
+          UI state lives in <code>Signal&lt;T&gt;</code> — a lightweight, reference-counted
+          reactive container (<code>Rc&lt;RefCell&lt;..&gt;&gt;</code>) owned on the UI thread.
+          Cloning a signal is cheap, so passing handles into click closures is straightforward.
+        </p>
+
+        <pre class="code-block"><code><span class="kw">use</span> lumina::Signal;
+<span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="kw">let</span> count = Signal::new(<span class="num">0i32</span>);
+
+<span class="cm">// Read and subscribe to changes</span>
+<span class="kw">let</span> current = count.get();
+
+<span class="cm">// Replace or update in place (triggers UI rebuild)</span>
+count.set(<span class="num">42</span>);
+count.update(|n| *n += <span class="num">1</span>);
+
+<span class="cm">// Clone cheaply to move into event closures</span>
+<span class="kw">let</span> inc = button(<span class="str">"Increment"</span>)
+    .variant(ButtonVariant::Primary)
+    .build()
+    .on_click({
+        <span class="kw">let</span> count = count.clone();
+        <span class="kw">move</span> || count.update(|n| *n += <span class="num">1</span>)
+    });</code></pre>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Background threads &amp; untracked reads</div>
+          <p>
+            Because <code>Signal&lt;T&gt;</code> is single-threaded by design, send results from
+            worker threads back to the UI thread using <code>cx.main_thread_sender()</code>
+            (<code>MainThreadSender</code>). Inside event handlers or manual rebuild paths where
+            you don't want to register a dependency, call <code>get_untracked()</code> instead of
+            <code>get()</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ─── Layout ─── -->
+      <section id="layout">
+        <h2>Layout</h2>
+        <p>
+          Lumina uses flexbox and grid layout via <a href="https://github.com/DioxusLabs/taffy">Taffy</a>.
+          The <code>vstack</code> and <code>hstack</code> helpers handle most screens cleanly:
+        </p>
+
+        <pre class="code-block"><code><span class="kw">use</span> lumina::{AlignItems, FlexDirection, JustifyContent, Space, Style, View};
+<span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="cm">// Vertical stack with design-token gap and padding</span>
+<span class="kw">let</span> column = vstack([widget_a, widget_b, widget_c])
+    .gap(Space::Md)
+    .padding(Space::Xl)
+    .build();
+
+<span class="cm">// Horizontal stack with a flexible spacer</span>
+<span class="kw">let</span> bar = hstack([title, spacer().into(), close_button])
+    .gap(Space::Sm)
+    .build();
+
+<span class="cm">// Full Style control when you need it</span>
+<span class="kw">let</span> custom = View::new()
+    .style(
+        Style::new()
+            .flex_direction(FlexDirection::Row)
+            .align(AlignItems::Center)
+            .justify(JustifyContent::SpaceBetween)
+            .padding(Space::Lg)
+            .gap(Space::Sm),
+    )
+    .children(vec![left, right]);</code></pre>
+      </section>
+
+      <!-- ─── Theming ─── -->
+      <section id="theming">
+        <h2>Theming</h2>
+        <p>
+          Widgets read their styling from the active <code>ThemeContext</code>, which holds a
+          light/dark pair and automatically follows the OS appearance. Built-in themes include:
+        </p>
+
+        <div class="theme-cards">
+          <div class="theme-card" style="--theme-bg: #f6f6f9; --theme-accent: #2563eb;">
+            <div class="theme-swatch"></div>
+            <div class="theme-name">Frosted</div>
+            <div class="theme-desc">Light theme with translucent glass surfaces</div>
+          </div>
+          <div class="theme-card" style="--theme-bg: #1c1d24; --theme-accent: #6c8cff;">
+            <div class="theme-swatch"></div>
+            <div class="theme-name">Obsidian</div>
+            <div class="theme-desc">Dark theme with depth and vibrancy</div>
+          </div>
+          <div class="theme-card" style="--theme-bg: #eff0f1; --theme-accent: #3daee9;">
+            <div class="theme-swatch"></div>
+            <div class="theme-name">Breeze</div>
+            <div class="theme-desc">Clean flat desktop controls (light &amp; dark)</div>
+          </div>
+          <div class="theme-card" style="--theme-bg: #f1f0ee; --theme-accent: #d4a43b;">
+            <div class="theme-swatch"></div>
+            <div class="theme-name">Default &amp; Custom</div>
+            <div class="theme-desc">Accessible baseline plus <code>.theme.toml</code> files</div>
+          </div>
+        </div>
+
+        <p>Set a theme pair or load a custom theme from disk:</p>
+        <pre class="code-block"><code><span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="cm">// Switch the active light/dark pair</span>
+ThemeContext::set_current(ThemeContext::new(
+    FrostedTheme::new(),
+    ObsidianTheme::new(),
+));
+
+<span class="cm">// Or load a custom theme from TOML (requires the `serde` feature)</span>
+<span class="kw">let</span> custom = CustomTheme::from_file(<span class="str">"my-theme.theme.toml"</span>)?;
+ThemeContext::set_current(ThemeContext::new(custom.clone(), custom));</code></pre>
+
+        <p>
+          Themes are plain data — colors, spacing tokens, corner radii, and spring parameters — so
+          you can version or share them as <code>.theme.toml</code> files.
+        </p>
+      </section>
+
+      <!-- ─── Release Builds ─── -->
+      <section id="release-builds">
+        <h2>Release Builds</h2>
+        <p>
+          Cargo ignores <code>[profile.release]</code> inside dependency crates, so add this block
+          to your application's <code>Cargo.toml</code> before distributing a binary. Because Lumina
+          renders on the GPU, optimizing Rust code for size with <code>opt-level = "z"</code> cuts
+          native binary size nearly in half with negligible frame-time impact:
+        </p>
+
+        <pre class="code-block"><code><span class="kw">[profile.release]</span>
+opt-level = <span class="str">"z"</span>
+lto = <span class="str">"fat"</span>
+codegen-units = <span class="num">1</span>
+panic = <span class="str">"abort"</span>
+strip = <span class="str">"symbols"</span></code></pre>
+
+        <p>
+          For text-only apps that don't need SVG icons, raster image decoders, or bundled fonts,
+          set <code>default-features = false</code> on both crates and opt into only what you use
+          (Lumina Builder does this automatically when exporting):
+        </p>
+
+        <pre class="code-block"><code><span class="kw">[dependencies]</span>
+lumina = { package = <span class="str">"lumina-engine"</span>, version = <span class="str">"0.1"</span>, default-features = <span class="kw">false</span> }
+lumina-ui = { version = <span class="str">"0.1"</span>, default-features = <span class="kw">false</span>, features = [
+  <span class="str">"a11y"</span>, <span class="str">"app-runner"</span>, <span class="str">"clipboard"</span>, <span class="str">"default-fonts"</span>, <span class="str">"overlays"</span>, <span class="str">"toast"</span>,
+] }</code></pre>
+      </section>
+
+      <!-- ─── Next Steps ─── -->
+      <section id="next">
+        <h2>Next Steps</h2>
+        <div class="next-grid">
+          <a href="/engine.html" class="next-card">
+            <h3>Engine Overview</h3>
+            <p>See how backdrop blur, SDF shapes, text shaping, and 240Hz springs work under the hood.</p>
+          </a>
+          <a href="https://docs.rs/lumina-ui" class="next-card">
+            <h3>lumina-ui API Docs</h3>
+            <p>Browse every widget, layout helper, theme token, and app-runner option on docs.rs.</p>
+          </a>
+          <a href="https://github.com/lumina-rs/lumina-ui/tree/main/examples" class="next-card">
+            <h3>Widget Examples</h3>
+            <p>Run <code>widgets_demo</code>, <code>glass_workshop</code>, <code>form_demo</code>, and more locally.</p>
+          </a>
+          <a href="https://github.com/lumina-rs/lumina/tree/main/examples" class="next-card">
+            <h3>Engine Examples</h3>
+            <p>Explore 49 runnable examples covering glass materials, optical refraction, text, and a11y.</p>
+          </a>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+
+<!-- chrome:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </div>
+    <div class="footer-meta">
+      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html">AI built</a> &middot; <a href="/gift.html">Gift</a></p>
+      <p>From state to pixel, the compiler has your&nbsp;back.</p>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+
+<script src="../site.js"></script>
+</body>
+</html>

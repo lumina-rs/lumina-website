@@ -1,0 +1,81 @@
++++
+title = "Distribute (cargo-ship)"
+lead = "Export your crate, run host preflight checks, compile release binaries, and package native desktop installers or Web/PWA bundles without leaving Builder."
+meta = ["Workspace 5 of 5", "cargo-ship", "Desktop & Web"]
++++
+
+The **Distribute** workspace integrates [`cargo-ship`](https://github.com/lumina-rs/cargo-ship) directly as a Rust library. Instead of hand-authoring a `Ship.toml` or wiring packaging scripts per OS, Builder synthesizes a `ShipConfig` from your project metadata, runs preflight checks, compiles in release mode on a background thread, and bundles distributable artifacts.
+
+![Lumina Builder Distribute workspace showing export path, target platforms, package formats, app identity, and pipeline preview](/assets/builder-distribute.png "Configuring release targets and previewing the cargo-ship pipeline in Distribute.")
+
+> [!NOTE]
+> Native compilation and bundling require the desktop build of Lumina Builder. In the browser version, use **File → Export** to download or inspect generated Rust files, or run `trunk build --release` locally for web deployment.
+
+## Left pane: Export, targets, and app identity
+
+1. **Export Crate directory:** Point to the target Cargo crate folder. Before invoking `cargo-ship`, Builder regenerates `src/ui.rs` and `src/main.rs` (leaving `src/app.rs` and `Cargo.toml` untouched), co-locates `<crate-slug>.lumina` into the crate folder if the project hasn't been saved yet (and no file with that name exists there), and reads back the live `[[bin]]` / `[package]` name and version from `Cargo.toml` so manual edits to your manifest never cause a "binary not found" failure.
+2. **Target Platform & Package Formats:**
+   - **macOS:** `.app` application bundle, `.dmg` disk image.
+   - **Linux:** `.deb`, `AppImage`, `pacman` package (with Freedesktop desktop entry category picker: `Utility`, `Development`, `Graphics`, `Office`, `AudioVideo`, `Network`, `Education`, `Game`, `Science`, `System`).
+   - **Windows:** NSIS installer, WiX `.msi` installer.
+   - **Web / PWA:** WebAssembly + WebGPU bundle via `trunk` with optional Progressive Web App manifest metadata.
+3. **App Identity:** Display name, semantic version, reverse-DNS bundle identifier (defaults to `com.example.<crate-slug>`), and app icon asset.
+
+## Right pane: Preflight, Dry Run, Ship, and artifacts
+
+- **Preflight checks:** Verifies installed Rust targets, required OS packaging tools, icon assets, and bundle metadata before kicking off a release build.
+- **Dry Run Pipeline Preview:** Inspect every compile, bundle, sign, and package stage `cargo-ship` will execute before running it.
+- **Ship / Cancel:** Runs the pipeline off the UI thread so the editor stays responsive while streaming live progress and compiler/bundler logs.
+- **Outputs:** Completed installers appear in the **Artifacts** list with one-click **Copy Path** and **Reveal in File Manager**.
+
+## Code signing & `SHIP_*` environment variables
+
+Signing secrets, certificates, and notarization passwords are **never** written to `.lumina` project files or `Cargo.toml`. Non-secret metadata (like an Apple ID email or public certificate thumbprint) can live in project settings, while credentials come strictly from environment variables (or your OS keychain).
+
+### macOS signing & notarization
+
+| Environment Variable | Purpose |
+|---|---|
+| `SHIP_MACOS_SIGNING_IDENTITY` | Developer ID Application signing identity in Keychain (overrides project setting). |
+| `SHIP_APPLE_ID` | Apple ID email used for `notarytool` submission. |
+| `SHIP_APPLE_TEAM_ID` | 10-character Apple Developer Team ID. |
+| `SHIP_APPLE_PASSWORD` | App-specific password for notarization (env-only, never stored in project files). |
+
+### Windows Authenticode signing
+
+| Environment Variable | Purpose |
+|---|---|
+| `SHIP_WINDOWS_CERTIFICATE_PATH` | Path to a `.pfx` / `.p12` code-signing certificate. |
+| `SHIP_WINDOWS_CERTIFICATE_PASSWORD` | Password unlocking `SHIP_WINDOWS_CERTIFICATE_PATH` (env-only). |
+| `SHIP_WINDOWS_CERTIFICATE_THUMBPRINT` | SHA-1 / SHA-256 thumbprint for a certificate in the Windows certificate store. |
+| `SHIP_WINDOWS_TIMESTAMP_URL` | RFC 3161 timestamp server URL. |
+| `SHIP_WINDOWS_SIGN_COMMAND` | Custom signing command override (e.g., for cloud KMS / Azure Trusted Signing). |
+
+Example launch with macOS signing credentials in your shell:
+
+```bash
+export SHIP_MACOS_SIGNING_IDENTITY="Developer ID Application: Example Co (TEAMID1234)"
+export SHIP_APPLE_ID="release@example.com"
+export SHIP_APPLE_TEAM_ID="TEAMID1234"
+export SHIP_APPLE_PASSWORD="xxxx-xxxx-xxxx-xxxx"
+cargo run --manifest-path /path/to/lumina-builder/Cargo.toml
+```
+
+### Pipeline hook variables
+
+If your `cargo-ship` configuration defines pre/post build hooks, `cargo-ship` exports standard context variables into hook scripts:
+
+| Variable | Stage Available | Value |
+|---|---|---|
+| `SHIP_PACKAGE_NAME` | Always | Package name from config. |
+| `SHIP_BINARY_NAME` | Always | Compiled binary name. |
+| `SHIP_VERSION` | Always | Package version string. |
+| `SHIP_PLATFORM` | Always | `macos`, `windows`, `linux`, or `web`. |
+| `SHIP_PROFILE` | Always | Build profile (`release` or `debug`). |
+| `SHIP_TARGET_TRIPLE` | Post-compile | Rust target triple built. |
+| `SHIP_BINARY_PATH` | Post-compile | Path to compiled binary. |
+| `SHIP_BUNDLE_PATH` | Post-bundle | Path to bundle output directory. |
+| `SHIP_PACKAGE_PATH` | Post-package | Path to final packaged artifact. |
+
+> [!TIP]
+> Need only raw Rust source without compiling or bundling? Press <kbd>Cmd+Shift+E</kbd> (<kbd>Ctrl+Shift+E</kbd>) or use **File → Export** to run the standalone [Export Crate](./export-and-codegen.md) flow.

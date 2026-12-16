@@ -1,0 +1,36 @@
+name: Bug report
+description: Something is wrong, crashes, or misbehaves.
+labels: [bug]
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what you saw
+      description: For prose, quote the sentence and give the current fact. For layout, a screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest reproduction
+      description: The steps that trigger it, from a known starting point.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://.../docs/getting-started.html
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: For the demo, add the GPU and whether WebGPU was available (chrome://gpu or about:support).
+      placeholder: Firefox 143 on Linux / Safari 18 on macOS
+  - type: input
+    id: version
+    attributes:
+      label: Site version
+      description: Git commit or release.
