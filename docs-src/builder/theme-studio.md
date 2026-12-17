@@ -8,10 +8,10 @@ The **Theme** workspace lets you design and verify your application's entire loo
 
 ## Built-in themes & auto-forking
 
-The left sidebar lists 17 built-in themes covering modern, classic desktop, and WCAG AAA high-contrast baselines:
+The left sidebar lists 19 built-in themes covering modern, classic desktop, and WCAG AAA high-contrast baselines:
 
 - **Modern:** `Frosted` (light glass), `Obsidian` (dark vibrancy), `Glass Light`, `Glass Dark` (measured backdrop-blurred glass), `Default` (neutral light), `Ember` (warm dark with amber accent), `Solstice` (deep indigo dark)
-- **Desktop & Classic:** `Windows 11 Light`, `Windows 11 Dark` (Fluent 2 / WinUI 3), `Breeze Light`, `Breeze Dark`, `Aqua`, `Aqua Graphite`, `Vista`, `Vista Graphite`
+- **Desktop & Classic:** `Windows 11 Light`, `Windows 11 Dark` (Fluent 2 / WinUI 3), `Breeze Light`, `Breeze Dark` (KDE Plasma), `Adwaita Light`, `Adwaita Dark` (GNOME / libadwaita), `Aqua`, `Aqua Graphite`, `Vista`, `Vista Graphite`
 - **Accessible AAA (7:1+):** `High Contrast`, `High Contrast Dark`
 
 Built-in themes are read-only starting points. The moment you adjust any control on the right, Builder **auto-forks** a project custom theme (`AppTheme::Custom`) so you can iterate freely without mutating the built-in presets.

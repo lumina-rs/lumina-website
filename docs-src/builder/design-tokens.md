@@ -21,7 +21,7 @@ The token vocabulary unifies six visual domains alongside your project's named m
 | **Materials** | Built-in optical presets + named project materials ([Materials](./materials.md)) | Authored in the Materials workspace | `Material` presets & generated helpers |
 
 > [!TIP]
-> Binding widgets to semantic tokens instead of raw literals makes **Follow OS** (`Light` / `Dark`) switching and built-in theme swaps work automatically across every screen — including the 16 built-in themes and custom `.theme.toml` themes.
+> Binding widgets to semantic tokens instead of raw literals makes **Follow OS** (`Light` / `Dark`) switching and built-in theme swaps work automatically across every screen — including the 19 built-in themes and custom `.theme.toml` themes.
 
 ## Token Inspector (`Tokens` tab)
 

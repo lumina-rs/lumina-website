@@ -16,7 +16,7 @@ Every `.lumina` project file feeds five specialized workspaces selectable from t
 |---|---|---|
 | **Screens** | Compose each screen's flexbox widget tree, set properties, responsive overrides, events, validation, and materials. | [Screens & Layout](./screens-and-layout.md) |
 | **Flow** | Arrange every screen and directed navigation edge on an interactive graph, tune transitions, and catch broken links. | [Flow & Navigation](./flow-and-navigation.md) |
-| **Theme** | Dial app-wide visual DNA, 16 built-in themes (including Windows 11 Light/Dark), semantic design tokens, and widget overrides with live WCAG AA contrast health and split diffs. | [Theme Studio](./theme-studio.md) · [Design Tokens](./design-tokens.md) |
+| **Theme** | Dial app-wide visual DNA, 19 built-in themes (including Windows 11, Breeze, and Adwaita Light/Dark), semantic design tokens, and widget overrides with live WCAG AA contrast health and split diffs. | [Theme Studio](./theme-studio.md) · [Design Tokens](./design-tokens.md) |
 | **Materials** | Author reusable optical surfaces (blur, vibrancy, refraction, specular bevels) on a live GPU stage and bind them to panels. | [Materials](./materials.md) |
 | **Distribute** | Run preflight checks, compile release builds, and bundle native installers or Web/PWA packages via `cargo-ship`. | [Distribute](./distribute.md) |
 
