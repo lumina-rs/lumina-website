@@ -56,6 +56,11 @@ jobs:
           path: fontdf
       - uses: actions/checkout@v4
         with:
+          repository: lumina-rs/android-text-input
+          ssh-key: ${{ secrets.ANDROID_TEXT_INPUT_DEPLOY_KEY }}
+          path: android-text-input
+      - uses: actions/checkout@v4
+        with:
           repository: lumina-rs/lumina-devtools
           ssh-key: ${{ secrets.LUMINA_DEVTOOLS_DEPLOY_KEY }}
           path: lumina-devtools
