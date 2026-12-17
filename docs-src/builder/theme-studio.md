@@ -8,9 +8,9 @@ The **Theme** workspace lets you design and verify your application's entire loo
 
 ## Built-in themes & auto-forking
 
-The left sidebar lists 16 built-in themes covering modern, classic desktop, and WCAG AAA high-contrast baselines:
+The left sidebar lists 17 built-in themes covering modern, classic desktop, and WCAG AAA high-contrast baselines:
 
-- **Modern:** `Frosted` (light glass), `Obsidian` (dark vibrancy), `Glass` (dark backdrop blur), `Default` (neutral light), `Ember` (warm dark with amber accent), `Solstice` (deep indigo dark)
+- **Modern:** `Frosted` (light glass), `Obsidian` (dark vibrancy), `Glass Light`, `Glass Dark` (measured backdrop-blurred glass), `Default` (neutral light), `Ember` (warm dark with amber accent), `Solstice` (deep indigo dark)
 - **Desktop & Classic:** `Windows 11 Light`, `Windows 11 Dark` (Fluent 2 / WinUI 3), `Breeze Light`, `Breeze Dark`, `Aqua`, `Aqua Graphite`, `Vista`, `Vista Graphite`
 - **Accessible AAA (7:1+):** `High Contrast`, `High Contrast Dark`
 
