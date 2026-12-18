@@ -22,7 +22,9 @@ my-app/
     ├── ui.rs                    # GENERATED — overwritten on every export
     ├── main.rs                  # GENERATED — overwritten on every export
     ├── theme.toml               # GENERATED — written when using a custom theme (.toml/.json)
-    ├── app.rs                   # USER-OWNED — scaffolded once, never overwritten
+    ├── theme_dark.toml          # GENERATED — dark custom theme in Adaptive mode (if customized)
+    ├── theme_hc.toml            # GENERATED — Custom High Contrast theme (+ theme_hc_dark.toml if Adaptive)
+    ├── app.rs                   # USER-OWNED — scaffolded once, never overwritten on standalone Export
     └── slots.rs                 # USER-OWNED — scaffolded once when custom slots exist
 ```
 
@@ -39,11 +41,11 @@ Codegen is one-way (`.lumina` → Rust) — Builder cannot reconstruct a visual 
 | File | Ownership | Contents |
 |---|---|---|
 | `<crate>.lumina` | **Design source** | Portable JSON project file holding screens, themes, materials, reactions, and `export.directory`. |
-| `src/ui.rs` | **Regenerated** | `enum Screen`, `struct UiState` (control signals & node-state enums), custom `TOKEN_*` constants, `view(&AppState)` (with optional shared App Shell wrapping `NavigationStack`), per-screen builder functions, navigation & overlay wiring, toast/guard wiring. |
-| `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, initial `ThemeContext` installation, app keyboard shortcuts, and `Escape → Back`. |
+| `src/ui.rs` | **Regenerated** | `enum Screen`, `struct UiState` (control signals & node-state enums), custom `TOKEN_*` constants, `view(&AppState)` (with optional shared App Shell wrapping `NavigationStack`), per-screen builder functions, `transition_for` (route screens only — overlays and shell skipped), navigation & overlay wiring, toast/guard wiring. |
+| `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, initial `ThemeContext` installation (including Adaptive and High Contrast themes), app keyboard shortcuts, and `Escape → Back`. |
 | `src/app.rs` | **Yours** | `struct AppState` (holds `nav`, `ui: UiState`, signal-native repeater collections `Signal<Vec<Item>>`, and any domain signals you add), `AppState::new()`, and one `pub fn` handler per named event. |
 | `src/slots.rs` | **Yours** | Custom view functions for manifest-less [Custom Widget Slots](./custom-widgets.md#manifest-less-slots-src-slots-rs). |
-| `Cargo.toml` | **Yours** | Standard Cargo manifest with lean `default-features = false` project-scoped `lumina-ui` features and a size-optimized `[profile.release]` (`opt-level = "z"`, fat LTO, stripped). |
+| `Cargo.toml` | **Yours** | Standard Cargo manifest with lean `default-features = false` project-scoped `lumina-ui` features and a size-optimized `[profile.release]` (`opt-level = "z"`, fat LTO, `codegen-units = 1`, `panic = "abort"`, stripped). |
 
 ## How `UiState` and `AppState` work together
 
@@ -88,9 +90,9 @@ Whenever you export into an existing crate directory, Builder:
    - **Added / removed custom Slots** — functions to add or retire in `src/slots.rs`.
    - **Orphaned reactions** — project-level toasts or guards whose trigger event no longer exists.
 
-Because Builder never patches or parses your `src/app.rs`, it can never corrupt comments, formatting, async tasks, or custom types you wrote by hand.
+Standalone **File → Export** never patches or parses your `src/app.rs`, so it can never alter comments, formatting, async tasks, or custom types you wrote by hand. (When shipping from the [Distribute](./distribute.md) workspace, Builder optionally inserts missing repeater structs or untouched handler stubs via `sync_app_rs_scaffolding` while leaving every implemented handler body untouched.)
 
-## Pre-export validation & Design Lint warnings
+## Pre-export validation & Design Lint gate
 
 Before writing files, Builder runs structural checks and surfaces any blockers in the Export modal:
 
@@ -99,7 +101,10 @@ Before writing files, Builder runs structural checks and surfaces any blockers i
 - Orphaned toast reactions or confirmation guards.
 - Document invariant checks (`crate::validation`).
 
-Active [Design Lint](./screens-and-layout.md#design-lint) findings also appear in the Export modal as a compact **non-blocking** warning bar with a direct **Open Design Lint** shortcut so you can inspect or fix contrast, layout, and accessibility issues before shipping — or export immediately. Exported warnings are recorded in `.lumina-export-manifest.json`.
+Active [Design Lint](./screens-and-layout.md#design-lint) findings also appear in the Export modal with a direct **Open Design Lint** shortcut:
+
+- **`Error`-severity findings block export** (for example, unreadable `< 3.0:1` contrast or duplicate shortcuts) until you fix or explicitly suppress them — the Export button stays disabled and up to two blocking errors preview inline.
+- **`Warning` and `Info` findings are non-blocking** — they display in a compact summary bar so you can inspect them or export immediately, and the summary is recorded in `.lumina-export-manifest.json`.
 
 Any widget metadata configured in the Inspector's **Accessibility** section exports directly as standard `lumina` `View` modifiers (`.role(...)`, `.label(...)`, `.a11y_description(...)`, `.a11y_hidden(true)`, `.focusable(true)`). Design token bindings emit `theme.colors().*`, `Space::*`, `Radius::*`, `theme.shadow_preset(ShadowLevel::*)`, `TextTier::*`, and `TOKEN_*` constants — see [Design Tokens & Reactive Theming](./design-tokens.md#how-tokens-export-to-rust). For automated CI checks, run `lumina-builder audit <project.lumina>` — see [Accessibility & Auditing](./accessibility.md#headless-ci-auditing-lumina-builder-audit).
 

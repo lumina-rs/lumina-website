@@ -111,12 +111,16 @@
     window.addEventListener('lumina-fallback', showFallback);
 
     // If the browser does not expose WebGPU at all, switch cleanly to the captured render.
+    // Otherwise wait for WASM download + startup before watching for WebGPU readiness,
+    // so slow connections never trip the fallback prematurely.
     if (!('gpu' in navigator)) {
       showFallback();
     } else {
-      setTimeout(function() {
-        if (!window.__lumina_ready) showFallback();
-      }, 8000);
+      window.addEventListener('TrunkApplicationStarted', function() {
+        setTimeout(function() {
+          if (!window.__lumina_ready) showFallback();
+        }, 8000);
+      });
     }
   </script>
 </body>

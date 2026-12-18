@@ -58,7 +58,7 @@ Instead of duplicating entire screens or stacking invisible containers, attach *
 
 1. The widget as originally designed is its **Default** state.
 2. Add named states such as `loading`, `empty`, or `error`. Each named state stores a complete alternate `WidgetNode` subtree.
-3. Switch between states in the Inspector to design and preview each variant in place on the canvas.
+3. Switch between states in the Inspector to design and preview each variant in place on the canvas, or press <kbd>Alt+S</kbd> inside [Live Preview](./events-and-reactions.md#live-preview) to cycle stateful nodes interactively using the out-of-flow state switcher.
 
 ### What Node States export to Rust
 

@@ -21,7 +21,15 @@ Built-in themes are read-only starting points. The moment you adjust any control
 At the top of the left sidebar, choose how your exported app handles OS light/dark settings:
 
 - **Single:** Pins the app to one chosen theme (and locks the renderer's `ColorScheme` override to match), ignoring the OS light/dark setting.
-- **Follow OS (`Adaptive`):** Pairs a Light theme and a Dark theme (`ThemeContext::new(light, dark)`), switching automatically when the user toggles system appearance (for example, pairing `Windows 11 Light` with `Windows 11 Dark`, or `Frosted` with `Obsidian`).
+- **Follow OS (`Adaptive`):** Pairs a Light theme and a Dark theme (`ThemeContext::new(light, dark)`), switching automatically when the user toggles system appearance. Built-in theme families (`Glass`, `Windows 11`, `Breeze`, `Adwaita`, `High Contrast`) stay paired automatically when picked, choosing a dark theme routes to the Dark slot, and your active Light/Dark preview pole stays shared across Theme Studio, the Screens canvas, and Live Preview.
+
+### High Contrast mode (`HighContrastMode`)
+
+Below the appearance selector, choose how your exported app responds when the OS requests Increased Contrast:
+
+- **Built-in (default):** Wires `ThemeContext::with_high_contrast` to `lumina-ui`'s WCAG AAA `HighContrastTheme`.
+- **Custom:** Adds a **Standard / High Contrast** layer switcher in Theme Studio so you can author dedicated high-contrast overrides, checks Contrast Health against **WCAG AAA** ratios (`7:1` / `4.5:1` / `3:1`), and exports `src/theme_hc.{toml,json}` (plus `src/theme_hc_dark.{toml,json}` when Adaptive).
+- **Off:** Keeps the regular theme active under OS Increased Contrast.
 
 ## Progressive customization: DNA → Tokens → Widgets
 
@@ -35,7 +43,7 @@ The right-hand editor is organized from broadest to finest control. Work left to
 
 The center viewport provides four live inspection modes:
 
-- **Specimen:** A dense stress-test gallery rendering buttons, inputs, toggles, badges, tables, menus, and alerts simultaneously so you spot contrast or spacing issues immediately.
+- **Specimen:** A dense stress-test gallery rendering buttons, inputs, toggles, badges, tables, menus, and alerts simultaneously so you spot contrast or spacing issues immediately. Clicking any specimen control opens a sticky **Token Provenance** banner showing the driving semantic role and widget slot count, with **Edit Token** and **Override `<Widget>`** jump buttons.
 - **Current Screen:** Renders your actual active project screen under the edited theme in real time.
 - **Split Diff:** Compare your custom theme against any built-in reference using either an interactive **Curtain wipe** slider or **Side-by-Side** view.
 - **TOML / JSON Drawer:** Inspect or copy the exact serialized `.theme.toml` or `.theme.json` document generated from your edits.
@@ -43,16 +51,16 @@ The center viewport provides four live inspection modes:
 > [!TIP]
 > Toggle **Preview on Builder** to temporarily apply your theme to Builder's own window chrome — an effective way to test long-session eye comfort across dense panels and text inputs.
 
-## WCAG AA Contrast Health & Auto-Fix
+## WCAG AA / AAA Contrast Health & Auto-Fix
 
-A collapsible **Contrast Health** header at the top of the right-hand inspector checks foreground/background token pairs against WCAG AA contrast ratios on every edit.
+A collapsible **Contrast Health** header at the top of the right-hand inspector checks foreground/background token pairs against WCAG AA ratios (or **WCAG AAA** when editing a Custom High Contrast layer) on every edit.
 
-- Passing pairs report green (`8/8 AA`); any text, muted label, focus ring, or button foreground that drops below WCAG AA is flagged immediately with its measured ratio.
-- Click **Fix** on any failing row (hover for a tooltip explaining which token or widget override will change) to nudge the offending color back above the AA threshold while staying as close as possible to your chosen hue.
+- Passing pairs report green (`8/8 AA` / `AAA`); any text, muted label, focus ring, or button foreground that drops below threshold is flagged immediately with its measured ratio.
+- Click **Fix** on any failing row (hover for a tooltip explaining which token or widget override will change) to nudge the offending color back above the target threshold while staying as close as possible to your chosen hue.
 
 ## Exporting and sharing custom themes
 
 Custom themes serialize as plain `.theme.toml` or `.theme.json` files (`ThemeFileFormat`). When you export your project:
 
-- Builder writes the custom theme to `src/theme.toml` (or `src/theme.json`) inside the exported crate and loads it in `src/main.rs` before the first frame.
+- Builder writes your custom theme to `src/theme.toml` (or `src/theme.json`) inside the exported crate — plus `src/theme_dark.{toml,json}` for Adaptive custom themes, and `src/theme_hc.{toml,json}` / `src/theme_hc_dark.{toml,json}` when **Custom High Contrast** is enabled — and loads them in `src/main.rs` before the first frame.
 - You can also import an existing `.theme.toml` / `.theme.json` file from disk on the left sidebar to share one visual system across multiple Lumina apps.

@@ -126,14 +126,14 @@
           <li><strong>Responsive &amp; dynamic:</strong> define Compact/Regular/Expanded overrides, Repeaters, Node States, Validation rules, and Custom Widgets.</li>
           <li><strong>Live Design Linting &amp; Accessibility Auditing:</strong> flags WCAG AA/AAA contrast, color-blind contrast, touch-target, focus-order, role, and navigation issues with one-click fixes, a Keyboard Navigation Overlay (Shift+T), HTML/PDF/JSON reports, and a headless <code>lumina-builder audit</code> CI command.</li>
           <li><strong>Live Preview (Cmd+P):</strong> test interactions, transitions, overlays, guards, toasts, and accessibility simulation modes (Screen Reader, Reduced Motion, High Contrast, 200% Text, and GPU Color Vision filters) inside the artboard frame.</li>
-          <li><strong>Live Connect (Runtime Inspector):</strong> attach Builder on desktop to any running <code>lumina-ui</code> app (<code>--features devtools</code>) over WebSocket to inspect its live widget tree, scaled layout wireframe, box model, and accessibility state with bidirectional <code>F12</code> picking. <a href="/docs/builder/live-connect.html">Read the Live Connect guide &rarr;</a></li>
+          <li><strong>Live Connect (Runtime Inspector):</strong> attach Builder on desktop to any running <code>lumina-ui</code> app (<code>--features devtools</code>) over WebSocket to inspect its live widget tree, scaled layout wireframe, box model, and accessibility state, live-edit styles or text with <strong>Copy Rust</strong>, and pick elements bidirectionally with <code>F12</code>. <a href="/docs/builder/live-connect.html">Read the Live Connect guide &rarr;</a></li>
         </ul>
       </div>
       <figure class="builder-figure" style="margin-bottom: 0;">
         <div class="builder-frame">
           <img
             src="/assets/builder-preview.png"
-            alt="Lumina Builder Screens workspace showing the Screens list, Layers tree, Palette, live Taskflow Dashboard canvas with Stats selected, and the right-hand Inspector."
+            alt="Lumina Builder Screens workspace showing the five workspaces, Screens list, Layers tree, Palette, live Taskflow Dashboard canvas, and the right-hand Inspector."
             width="1440"
             height="860"
             loading="lazy"
@@ -207,7 +207,7 @@
         <div class="builder-frame">
           <img
             src="/assets/builder-materials.png"
-            alt="Lumina Builder Materials workspace showing built-in glass, specialty, and functional presets on the left, a live Refractive Glass card over color shapes in the center, and Backdrop Blur, Vibrancy, and Displacement controls on the right."
+            alt="Lumina Builder Materials workspace showing built-in preset families on the left, a live Refractive Lens card over color shapes in the center, and Surface Fill, Backdrop Blur, Vibrancy, and optical controls on the right."
             width="1440"
             height="860"
             loading="lazy"
@@ -223,9 +223,9 @@
           <h3>Native packaging via <code>cargo-ship</code></h3>
           <p>
             Turn an exported crate into native desktop installers — <code>.app</code>/<code>.dmg</code>
-            on macOS, <code>.deb</code>/AppImage/pacman on Linux, NSIS/WiX on Windows, and Web/PWA
+            on macOS, <code>.deb</code>/AppImage/pacman on Linux, Portable <code>.exe</code>/NSIS on Windows, and Web/PWA
             bundles — using the integrated <a href="https://github.com/lumina-rs/cargo-ship"><code>cargo-ship</code></a>
-            pipeline right inside the&nbsp;editor.
+            pipeline right inside the&nbsp;editor (WiX <code>.msi</code> remains available via the <code>cargo-ship</code> CLI).
             <a href="/docs/builder/distribute.html">Read the Distribute guide &rarr;</a>
           </p>
         </div>
@@ -284,6 +284,13 @@
               <span class="file-badge file-badge-yours">yours</span>
             </div>
             <p><code>AppState</code> fields and one plain Rust handler per named event. Scaffolded once and never overwritten.</p>
+          </div>
+          <div class="file-row">
+            <div class="file-row-head">
+              <code>src/slots.rs</code>
+              <span class="file-badge file-badge-yours">yours</span>
+            </div>
+            <p>Custom view functions for manifest-less widget slots when your project defines them.</p>
           </div>
           <div class="file-row">
             <div class="file-row-head">
@@ -358,7 +365,7 @@
       </div>
       <div class="property">
         <div class="property-title">Live multi-theme preview</div>
-        <p>Inspect your UI under Frosted, Obsidian, Glass Light/Dark, Windows 11 Light/Dark, Breeze Light/Dark, Adwaita Light/Dark, Default, Ember, Solstice, High Contrast, Aqua, Vista, or custom <code>.theme.toml</code> files.</p>
+        <p>Inspect your UI under Frosted, Obsidian, Glass Light/Dark, Windows 11 Light/Dark, Breeze Light/Dark, Adwaita Light/Dark, Default, Ember, Solstice, High Contrast Light/Dark, Aqua (+ Graphite), Vista (+ Graphite), or custom <code>.theme.toml</code> files.</p>
       </div>
       <div class="property">
         <div class="property-title">The Studio design system</div>
@@ -381,14 +388,13 @@
   <div class="section-inner">
     <h2>Try Lumina Builder</h2>
     <p class="section-lead">
-      Use the full Builder directly in any WebGPU-capable browser, or clone it alongside sibling
-      checkouts of <code>lumina</code> and <code>lumina-ui</code> to run natively with local file
-      saving, version history, and <code>cargo-ship</code>&nbsp;packaging.
+      Use the full Builder directly in any WebGPU-capable browser, or install it natively with
+      local file saving, version history, Live Connect, and <code>cargo-ship</code>&nbsp;packaging.
     </p>
     <div class="cta-command builder-run-command">
       <div class="copy-box">
-        <code>git clone https://github.com/lumina-rs/lumina-builder &amp;&amp; cd lumina-builder &amp;&amp; cargo run</code>
-        <button type="button" class="copy-btn" onclick="copyText('git clone https://github.com/lumina-rs/lumina-builder && cd lumina-builder && cargo run', this)">Copy</button>
+        <code>cargo install lumina-builder &amp;&amp; lumina-builder</code>
+        <button type="button" class="copy-btn" onclick="copyText('cargo install lumina-builder && lumina-builder', this)">Copy</button>
       </div>
     </div>
     <div class="cta-links">

@@ -7,7 +7,7 @@ a live widget-gallery demo, and the full Lumina Builder compiled to WebAssembly.
 
 | Path | What it is |
 |------|------------|
-| `index.html`, `builder.html`, `try-builder.html`, `engine.html`, `ai.html`, `gift.html` | Top-level pages. Plain HTML + CSS (`style.css`, `builder.css`, `engine.css`) — no framework, no build step. |
+| `index.html`, `builder.html`, `try-builder.html`, `engine.html`, `ai.html`, `gift.html` | Top-level pages. Plain HTML, CSS (`style.css`, `builder.css`, `engine.css`), and `site.js` — no framework, no build step. |
 | `docs/` | Documentation landing page (`index.html`), Rust quickstart (`getting-started.html`), shared `docs.css` / `docs-manual.js`, and generated `docs/builder/` output (gitignored). |
 | `docs-src/` | Markdown sources (`builder/*.md`) and `nav.toml` manifest for the Builder Manual. |
 | `docgen/` | Lightweight Rust Markdown-to-HTML generator (`pulldown-cmark`) that builds `docs/builder/` and validates all internal links and heading anchors. |
@@ -24,15 +24,17 @@ rustup target add wasm32-unknown-unknown
 cargo install trunk
 ```
 
-The WASM builds depend on `lumina`, `lumina-ui`, and `lumina-builder` through relative paths
-(`../../lumina`, `../../lumina-builder`), so this repository must be checked out as a sibling of
-those repositories:
+The WASM builds depend on `lumina`, `lumina-ui`, and `lumina-builder` (and their transitive path dependencies in development) through relative paths (`../../lumina`, `../../lumina-builder`), so this repository must be checked out as a sibling of those repositories:
 
 ```
 Dev/
+├── android-text-input/
+├── cargo-ship/
+├── fontdf/
 ├── lumina/
-├── lumina-ui/
 ├── lumina-builder/
+├── lumina-devtools/
+├── lumina-ui/
 └── lumina-website/
 ```
 

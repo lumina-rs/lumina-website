@@ -83,15 +83,17 @@
       <div class="engine-stat-label">physics simulation&nbsp;step</div>
     </div>
     <div class="engine-stat">
-      <div class="engine-stat-value">~2 MB</div>
-      <div class="engine-stat-label">engine footprint</div>
+      <div class="engine-stat-value">~6 MB</div>
+      <div class="engine-stat-label">stripped desktop binary (<code>opt-level="z"</code>)</div>
     </div>
   </div>
   <p class="platform-note">
     Latency and frame budgets are architectural targets, not guarantees on every GPU. The 50K figure
     is the instance API on one desktop GPU in September 2026; the styled <code>Quad</code> API used
     by <code>ViewTree</code> apps converts visible quads per frame and held 60fps past 30K on the
-    same machine. Measure both on your own hardware:
+    same machine. The ~6 MB binary figure is a December 2026 macOS aarch64 stripped release build
+    (5.93 MB lean / 6.84 MB stock defaults, including bundled Inter WOFF2). Measure rendering on
+    your own hardware:
     <code>cargo run --release --example benchmark -- 50000 instances</code>
   </p>
 </header>
@@ -102,8 +104,8 @@
     <h2>Compositor-level materials everywhere</h2>
     <p class="section-lead">
       Lumina brings backdrop blur, glass materials, optical distortion, and vibrant text into a
-      portable GPU pipeline. As of mid-2026, none of the established Rust toolkits — iced, egui,
-      Slint, or Floem — ships backdrop blur or material effects; Lumina treats them as core
+      portable GPU pipeline. As of late 2026, none of iced, egui,
+      Slint, or Floem ships backdrop blur or material effects; Lumina treats them as core
       primitives. Every image below was rendered directly by&nbsp;Lumina.
     </p>
 
@@ -124,8 +126,8 @@
             <h3>Backdrop blur &amp; glass materials</h3>
             <p>
               Real-time multi-pass Gaussian and Kawase blur with rounded-corner masking and
-              configurable tinting. Includes regular, clear, and frosted material presets for both
-              light and dark schemes, with up to 16 simultaneous blur regions per&nbsp;frame.
+              configurable tinting. Includes <code>Regular</code>, <code>Clear</code>, <code>Menu</code>, and <code>Tooltip</code> glass presets for both
+              light and dark schemes, with a default budget of 8 blur regions per frame (configurable up to&nbsp;16).
             </p>
           </div>
           <code class="effect-api">Material::glass(GlassVariant::Regular, ColorScheme::Dark)</code>
@@ -217,8 +219,8 @@
           <div>
             <h3>Spring-physics animation</h3>
             <p>
-              Interruptible damped springs stepped at 240Hz, decoupled from the display refresh
-              loop so motion stays smooth and responsive on 60Hz, 120Hz, and high-refresh&nbsp;displays.
+              Interruptible damped springs solved analytically in closed form, decoupled from the display refresh
+              loop so motion traces the exact same curve on 60Hz, 120Hz, and high-refresh&nbsp;displays.
             </p>
           </div>
           <code class="effect-api">Transition::spring(Duration::from_millis(300), 0.25)</code>
@@ -284,7 +286,7 @@
       <div class="arch-arrow" aria-hidden="true"></div>
       <div class="arch-stage">
         <div class="arch-stage-label">Animate</div>
-        <div class="arch-stage-detail">240Hz spring physics</div>
+        <div class="arch-stage-detail">Closed-form springs</div>
       </div>
       <div class="arch-arrow" aria-hidden="true"></div>
       <div class="arch-stage">
@@ -305,7 +307,7 @@
       </div>
       <div class="arch-detail">
         <strong>Compact GPU buffers</strong>
-        <p>Instances write straight into the GPU buffer — a 68-byte geometry row per quad plus a 128-byte appearance row shared across matching styles. The styled API adds one conversion step per visible quad in front of that.</p>
+        <p>Instances write straight into the GPU buffer — a 68-byte geometry row per quad plus a 160-byte appearance row shared across matching styles. The styled API adds one conversion step per visible quad in front of that.</p>
       </div>
       <div class="arch-detail">
         <strong>Damage tracking &amp; zero-power idle</strong>
@@ -430,7 +432,7 @@
           </div>
           <div class="example-item">
             <code>high_refresh_demo</code>
-            <span>240Hz spring physics + 120fps rendering with state interpolation</span>
+            <span>Closed-form spring motion + 120fps rendering with 240Hz simulation state interpolation</span>
           </div>
           <div class="example-item">
             <code>ripple_demo</code>

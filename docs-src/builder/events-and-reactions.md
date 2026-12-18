@@ -6,9 +6,9 @@ meta = ["Interactive UI", "Live Preview"]
 
 Every interactive widget in Builder exposes an **Events** section in the right-hand Inspector. Depending on widget type, you can bind events such as `on_click` (`Button`, `IconButton`), `on_change` / `on_submit` (`TextInput`, `TextArea`), `on_select` (`Select`, `Tabs`, `RadioGroup`, `ListView`), or `on_toggle` (`Toggle`, `Checkbox`).
 
-## Five event action types (`EventAction`)
+## Six event action types (`EventAction`)
 
-Each widget event binds to one of five structured actions:
+Each widget event binds to one of six structured actions:
 
 | Action | Needs Rust Code? | What It Generates |
 |---|---|---|
@@ -17,6 +17,7 @@ Each widget event binds to one of five structured actions:
 | **Navigate Back** (`NavigateBack`) | No | Guard-aware `state.nav.back()`. |
 | **Present Overlay** (`PresentOverlay`) | No | Presents the target screen as a Modal, Sheet, Drawer, or Fullscreen overlay. |
 | **Dismiss Overlay** (`DismissOverlay`) | No | Dismisses the topmost overlay screen. |
+| **Toggle Color Scheme** (`ToggleColorScheme`) | No | Calls `lumina_ui::toggle_color_scheme()` to switch Light/Dark appearance (active in **Follow OS / Adaptive** mode; flagged by Design Lint if bound in **Single** mode). |
 
 ## Why Toast and Dialog aren't on the Palette
 
@@ -49,11 +50,11 @@ Builder continuously checks your project's event reactions and flags issues befo
 
 ## App keyboard shortcuts
 
-Beyond Builder's own editor hotkeys, you can define **app-level keyboard shortcuts** (`KeyboardShortcut`) that trigger named events in your exported application (for example, binding `Cmd+S` to `SaveDocument`). Exported shortcuts wire into `src/main.rs` alongside the default `Escape → Back` binding and are recorded in `.lumina-export-manifest.json`.
+Beyond Builder's own editor hotkeys, you can define **app-level keyboard shortcuts** (`KeyboardShortcut`) that trigger named events in your exported application (for example, binding `Cmd+S` to `SaveDocument`). Exported shortcuts wire into `src/main.rs` alongside the default `Escape → Back` binding and are recorded in `.lumina-export-manifest.json`. On `Button` and `Menu` items, enable **Show Shortcut Hint** (`show_shortcut_hint`) in the Inspector to render the bound shortcut inline.
 
 ## Form validation rules
 
-Input widgets (`TextInput`, `TextArea`, `NumberInput`) expose a **Validation** section in the Inspector. Add one or more `ValidationRule` entries and pick a `ValidationTrigger`:
+Input widgets (`TextInput`, `TextArea`, `NumberInput`, and `Select`) expose a **Validation** section in the Inspector. Add one or more `ValidationRule` entries and pick a `ValidationTrigger`:
 
 | Trigger | When Rules Evaluate |
 |---|---|
@@ -80,7 +81,8 @@ Every rule accepts a custom error message, validates live inside **Live Preview*
 Press <kbd>Cmd+P</kbd> (<kbd>Ctrl+P</kbd>) — or click **Preview** in the toolbar or on any Flow card/edge — to replace editor chrome with an artboard-framed runtime preview:
 
 - Runs a pane-scoped `NavigationStack` with your real screen transitions (`SlidePush`, `Fade`, `None`) and overlay presentations (`Modal`, `Sheet`, `Drawer`, `Fullscreen`).
-- Evaluates form validation rules, tooltips, toast reactions, and confirmation guards interactively.
+- Evaluates form validation rules, tooltips, toast reactions, and confirmation guards interactively (unbound named handlers can optionally show a fallback `"Event fired: …"` toast controlled under **Preferences → Editor**).
+- Mounts an out-of-flow **State Switcher** when the active screen or overlay contains stateful nodes — press <kbd>Alt+S</kbd> to cycle through [Node States](./repeaters-and-states.md#node-states) (`Default`, `loading`, `empty`, `error`, etc.) live without shifting the artboard.
 - Lets you test responsive overrides by resizing or switching artboard presets.
 - Includes an **A11y** simulation toolbar for keyboard-only **Screen Reader** mode (with live caption bar and opt-in desktop speech), **Reduced Motion**, **High Contrast**, **200% Text**, and whole-artboard GPU **Color Vision** simulation (`Deutan`, `Protan`, `Tritan`) — see [Accessibility & Auditing](./accessibility.md#live-accessibility-simulation).
 - Exiting (<kbd>Escape</kbd> or **Exit Preview**) restores your exact workspace mode, active screen, selection, and canvas pan/zoom.

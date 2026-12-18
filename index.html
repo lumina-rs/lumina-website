@@ -322,7 +322,7 @@ ThemeContext::set_current(ThemeContext::new(
       Visual layout stays in <code>ui.rs</code> and application behavior stays in <code>app.rs</code>,
       so designers and programmers can iterate on the same app without stepping on each other's&nbsp;edits.
       <a href="/try-builder.html">Try Builder in your browser &rarr;</a> &middot;
-      <a href="/builder.html">Explore all three workspaces &rarr;</a>
+      <a href="/builder.html">Explore all five workspaces &rarr;</a>
     </p>
   </div>
 </section>
@@ -358,7 +358,7 @@ ThemeContext::set_current(ThemeContext::new(
       </div>
       <div class="property">
         <div class="property-title">Spring motion &amp; zero-power idle</div>
-        <p>Interruptible spring animations simulated at 240Hz, paired with an occlusion-aware frame pacer that draws zero frames when the UI is idle or hidden.</p>
+        <p>Interruptible closed-form spring animations that trace the exact same curve at any refresh rate, paired with an occlusion-aware frame pacer that draws zero frames when the UI is idle or hidden.</p>
       </div>
     </div>
   </div>
@@ -436,7 +436,7 @@ ThemeContext::set_current(ThemeContext::new(
 
     <p class="community-close">
       Where does Lumina focus? Treating compositor-level visuals — backdrop blur, glass
-      materials, per-region optical effects, and 240Hz spring physics — as shared rendering
+      materials, per-region optical effects, and exact closed-form spring physics — as shared rendering
       infrastructure on every GPU platform. If egui, iced, Slint, or Tauri fits your project
       better, use them. Reach for Lumina when you want a GPU compositor and widget toolkit
       built around those visual primitives from day&nbsp;one.
@@ -453,8 +453,8 @@ ThemeContext::set_current(ThemeContext::new(
     </p>
     <div class="cta-command">
       <div class="copy-box">
-        <code>cargo add lumina-engine lumina-ui</code>
-        <button type="button" class="copy-btn" onclick="copyText('cargo add lumina-engine lumina-ui', this)">Copy</button>
+        <code>cargo add lumina-ui</code>
+        <button type="button" class="copy-btn" onclick="copyText('cargo add lumina-ui', this)">Copy</button>
       </div>
     </div>
     <div class="cta-links">

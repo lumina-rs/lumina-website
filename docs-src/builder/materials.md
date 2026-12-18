@@ -27,18 +27,18 @@ Scheme-aware presets automatically adapt between your project's Light and Dark c
 The center canvas lets you stress-test legibility and optics before committing a material to a screen:
 
 - **Drag and rotate** the sample card directly across the backdrop to see how refraction, blur, and highlights respond to moving edges behind the surface.
-- **Switch backdrops** between **Color Shapes** (high-contrast geometry for evaluating blur radius and lens distortion) and your **Current Screen** (real UI copy and widgets behind the surface).
+- **Switch backdrops** across 7 built-in stages — **Current Screen** (real UI copy and widgets behind the surface), **Color Shapes** (high-contrast geometry for evaluating blur radius and lens distortion), **Document Text**, **Checkerboard**, **Light Surface**, **Dark Surface** — or pick a custom local image on desktop.
 
 ## Optical control groups
 
 The right inspector exposes `MaterialConfig` in six grouped layers:
 
-1. **Surface:** Base fill tint, opacity, corner smoothing (squircle), noise/frost grain, and surface sheen.
-2. **Backdrop Blur:** Blur radius and kernel mode (including progressive blur ramps that fade from frosted to clear across an edge).
-3. **Vibrancy:** Saturation and luminance boost applied to blurred backdrop pixels so glass stays vivid instead of muddy gray.
-4. **Displacement:** Optical lens refraction (`convex` / `concave` lens strength, ripple, caustic highlights, and animated liquid motion).
-5. **Lighting & Bevel:** Interactive **XY light-direction pad** to steer specular highlights across beveled rims, Fresnel edge reflections, and machined metallic sheen.
-6. **Shadow:** Multi-layer outer elevation shadows, inner/inset shadows (for recessed wells), and tinted glow shadows.
+1. **Surface Fill:** Base fill tint, opacity, corner smoothing (squircle), and surface finish.
+2. **Backdrop Blur:** Blur radius, kernel mode (including progressive blur ramps), saturation/luminance **Vibrancy**, brightness, and frost noise grain.
+3. **Displacement:** Optical lens refraction (`convex` / `concave` lens strength, edge refraction, ripple, caustic highlights, and animated liquid motion).
+4. **Surface & Lighting:** Interactive **XY light-direction pad** to steer specular highlights, sheen, and machined metallic reflections.
+5. **Bevel & Border:** Beveled rims, Fresnel edge reflections, and crisp hairlines.
+6. **Shape & Shadows:** Multi-layer outer elevation shadows, inner/inset shadows (for recessed wells), and tinted glow shadows.
 
 > [!TIP]
 > Keep backdrop blur and heavy refractive displacement focused on foreground chrome (floating toolbars, cards, modals, overlays) rather than wrapping an entire scrolling list. Overlays and panels get the clearest visual payoff with minimal overdraw.

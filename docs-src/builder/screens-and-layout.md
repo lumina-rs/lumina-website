@@ -14,7 +14,8 @@ The **Screens** workspace is where you spend most of your design time. It splits
 
 - **Select & multi-select:** Click a widget on the canvas or in Layers. Hold <kbd>Shift</kbd> and click to add or remove items from the selection, or drag across empty canvas space for marquee selection.
 - **Pan:** Hold <kbd>Space</kbd> and drag, or press <kbd>H</kbd> to switch to the Hand tool (<kbd>V</kbd> returns to Select).
-- **Zoom:** Trackpad pinch or scroll-zoom anchors under the cursor. Mouse-wheel zoom snaps to clean round stops (`10%` through `500%`). Use <kbd>Cmd+0</kbd> / <kbd>Ctrl+0</kbd> to Zoom to Fit and <kbd>Cmd+1</kbd> / <kbd>Ctrl+1</kbd> to Zoom to Selection.
+- **Zoom:** Trackpad pinch or scroll-zoom anchors under the cursor (plain mouse-wheel zoom can also be toggled under **Preferences → Editor**). Mouse-wheel zoom snaps to clean round stops (`10%` through `500%`). Use <kbd>Cmd+0</kbd> / <kbd>Ctrl+0</kbd> to Zoom to Fit, <kbd>Cmd+Alt+0</kbd> / <kbd>Ctrl+Alt+0</kbd> for Zoom to 100%, and <kbd>Cmd+Alt+F</kbd> / <kbd>Ctrl+Alt+F</kbd> to Zoom to Selection. (<kbd>Cmd+1</kbd> through <kbd>Cmd+5</kbd> switch between the five workspaces.)
+- **Pasteboard grid:** Press <kbd>Shift+G</kbd> to toggle the canvas pasteboard grid; adjust grid spacing (`8–64 px`, default `24`) and artboard resize snapping in **Preferences → Editor**.
 - **Quick restructuring:**
   - <kbd>Cmd+G</kbd> / <kbd>Ctrl+G</kbd> wraps selected widget(s) in a new `VStack`.
   - <kbd>Cmd+Shift+G</kbd> / <kbd>Ctrl+Shift+G</kbd> unwraps a container, promoting its children into its parent.
@@ -31,16 +32,18 @@ Every `WidgetNode` supports three organizational flags in the Layers tree and In
 
 ## Widget Palette catalog
 
-Builder ships 30+ built-in widgets grouped by role, plus your project's custom widgets:
+Builder ships 37 built-in widgets plus a `Repeater` preset grouped across nine categories, alongside your project's custom widgets:
 
 | Category | Widgets |
 |---|---|
-| **Layout** | `VStack`, `HStack`, `ZStack`, `Spacer`, `Divider` |
+| **Layout** | `VStack`, `HStack`, `ZStack`, `Spacer`, `Divider`, `RouteOutlet` |
 | **Containers** | `ScrollView`, `SplitView`, `Panel` |
 | **Input** | `Button`, `Checkbox`, `Toggle`, `RadioGroup`, `Slider`, `TextInput`, `TextArea`, `NumberInput`, `ColorPicker`, `Select` |
-| **Display** | `Label`, `RichLabel`, `Image`, `Icon`, `Tabs`, `ProgressBar`, `Badge`, `Chip` |
-| **Data** | `Table`, `TreeView`, `ListView` |
-| **Navigation & Chrome** | `Breadcrumb`, `MenuBar`, `Menu`, `IconButton`, `Toolbar`, `StatusBar`, `RouteOutlet` |
+| **Display** | `Label`, `Image`, `Icon`, `Tabs`, `ProgressBar`, `Badge`, `Chip` |
+| **Data** | `Table`, `TreeView`, `ListView`, `Repeater` |
+| **Compound** | `RichLabel`, `IconButton`, `Menu` |
+| **Navigation** | `Breadcrumb`, `MenuBar` |
+| **Chrome** | `Toolbar`, `StatusBar` |
 | **Feedback** | `Spinner` |
 | **Custom** | Manifested widgets from `<project>/widgets/*.json` and manifest-less Slots ([Custom Widgets & Slots](./custom-widgets.md)) |
 
@@ -72,13 +75,13 @@ When editing a widget while viewing a Compact, Regular, or Expanded artboard, yo
 - **Visibility (`hidden`):** Show or hide sidebars, captions, or secondary actions at specific widths.
 - **Direction (`StackDirection`):** Flip a `VStack` ↔ `HStack` (or a `SplitView` / `Divider` axis) automatically when space narrows.
 - **Gap & Split Ratio:** Tighten spacing or adjust `SplitView` proportions on smaller screens.
-- **Style overrides:** Override padding, width/height, flex rules, or typography per size class.
+- **Style overrides & control size:** Override padding, width/height, flex rules, `control_size` (`Small`, `Regular`, `Large`), or typography per size class.
 
 Exported Rust lowers responsive overrides directly onto `lumina-ui`'s reactive `SizeClass`, so resizing the compiled app switches layouts smoothly at runtime.
 
 ## Style overrides & materials in the Inspector
 
-Every widget inherits defaults from the active [Theme](./theme-studio.md). When a specific node needs a visual adjustment, expand **Style Overrides** (`NodeStyle`) in the Inspector to override dimensions (`width`, `height`, `min`/`max` bounds), `padding`, `margin`, `flex_grow`/`flex_shrink`/`flex_basis`, `background`, `corner_radius`, `shadow` elevation, per-edge `border` widths and colors (`BorderColors`), `opacity`, and alignment — or bind any of those properties to named [Design Tokens](./design-tokens.md) so theme changes propagate automatically.
+Every widget inherits defaults from the active [Theme](./theme-studio.md). When a specific node needs a visual adjustment, expand **Style Overrides** (`NodeStyle`) in the Inspector to override dimensions (`width`, `height`, `min`/`max` bounds), `padding`, `margin`, `flex_grow`/`flex_shrink`/`flex_basis`, `background`, `corner_radius`, `shadow` elevation, per-edge `border` widths and colors (`BorderColors`), `opacity`, `disabled` state, `control_size` (`Small`, `Regular`, `Large` — applies to individual controls or cascades across container subtrees via `with_control_size(...)`), and alignment — or bind any of those properties to named [Design Tokens](./design-tokens.md) so theme changes propagate automatically.
 
 For panels and cards that need optical surfaces (frosted glass, acrylic, brushed metal, refractive lenses), pick a built-in preset or named project material right in the Inspector's **Material** picker, or click through to the [Materials](./materials.md) workspace to author one on the live GPU stage.
 
@@ -91,19 +94,19 @@ Two dedicated tabs in the left sidebar manage non-text media cleanly:
 
 ## Tooltips
 
-Any widget can carry a **Tooltip** (`TooltipConfig`) configured in the Inspector with text and preferred placement (`Top`, `Bottom`, `Left`, `Right`). Tooltips preview on hover in Live Preview and export directly as `lumina_ui::Tooltip` wrappers.
+Any widget can carry a **Tooltip** (`TooltipConfig`) configured in the Inspector with text and preferred placement (`Above`, `Below`, `Left`, `Right`). Tooltips preview on hover in Live Preview and export directly as `lumina_ui::Tooltip` wrappers.
 
 ## Design Lint
 
-Builder runs a live **Design Lint** pass across your screens, theme, and reactions on every edit, grouping findings into five categories:
+Builder runs a live **Design Lint** pass (30 rules) across your screens, theme, and reactions on every edit, grouping findings into five categories:
 
 | Category | What It Checks |
 |---|---|
 | **Contrast** | WCAG AA and AAA text/control contrast plus color-vision (Deuteranopia, Protanopia, Tritanopia) contrast across your active theme — and across **both** Light and Dark themes when **Follow OS** appearance is active. |
-| **Layout** | Minimum touch-target dimensions (desktop vs. touch artboards), overflow clipping, and cramped geometry. |
+| **Layout** | Minimum touch-target dimensions (desktop vs. touch artboards), overflow clipping, clipped shadows (`ShadowClipped`), overlapping widgets, clipped validation messages, expensive nested material stacks, and cramped geometry. |
 | **Readability** | Undersized text, overly long line lengths, and typography hierarchy issues. |
-| **Accessibility** | Missing accessible names, clickable containers missing semantic roles, mouse-only interactions, and keyboard focus-order backtracks. |
-| **Behavior** | Broken screen/overlay navigation targets, orphaned reactions, and missing confirmation guards. |
+| **Accessibility** | Missing accessible names, icon buttons missing tooltips, clickable containers missing semantic roles, mouse-only interactions, and keyboard focus-order backtracks. |
+| **Behavior** | Broken screen/overlay navigation targets, overlays without a dismiss path, unvalidated required inputs, orphaned reactions, inactive color-scheme toggles, duplicate or platform-conflicting shortcuts, and unguarded destructive events. |
 
 ### Where findings appear
 

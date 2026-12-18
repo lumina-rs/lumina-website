@@ -8,7 +8,7 @@ If you are coming from Figma, SwiftUI Previews, or web builders, four core desig
 
 ## Flexbox layout, not freeform coordinates
 
-Dragging a widget on the Builder canvas does **not** assign pixel `(x, y)` coordinates. Every screen is a real Taffy flexbox tree composed of `VStack`, `HStack`, `ZStack`, `ScrollView`, `SplitView`, and `Panel` containers.
+Dragging a widget on the Builder canvas does **not** assign pixel `(x, y)` coordinates. Every screen is a real Taffy flexbox tree composed of `VStack`, `HStack`, `ZStack`, `ScrollView`, `SplitView`, `Panel`, `Toolbar`, and `StatusBar` containers.
 
 - **Dragging modifies tree structure:** moving a widget reorders it among siblings or reparents it into another container (with automatic ancestry checks so you cannot drop a container inside its own descendant).
 - **Empty containers stay visible on canvas:** in raw flexbox, an empty `VStack` or `HStack` collapses to `0×0`. Builder renders empty containers with a dashed outline, type label, and a `44×44` minimum hit box so you can select and drop children into them. That placeholder is editor-only and never exports.

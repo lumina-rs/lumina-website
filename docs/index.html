@@ -85,11 +85,14 @@
       <a href="/docs/builder/screens-and-layout.html" class="sidebar-link">Screens &amp; Layout</a>
       <a href="/docs/builder/flow-and-navigation.html" class="sidebar-link">Flow &amp; Navigation</a>
       <a href="/docs/builder/theme-studio.html" class="sidebar-link">Theme Studio</a>
+      <a href="/docs/builder/design-tokens.html" class="sidebar-link">Design Tokens</a>
       <a href="/docs/builder/materials.html" class="sidebar-link">Materials</a>
       <a href="/docs/builder/distribute.html" class="sidebar-link">Distribute (cargo-ship)</a>
       <a href="/docs/builder/events-and-reactions.html" class="sidebar-link">Events &amp; Validation</a>
       <a href="/docs/builder/repeaters-and-states.html" class="sidebar-link">Repeaters &amp; States</a>
       <a href="/docs/builder/custom-widgets.html" class="sidebar-link">Custom Widgets &amp; Slots</a>
+      <a href="/docs/builder/accessibility.html" class="sidebar-link">Accessibility &amp; Auditing</a>
+      <a href="/docs/builder/live-connect.html" class="sidebar-link">Live Connect</a>
       <a href="/docs/builder/export-and-codegen.html" class="sidebar-link">Export &amp; Re-Exporting</a>
       <a href="/docs/builder/project-safety.html" class="sidebar-link">Safety &amp; Shortcuts</a>
     </div>
@@ -146,7 +149,7 @@
         </div>
         <div class="docs-card-body">
           <h2>Builder Manual</h2>
-          <p>In-depth 12-chapter guide covering all five workspaces, repeaters, node states, custom widgets, codegen, and <code>cargo-ship</code>.</p>
+          <p>In-depth 15-chapter guide covering all five workspaces, design tokens, accessibility auditing, Live Connect, repeaters, node states, custom widgets, codegen, and <code>cargo-ship</code>.</p>
         </div>
         <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
       </a>
@@ -161,7 +164,7 @@
         </div>
         <div class="docs-card-body">
           <h2>Engine Overview</h2>
-          <p>How <code>lumina-engine</code> handles backdrop blur, SDF shapes, text shaping, layout, and 240Hz spring physics.</p>
+          <p>How <code>lumina-engine</code> handles backdrop blur, SDF shapes, text shaping, layout, and closed-form spring physics.</p>
         </div>
         <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
       </a>
@@ -212,11 +215,11 @@
       <div class="quickref-grid">
         <div class="quickref-block">
           <div class="quickref-label">Install</div>
-          <pre><code>cargo add lumina-engine lumina-ui</code></pre>
+          <pre><code>cargo add lumina-ui</code></pre>
         </div>
         <div class="quickref-block">
           <div class="quickref-label">Run widget gallery</div>
-          <pre><code>cargo run --example widgets_demo</code></pre>
+          <pre><code>cargo run --example widgets_demo --features example-scenes</code></pre>
         </div>
         <div class="quickref-block">
           <div class="quickref-label">Run test suite</div>

@@ -12,7 +12,7 @@ The token vocabulary unifies six visual domains alongside your project's named m
 
 | Category | Built-in Semantic Tokens | Custom Project Tokens | Exported Rust |
 |---|---|---|---|
-| **Colors** | 19 semantic roles (`background`, `surface`, `surface_elevated`, `primary`, `secondary`, `text`, `text_secondary`, `text_tertiary`, `border`, `divider`, `success`, `warning`, `error`, `info`, etc.) + theme `$palette` swatches | Named `$palette` entries in your theme | `theme.colors().*` (or resolved palette hex) |
+| **Colors** | 19 semantic roles (`primary`, `secondary`, `background`, `surface`, `surface_elevated`, `text`, `text_secondary`, `text_tertiary`, `disabled`, `error`, `success`, `warning`, `border`, `divider`, `focus_ring`, `selection`, `hover_overlay`, `press_overlay`, `row_stripe`) + theme `$palette` swatches | Named `$palette` entries in your theme | `theme.colors().*` (or resolved palette hex) |
 | **Spacing** | `xs`, `sm`, `md`, `lg`, `xl`, `xxl` (`Space` scale) | Custom pixel steps (`card-padding`, `section-gap`, …) | `Space::*` or `TOKEN_*` constants |
 | **Radii** | `none`, `sm`, `md`, `lg`, `xl`, `full` (`Radius` scale) | Custom radius tokens (`surface-radius`, …) | `Radius::*` or `TOKEN_*` constants |
 | **Typography** | All 10 `TextTier` ramp steps (`Display`, `Title`, `Subtitle`, `Heading`, `Subheading`, `Body`, `Control`, `Callout`, `Caption`, `Footnote`) | Theme type-scale overrides | `.tier(TextTier::*)` / `theme.text_style(TextTier::*)` |

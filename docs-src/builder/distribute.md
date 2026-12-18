@@ -13,13 +13,13 @@ The **Distribute** workspace integrates [`cargo-ship`](https://github.com/lumina
 
 ## Left pane: Export, targets, and app identity
 
-1. **Export Crate directory:** Point to the target Cargo crate folder. Before invoking `cargo-ship`, Builder regenerates `src/ui.rs` and `src/main.rs` (leaving `src/app.rs` and `Cargo.toml` untouched), co-locates `<crate-slug>.lumina` into the crate folder if the project hasn't been saved yet (and no file with that name exists there), and reads back the live `[[bin]]` / `[package]` name and version from `Cargo.toml` so manual edits to your manifest never cause a "binary not found" failure.
+1. **Export Crate directory:** Point to the target Cargo crate folder. Before invoking `cargo-ship`, Builder regenerates `src/ui.rs` and `src/main.rs` (syncing missing repeater structs or untouched handler stubs into `src/app.rs` without touching your implemented handler bodies, and leaving `Cargo.toml` intact), co-locates `<crate-slug>.lumina` into the crate folder if the project hasn't been saved yet (and no file with that name exists there), and reads back the live `[[bin]]` / `[package]` name and version from `Cargo.toml` so manual edits to your manifest never cause a "binary not found" failure.
 2. **Target Platform & Package Formats:**
    - **macOS:** `.app` application bundle, `.dmg` disk image.
    - **Linux:** `.deb`, `AppImage`, `pacman` package (with Freedesktop desktop entry category picker: `Utility`, `Development`, `Graphics`, `Office`, `AudioVideo`, `Network`, `Education`, `Game`, `Science`, `System`).
-   - **Windows:** NSIS installer, WiX `.msi` installer.
+   - **Windows:** Portable `.exe`, NSIS installer. *(WiX `.msi` packages remain available via the `cargo-ship` CLI / `Ship.toml` for enterprise deployments.)*
    - **Web / PWA:** WebAssembly + WebGPU bundle via `trunk` with optional Progressive Web App manifest metadata.
-3. **App Identity:** Display name, semantic version, reverse-DNS bundle identifier (defaults to `com.example.<crate-slug>`), and app icon asset.
+3. **App Identity & Icon Validation:** Display name, semantic version, reverse-DNS bundle identifier (defaults to `com.example.<crate-slug>`), and PNG app icon. Non-PNG icons block bundling, `AppImage` requires a square PNG icon, and icons that are non-square or below `512×512` (`1024×1024` on macOS) surface a preflight warning. Default bundle prefix, author, and signing metadata can be configured once in **Preferences → Developer**.
 
 ## Right pane: Preflight, Dry Run, Ship, and artifacts
 

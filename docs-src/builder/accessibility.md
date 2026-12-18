@@ -25,7 +25,7 @@ Widgets that require an accessible name or interactive role (such as an unlabele
 | Inspector Field | Purpose | Exported `View` Modifier |
 |---|---|---|
 | **Accessible Name** (`label`) | Explicit spoken name overriding or supplementing visible text (required for icon-only controls). | `.label("...")` |
-| **Semantic Role** (`role`) | Overrides the default widget role (`Button`, `Link`, `Checkbox`, `Switch`, `Heading`, `Navigation`, `Main`, `Region`, `Alert`, `Status`, `Dialog`, `Img`, `Generic`, and more). | `.role(Role::...)` |
+| **Semantic Role** (`role`) | Overrides the default widget role (`Button`, `Link`, `Heading1`, `Heading2`, `Heading3`, `Group`, `Navigation`, `Main`, `Search`, `Alert`, `Status`, `Image`, `List`, `Dialog`). | `.role(Role::...)` |
 | **Description** (`description`) | Extended hint read after the name and role (for example, format requirements or secondary context). | `.a11y_description("...")` |
 | **Decorative (Hide from Screen Readers)** (`hidden`) | Excludes purely decorative icons, dividers, or illustrations from the accessibility tree. | `.a11y_hidden(true)` |
 | **Keyboard Focusable** (`focusable`) | Adds non-standard interactive containers (such as a clickable card `Panel`) to the Tab ring. Automatically enabled when an interactive role is chosen. | `.focusable(true)` |
