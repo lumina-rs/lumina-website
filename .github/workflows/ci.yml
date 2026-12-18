@@ -1,9 +1,4 @@
-# Demo build verification.
-#
-# The widget-gallery demo path-depends on ../../lumina and ../../lumina-ui,
-# so it breaks when *their* APIs move, not when this repo changes — it sat
-# uncompilable after lumina's wgpu 29 upgrade with nothing to notice. The
-# weekly cron is the actual guard; push/PR runs cover site edits.
+# Demo and Builder WASM build verification.
 
 name: CI
 
@@ -48,20 +43,7 @@ jobs:
   demo:
     runs-on: ubuntu-latest
     steps:
-      # Sibling layout: demo/ reaches lumina via `path = "../../lumina"`, so
-      # this repo checks out into a subdirectory with the siblings beside it.
       - uses: actions/checkout@v4
-        with:
-          path: lumina-website
-
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/lumina
-          path: lumina
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/lumina-ui
-          path: lumina-ui
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -69,7 +51,7 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: lumina-website/demo
+          workspaces: demo
 
       - name: Install trunk
         run: |
@@ -78,7 +60,7 @@ jobs:
 
       - name: Trunk-build the widget-gallery demo
         run: trunk build
-        working-directory: lumina-website/demo
+        working-directory: demo
 
   builder-app:
     runs-on: ubuntu-latest

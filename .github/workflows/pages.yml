@@ -26,19 +26,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # Sibling layout: demo/ and builder-app/ reach lumina, lumina-ui, and
-      # lumina-builder via `../../<repo>`.
+      # Sibling layout: builder-app/ reaches lumina-builder via
+      # `../../lumina-builder`. demo/ resolves lumina-engine and lumina-ui from
+      # crates.io.
       - uses: actions/checkout@v4
         with:
           path: lumina-website
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/lumina
-          path: lumina
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/lumina-ui
-          path: lumina-ui
       - uses: actions/checkout@v4
         with:
           repository: lumina-rs/lumina-builder

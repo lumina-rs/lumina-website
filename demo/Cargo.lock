@@ -185,6 +185,8 @@ checksum = "fc7eb209b1518d6bb87b283c20095f5228ecda460da70b44f0802523dea6da04"
 [[package]]
 name = "android-text-input"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eca35ddfb201c04e650822737914e315c86149ab9b28d69bd9826bc1d07bd59d"
 dependencies = [
  "android-activity",
  "jni",
@@ -1380,6 +1382,8 @@ checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
 [[package]]
 name = "lumina-android-insets"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8d68848cf0e8368e05f6404a947845697352ffb49179a040a86f6916ae808a58"
 dependencies = [
  "android-activity",
  "jni",
@@ -1389,6 +1393,8 @@ dependencies = [
 [[package]]
 name = "lumina-engine"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "19f97544b23bdc67a46772f8efdbbcde69139162fe49226ae9850d29e457f873"
 dependencies = [
  "accesskit",
  "accesskit_winit",
@@ -1428,6 +1434,8 @@ dependencies = [
 [[package]]
 name = "lumina-ui"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5e9d6b38e81fe8278fa800143f57092dfae5fc4c856a3eb10efcde34f14ebfc5"
 dependencies = [
  "console_error_panic_hook",
  "lumina-engine",

@@ -13,8 +13,8 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Core engine and UI toolkit
-lumina = { package = "lumina-engine", path = "../../lumina", default-features = false, features = ["text", "default-fonts"] }
-lumina-ui = { path = "../../lumina-ui", default-features = false, features = [
+lumina = { package = "lumina-engine", version = "0.1", default-features = false, features = ["text", "default-fonts"] }
+lumina-ui = { version = "0.1", default-features = false, features = [
     "overlays", "a11y", "svg",
 ] }
 

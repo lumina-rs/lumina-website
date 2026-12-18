@@ -24,17 +24,11 @@ rustup target add wasm32-unknown-unknown
 cargo install trunk
 ```
 
-The WASM builds depend on `lumina`, `lumina-ui`, and `lumina-builder` (and their transitive path dependencies in development) through relative paths (`../../lumina`, `../../lumina-builder`), so this repository must be checked out as a sibling of those repositories:
+`demo/` resolves `lumina-engine` and `lumina-ui` from crates.io, so it builds standalone. Building `builder-app/` compiles the sibling `lumina-builder` repository via `../../lumina-builder`, so `./build.sh` expects `lumina-builder/` alongside `lumina-website/`:
 
 ```
-Dev/
-├── android-text-input/
-├── cargo-ship/
-├── fontdf/
-├── lumina/
+workspace/
 ├── lumina-builder/
-├── lumina-devtools/
-├── lumina-ui/
 └── lumina-website/
 ```
 
