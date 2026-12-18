@@ -69,8 +69,8 @@
     <p>Loading WebGPU widget gallery&hellip;</p>
   </div>
 
-  <div id="fallback" role="region" aria-label="Captured Lumina UI widget gallery">
-    <img src="../../assets/demo-fallback.png" alt="Lumina UI widget gallery capture showing primary, secondary, ghost, and danger buttons, toggles, and radio controls.">
+  <div id="fallback" role="region" aria-label="Captured Lumina UI multi-theme demo">
+    <img src="../../assets/demo-fallback.png" alt="Lumina UI multi-theme demo showing Glass, Win 11, Breeze, Adwaita, and Aqua theme switcher above a frosted Lumina Studio panel with text input, slider, progress bar, toggle, checkbox, and buttons.">
   </div>
 
   <!-- Trunk compiles and injects the WASM module -->
@@ -83,6 +83,9 @@
     window.addEventListener('message', function(e) {
       if (e.data && e.data.type === 'lumina-theme') {
         window.__lumina_scheme = e.data.scheme;
+        if (typeof window.__lumina_on_scheme === 'function') {
+          window.__lumina_on_scheme(e.data.scheme);
+        }
       }
     });
 
