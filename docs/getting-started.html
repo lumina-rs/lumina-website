@@ -75,6 +75,7 @@
       <a href="#state" class="sidebar-link" onclick="closeDocsSidebar()">Reactive State</a>
       <a href="#layout" class="sidebar-link" onclick="closeDocsSidebar()">Layout</a>
       <a href="#theming" class="sidebar-link" onclick="closeDocsSidebar()">Theming</a>
+      <a href="#ai-agents-mcp" class="sidebar-link" onclick="closeDocsSidebar()">AI Agents &amp; MCP</a>
       <a href="#release-builds" class="sidebar-link" onclick="closeDocsSidebar()">Release Builds</a>
       <a href="#next" class="sidebar-link" onclick="closeDocsSidebar()">Next Steps</a>
     </div>
@@ -399,6 +400,66 @@ ThemeContext::set_current(ThemeContext::new(custom.clone(), custom));</code></pr
         <p>
           Themes are plain data — colors, spacing tokens, corner radii, and spring parameters — so
           you can version or share them as <code>.theme.toml</code> files.
+        </p>
+      </section>
+
+      <!-- ─── AI Agents & MCP ─── -->
+      <section id="ai-agents-mcp">
+        <h2>AI Agents &amp; Live Inspection (MCP)</h2>
+        <p>
+          Lumina ships a protocol-driven MCP server, <code>lumina-mcp</code> (from
+          <code>lumina-devtools</code>), so coding agents like Claude Code, Cursor, or Codex can
+          launch your app, inspect the live widget tree, click and type through the app's own event
+          path, capture exact swapchain PNG screenshots, check motion continuity, and profile frame
+          times — without OS screen-scraping or accessibility hacks, on macOS, Linux (Wayland/X11),
+          and Windows.
+        </p>
+
+        <p>
+          <strong>1. Expose an opt-in <code>devtools</code> feature in your app's <code>Cargo.toml</code></strong>
+          (so agent/debug runs start the local WebSocket inspector on port <code>9229</code> while
+          release binaries keep zero devtools overhead):
+        </p>
+
+        <pre class="code-block"><code><span class="kw">[features]</span>
+devtools = [<span class="str">"lumina-ui/devtools"</span>]</code></pre>
+
+        <p>
+          <strong>2. Install <code>lumina-mcp</code> once:</strong>
+        </p>
+
+        <pre class="code-block"><code>cargo install lumina-devtools --features mcp</code></pre>
+
+        <p>
+          <strong>3. Register it with your coding agent:</strong>
+        </p>
+
+        <pre class="code-block"><code><span class="cmt"># Claude Code</span>
+claude mcp add lumina -- lumina-mcp</code></pre>
+
+        <p>
+          Or drop a project-local <code>.mcp.json</code> next to your <code>Cargo.toml</code>:
+        </p>
+
+        <pre class="code-block"><code>{
+  <span class="str">"mcpServers"</span>: {
+    <span class="str">"lumina"</span>: { <span class="str">"command"</span>: <span class="str">"lumina-mcp"</span> }
+  }
+}</code></pre>
+
+        <p>
+          <strong>4. Tell your agent to use it</strong> (in <code>CLAUDE.md</code> or <code>AGENTS.md</code>):
+        </p>
+
+        <pre class="code-block"><code>To verify UI changes live, use the `lumina` MCP server:
+- Call `launch` with `features: ["devtools"]` (or `connect` to a running `cargo run --features devtools` process).
+- Inspect bounds/keys with `list_elements`, drive flows with `click` / `type_text` / `press_key` / `scroll` / `resize`.
+- Visually verify with `screenshot`, check animations with `check_continuity`, and profile with `get_frame_stats`.</code></pre>
+
+        <p>
+          You can also connect <a href="/docs/builder/live-connect.html">Lumina Builder's Live Connect</a>
+          to the same <code>cargo run --features devtools</code> process to inspect styles and live-edit
+          properties interactively.
         </p>
       </section>
 
