@@ -1,6 +1,8 @@
 # Rust/WASM build artifacts
 demo/target/
 demo/dist/
+widgets-app/target/
+widgets-app/dist/
 builder-app/dist/
 docgen/target/
 

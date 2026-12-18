@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI — Lumina</title>
+  <meta name="description" content="lumina-ui: declarative widget toolkit for Rust built on lumina-engine. Buttons, inputs, tables, trees, overlays, 19 built-in themes, Signal reactivity, and AccessKit accessibility.">
+  <meta property="og:title" content="lumina-ui — Declarative Rust Widget Toolkit">
+  <meta property="og:description" content="Buttons, forms, tables, trees, overlays, and 19 built-in themes (Glass, Windows 11, Breeze, Adwaita, Aqua) rendered directly on the GPU in safe Rust.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lumina-rs.org/assets/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- chrome:nav active="ui" -->
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </a>
+    <div class="nav-links">
+      <a href="/engine.html">Engine</a>
+      <a href="/ui.html" class="nav-link-active" aria-current="page">UI</a>
+      <a href="/builder.html">Builder</a>
+      <a href="/docs/">Docs</a>
+      <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/ui.html" onclick="closeMobileMenu()">UI</a>
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
+    <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
+    <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
+  </div>
+</nav>
+<!-- /chrome:nav -->
+
+<main id="main">
+
+<!-- ─── HERO ─── -->
+<header class="page-hero ui-hero">
+  <div class="page-hero-tag">lumina-ui &middot; Widget Toolkit</div>
+  <h1>Widgets &amp; themes.<br>Plain <em>Rust</em>.</h1>
+  <p>
+    <code>lumina-ui</code> is a declarative widget toolkit built directly on <code>lumina-engine</code>.
+    Buttons, inputs, tables, trees, overlays, navigation stacks, and 19 built-in themes — wired with
+    <code>Signal&lt;T&gt;</code> reactivity, AccessKit accessibility, and no proc-macro&nbsp;DSL.
+  </p>
+  <div class="ui-hero-actions">
+    <a href="/try-widgets.html" class="btn-primary">Try Widget Gallery in browser</a>
+    <a href="/docs/getting-started.html" class="btn-secondary">Getting Started</a>
+    <a href="#run" class="btn-secondary">Run locally</a>
+    <a href="https://github.com/lumina-rs/lumina-ui" class="btn-secondary">View on GitHub</a>
+  </div>
+
+  <figure class="ui-figure">
+    <div class="ui-frame">
+      <img
+        src="/assets/ui-widgets-gallery.png"
+        alt="Native capture of lumina-ui's widgets_demo showing the 10-section widget gallery index in the Obsidian theme, with a top navigation bar and theme selector."
+        width="1080"
+        height="720"
+        loading="eager"
+      >
+    </div>
+    <figcaption class="ui-caption">
+      Real native capture of <code>widgets_demo</code> in Obsidian —
+      <a href="/try-widgets.html">open the live WebAssembly &amp; WebGPU gallery</a> to click through all 10 sections and 15 themes.
+    </figcaption>
+  </figure>
+</header>
+
+<!-- ─── THEMING SHOWCASE ─── -->
+<section class="section section-alt" id="themes">
+  <div class="section-inner">
+    <h2>One widget tree, 19 built-in&nbsp;themes</h2>
+    <p class="section-lead">
+      Switch between measured translucent glass, platform-faithful desktop themes, high-contrast modes,
+      or your own <code>.theme.toml</code> without changing a line of widget code. Every screenshot below
+      is the same <code>widgets_demo</code> screen rendered natively by <code>lumina-ui</code>.
+    </p>
+
+    <div class="theme-tabs" role="tablist" aria-label="Lumina UI built-in themes">
+      <button type="button" class="theme-tab" role="tab" id="tab-glass" aria-selected="true" aria-controls="panel-glass" onclick="selectTheme('glass')">Glass Dark</button>
+      <button type="button" class="theme-tab" role="tab" id="tab-win11" aria-selected="false" aria-controls="panel-win11" tabindex="-1" onclick="selectTheme('win11')">Windows 11</button>
+      <button type="button" class="theme-tab" role="tab" id="tab-breeze" aria-selected="false" aria-controls="panel-breeze" tabindex="-1" onclick="selectTheme('breeze')">Breeze Dark</button>
+      <button type="button" class="theme-tab" role="tab" id="tab-adwaita" aria-selected="false" aria-controls="panel-adwaita" tabindex="-1" onclick="selectTheme('adwaita')">Adwaita</button>
+      <button type="button" class="theme-tab" role="tab" id="tab-aqua" aria-selected="false" aria-controls="panel-aqua" tabindex="-1" onclick="selectTheme('aqua')">Aqua</button>
+    </div>
+
+    <!-- Glass Dark -->
+    <div class="theme-panel active" id="panel-glass" role="tabpanel" aria-labelledby="tab-glass">
+      <div class="theme-panel-header">
+        <h3>Glass Dark</h3>
+        <p>Measured translucent glass panels over a live GPU-blurred backdrop with rounded-corner masking and vibrancy.</p>
+      </div>
+      <figure class="ui-figure" style="margin-bottom: 0;">
+        <div class="ui-frame">
+          <img
+            src="/assets/ui-theme-glass.png"
+            alt="Real Lumina UI capture of the Selection controls screen (toggles, checkboxes, radio groups, and slider) rendered in the Glass Dark theme over a blurred wallpaper."
+            width="1040"
+            height="575"
+            loading="lazy"
+          >
+        </div>
+      </figure>
+    </div>
+
+    <!-- Windows 11 -->
+    <div class="theme-panel" id="panel-win11" role="tabpanel" aria-labelledby="tab-win11">
+      <div class="theme-panel-header">
+        <h3>Windows 11</h3>
+        <p>Fluent-inspired surface elevation, hairline strokes, and Windows 11 control geometry — with both light and dark variants.</p>
+      </div>
+      <figure class="ui-figure" style="margin-bottom: 0;">
+        <div class="ui-frame">
+          <img
+            src="/assets/ui-theme-win11.png"
+            alt="Real Lumina UI capture of the Selection controls screen rendered in the Windows 11 light theme."
+            width="1040"
+            height="575"
+            loading="lazy"
+          >
+        </div>
+      </figure>
+    </div>
+
+    <!-- Breeze Dark -->
+    <div class="theme-panel" id="panel-breeze" role="tabpanel" aria-labelledby="tab-breeze">
+      <div class="theme-panel-header">
+        <h3>Breeze Dark</h3>
+        <p>KDE Plasma's crisp border contrast, calm dark surfaces, and focused blue accents — paired with Breeze Light.</p>
+      </div>
+      <figure class="ui-figure" style="margin-bottom: 0;">
+        <div class="ui-frame">
+          <img
+            src="/assets/ui-theme-breeze.png"
+            alt="Real Lumina UI capture of the Selection controls screen rendered in the Breeze Dark theme."
+            width="1040"
+            height="575"
+            loading="lazy"
+          >
+        </div>
+      </figure>
+    </div>
+
+    <!-- Adwaita -->
+    <div class="theme-panel" id="panel-adwaita" role="tabpanel" aria-labelledby="tab-adwaita">
+      <div class="theme-panel-header">
+        <h3>Adwaita</h3>
+        <p>GNOME's neutral palette, pill-shaped toggles, and restrained elevation — paired with Adwaita Dark.</p>
+      </div>
+      <figure class="ui-figure" style="margin-bottom: 0;">
+        <div class="ui-frame">
+          <img
+            src="/assets/ui-theme-adwaita.png"
+            alt="Real Lumina UI capture of the Selection controls screen rendered in the Adwaita light theme."
+            width="1040"
+            height="575"
+            loading="lazy"
+          >
+        </div>
+      </figure>
+    </div>
+
+    <!-- Aqua -->
+    <div class="theme-panel" id="panel-aqua" role="tabpanel" aria-labelledby="tab-aqua">
+      <div class="theme-panel-header">
+        <h3>Aqua</h3>
+        <p>Classic glossy gradients and highlights — showing that Lumina's theme layer drives shaders and geometry, not just flat hex colors.</p>
+      </div>
+      <figure class="ui-figure" style="margin-bottom: 0;">
+        <div class="ui-frame">
+          <img
+            src="/assets/ui-theme-aqua.png"
+            alt="Real Lumina UI capture of the Selection controls screen rendered in the Aqua theme."
+            width="1040"
+            height="575"
+            loading="lazy"
+          >
+        </div>
+      </figure>
+    </div>
+
+    <div class="theme-panel-note">
+      <strong>Full built-in catalog:</strong> Default, Frosted, Obsidian, Ember, Solstice, Glass Light &amp; Dark,
+      Windows 11 Light &amp; Dark, Breeze Light &amp; Dark, Adwaita Light &amp; Dark, High Contrast Light &amp; Dark,
+      Aqua (+ Graphite), and Vista (+ Graphite) — plus portable <code>.theme.toml</code> and <code>.json</code> themes
+      via <code>CustomTheme</code> (or designed interactively in <a href="/builder.html#workspaces">Builder's Theme Studio</a>).
+    </div>
+  </div>
+</section>
+
+<!-- ─── WIDGET CATALOG (10 SECTIONS) ─── -->
+<section class="section" id="catalog">
+  <div class="section-inner">
+    <h2>Ten widget categories out of the&nbsp;box</h2>
+    <p class="section-lead">
+      Everything in <code>widgets_demo</code> is built from public <code>lumina-ui</code> APIs —
+      composed with <code>NavigationStack</code>, <code>page</code>, a section drawer, and a root
+      <code>ToastHost</code>.
+    </p>
+
+    <div class="catalog-grid">
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Buttons &amp; Actions</h3>
+          <span class="catalog-index">01</span>
+        </div>
+        <p>Every variant of the controls users press, and the toolbars and status bars they live in.</p>
+        <div class="catalog-widgets">button &middot; icon_button &middot; toolbar &middot; status_bar</div>
+      </div>
+
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Selection</h3>
+          <span class="catalog-index">02</span>
+        </div>
+        <p>Binary, discrete, and continuous controls bound straight to reactive signals.</p>
+        <div class="catalog-widgets">toggle &middot; checkbox &middot; radio_group &middot; slider</div>
+      </div>
+
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Text &amp; Numbers</h3>
+          <span class="catalog-index">03</span>
+        </div>
+        <p>Single-line, multi-line, password, and bounded numeric inputs with selection, clipboard, and IME.</p>
+        <div class="catalog-widgets">text_input &middot; text_area &middot; number_input</div>
+      </div>
+
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Pickers</h3>
+          <span class="catalog-index">04</span>
+        </div>
+        <p>Choosing from an option set via keyboard-navigable dropdowns or picking live HSV colors.</p>
+        <div class="catalog-widgets">select &middot; color_picker</div>
+      </div>
+
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Navigation</h3>
+          <span class="catalog-index">05</span>
+        </div>
+        <p>Moving within a screen or across a hierarchy, with menus and context menus layered cleanly.</p>
+        <div class="catalog-widgets">tabs &middot; breadcrumb &middot; menu_bar &middot; menu &middot; ContextMenu</div>
+      </div>
+
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Feedback</h3>
+          <span class="catalog-index">06</span>
+        </div>
+        <p>Non-blocking status cues, loading states, badges, skeletons, and empty-state placeholders.</p>
+        <div class="catalog-widgets">toast &middot; progress_bar &middot; spinner &middot; badge &middot; skeleton &middot; empty_state</div>
+      </div>
+
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Data</h3>
+          <span class="catalog-index">07</span>
+        </div>
+        <p>Sortable tables, collapsible hierarchies, and virtualized lists built to stay smooth at scale.</p>
+        <div class="catalog-widgets">table &middot; tree_view &middot; list_view</div>
+      </div>
+
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Surfaces</h3>
+          <span class="catalog-index">08</span>
+        </div>
+        <p>The structural containers content lives in — from individual panels to resizable split views.</p>
+        <div class="catalog-widgets">panel &middot; split_view &middot; divider &middot; disclosure_group &middot; form &middot; page</div>
+      </div>
+
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Overlays</h3>
+          <span class="catalog-index">09</span>
+        </div>
+        <p>Focus-trapping dialogs, anchored popovers, tooltips, sheets, and slide-over drawers.</p>
+        <div class="catalog-widgets">Dialog &middot; Popover &middot; Tooltip &middot; sheet &middot; drawer</div>
+      </div>
+
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Typography</h3>
+          <span class="catalog-index">10</span>
+        </div>
+        <p>Semantic type tiers calibrated across platforms, with optional resolution-independent MTSDF text.</p>
+        <div class="catalog-widgets">TextTier &middot; Label::tier &middot; title &middot; heading &middot; body &middot; caption</div>
+      </div>
+    </div>
+
+    <figure class="ui-figure ui-data-showcase" style="margin-bottom: 0;">
+      <div class="ui-frame">
+        <img
+          src="/assets/ui-widgets-data.png"
+          alt="Real Lumina UI capture of the Data section in the Frosted light theme, showing a sortable table with resizable columns and striped rows."
+          width="1040"
+          height="585"
+          loading="lazy"
+        >
+      </div>
+      <figcaption class="ui-caption">
+        The Data section of <code>widgets_demo</code> in the Frosted light theme — sortable <code>table</code>, hierarchical <code>tree_view</code>, and <code>list_view</code>.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ─── ERGONOMICS & ARCHITECTURE ─── -->
+<section class="section section-alt" id="patterns">
+  <div class="section-inner">
+    <h2>Reactive state without&nbsp;boilerplate</h2>
+    <p class="section-lead">
+      Widgets bind directly to <code>Signal&lt;T&gt;</code> handles rather than threading a giant
+      message enum through every parent view.
+    </p>
+
+    <div class="code-grid" style="margin-bottom: 36px;">
+      <div class="code-card">
+        <div class="code-card-header">Controls bound to signals</div>
+        <pre><code><span class="kw">use</span> lumina::Signal;
+<span class="kw">use</span> lumina_ui::prelude::*;
+
+<span class="kw">let</span> enabled = Signal::new(<span class="kw">true</span>);
+<span class="kw">let</span> volume = Signal::new(<span class="num">72.0_f32</span>);
+
+vstack([
+    toggle(&amp;enabled, <span class="str">"Spatial Audio"</span>).build(),
+    slider(&amp;volume)
+        .range(<span class="num">0.0</span>, <span class="num">100.0</span>)
+        .build()
+        .label(<span class="str">"Output Volume"</span>),
+]).gap(Space::Md).build()</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-header">Navigation &amp; overlays</div>
+        <pre><code><span class="kw">use</span> lumina_ui::{NavPath, NavigationStack, ToastHost, ToastLayerExt};
+
+<span class="kw">let</span> nav = NavPath::new(Route::Home);
+<span class="kw">let</span> toasts = ToastHost::new();
+
+NavigationStack::new(&amp;nav)
+    .destination(<span class="kw">move</span> |route, _scope| <span class="kw">match</span> route {
+        Route::Home =&gt; home_screen(&amp;nav, &amp;toasts),
+        Route::Settings =&gt; settings_screen(&amp;nav),
+    })
+    .build()
+    .toasts(&amp;toasts)</code></pre>
+      </div>
+    </div>
+
+    <div class="properties-grid">
+      <div class="property">
+        <div class="property-title">AccessKit &amp; keyboard first</div>
+        <p>Every widget ships with semantic roles, labels, focus rings, Escape-to-dismiss overlays, and keyboard navigation so screen readers work out of the box.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Lean feature profiles</div>
+        <p>SVG icons, raster decoders, file dialogs, and the headless capture runner are opt-in Cargo features, keeping stripped desktop binaries around ~6&nbsp;MB.</p>
+      </div>
+      <div class="property">
+        <div class="property-title"><code>unsafe_code = "forbid"</code></div>
+        <p>Enforced at the crate level across all targets, with pure-Rust text shaping, layout, and GPU rendering underneath.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Live inspection &amp; MCP</div>
+        <p>Enable <code>--features devtools</code> to attach Lumina Builder's Live Connect inspector or drive your running app through the <code>lumina-devtools</code> MCP server.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Headless snapshots &amp; reftests</div>
+        <p>With <code>--features headless</code>, any <code>lumina_ui::app</code> renders offscreen to PNG via <code>--snap</code> or <code>render_to_png</code> for visual verification.</p>
+      </div>
+      <div class="property">
+        <div class="property-title">Desktop &amp; WebGPU from one crate</div>
+        <p>The exact same <code>widgets_demo</code> scene compiles natively on macOS, Linux, and Windows and to WebAssembly/WebGPU for the browser.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RUN IT ─── -->
+<section class="section section-cta" id="run">
+  <div class="section-inner">
+    <h2>Try <code>lumina-ui</code></h2>
+    <p class="section-lead">
+      Explore the full 10-section Widget Gallery right in your browser, add the crate to your project,
+      or clone the repository to run all 34 native&nbsp;examples.
+    </p>
+    <div class="ui-run-commands">
+      <div class="copy-box">
+        <code>cargo add lumina-ui</code>
+        <button type="button" class="copy-btn" onclick="copyText('cargo add lumina-ui', this)">Copy</button>
+      </div>
+      <div class="copy-box">
+        <code>git clone https://github.com/lumina-rs/lumina-ui &amp;&amp; cd lumina-ui &amp;&amp; cargo run --example widgets_demo --features example-scenes</code>
+        <button type="button" class="copy-btn" onclick="copyText('git clone https://github.com/lumina-rs/lumina-ui && cd lumina-ui && cargo run --example widgets_demo --features example-scenes', this)">Copy</button>
+      </div>
+    </div>
+    <div class="cta-links">
+      <a href="/try-widgets.html" class="btn-primary">Try Widget Gallery in browser</a>
+      <a href="/docs/getting-started.html" class="btn-secondary">Getting Started</a>
+      <a href="https://docs.rs/lumina-ui" class="btn-secondary">lumina-ui API Docs</a>
+      <a href="https://github.com/lumina-rs/lumina-ui/tree/main/examples" class="btn-secondary">Widget Examples</a>
+      <a href="https://github.com/lumina-rs/lumina-ui" class="btn-secondary">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- chrome:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </div>
+    <div class="footer-meta">
+      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html">AI built</a> &middot; <a href="/gift.html">Gift</a></p>
+      <p>From state to pixel, the compiler has your&nbsp;back.</p>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+
+<script src="site.js"></script>
+<script>
+const THEMES = ['glass', 'win11', 'breeze', 'adwaita', 'aqua'];
+function selectTheme(id) {
+  THEMES.forEach(function(name) {
+    const tab = document.getElementById('tab-' + name);
+    const panel = document.getElementById('panel-' + name);
+    const active = name === id;
+    if (tab) {
+      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+    }
+    if (panel) {
+      panel.classList.toggle('active', active);
+    }
+  });
+}
+
+document.querySelectorAll('.theme-tab').forEach(function(tab, idx) {
+  tab.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : THEMES.length - 1)) % THEMES.length;
+      const nextId = THEMES[nextIdx];
+      selectTheme(nextId);
+      const nextTab = document.getElementById('tab-' + nextId);
+      if (nextTab) nextTab.focus();
+    }
+  });
+});
+</script>
+</body>
+</html>

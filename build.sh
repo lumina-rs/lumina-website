@@ -31,6 +31,14 @@ cd ..
 echo "==> Demo built: demo/dist/"
 echo "    WASM size: $(du -sh demo/dist/*.wasm 2>/dev/null | cut -f1 || echo 'N/A')"
 
+echo "==> Building full Lumina UI Widget Gallery WASM app (release)..."
+cd widgets-app
+trunk build --release
+cd ..
+
+echo "==> Widgets gallery built: widgets-app/dist/"
+echo "    WASM size: $(du -sh widgets-app/dist/*.wasm 2>/dev/null | cut -f1 || echo 'N/A')"
+
 echo "==> Building full Lumina Builder WASM app (release)..."
 cd builder-app
 trunk build --release

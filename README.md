@@ -7,12 +7,13 @@ a live widget-gallery demo, and the full Lumina Builder compiled to WebAssembly.
 
 | Path | What it is |
 |------|------------|
-| `index.html`, `builder.html`, `try-builder.html`, `engine.html`, `ai.html`, `gift.html` | Top-level pages. Plain HTML, CSS (`style.css`, `builder.css`, `engine.css`), and `site.js` — no framework, no build step. |
+| `index.html`, `engine.html`, `ui.html`, `try-widgets.html`, `builder.html`, `try-builder.html`, `ai.html`, `gift.html` | Top-level pages. Plain HTML, CSS (`style.css`, `engine.css`, `ui.css`, `builder.css`), and `site.js` — no framework, no build step. |
 | `docs/` | Documentation landing page (`index.html`), Rust quickstart (`getting-started.html`), shared `docs.css` / `docs-manual.js`, and generated `docs/builder/` output (gitignored). |
 | `docs-src/` | Markdown sources (`builder/*.md`) and `nav.toml` manifest for the Builder Manual. |
 | `docgen/` | Lightweight Rust Markdown-to-HTML generator (`pulldown-cmark`) that builds `docs/builder/` and validates all internal links and heading anchors. |
 | `assets/` | Real Lumina-rendered captures for the engine showcase, Builder preview, WebGPU fallback, and social card. |
-| `demo/` | The widget gallery embedded on the landing page: a Rust crate compiled to WASM with [Trunk](https://trunkrs.dev). |
+| `demo/` | The compact multi-theme mini-app embedded on the landing page: a Rust crate compiled to WASM with [Trunk](https://trunkrs.dev). |
+| `widgets-app/` | The full 10-section `lumina-ui` Widget Gallery (`widgets_demo`) compiled to WASM for `/try-widgets.html`. |
 | `builder-app/` | Trunk wrapper that compiles the sibling `lumina-builder` crate to WASM for `/try-builder.html`. |
 
 ## Prerequisites
@@ -40,7 +41,7 @@ workspace/
 ./build.sh serve    # build everything, then serve the whole site on http://localhost:8888
 ```
 
-`docs/builder/`, `demo/dist/`, and `builder-app/dist/` are generated and gitignored; the landing page embeds `demo/dist/index.html` and `/try-builder.html` embeds `builder-app/dist/index.html`.
+`docs/builder/`, `demo/dist/`, `widgets-app/dist/`, and `builder-app/dist/` are generated and gitignored; the landing page embeds `demo/dist/index.html`, `/try-widgets.html` embeds `widgets-app/dist/index.html`, and `/try-builder.html` embeds `builder-app/dist/index.html`.
 
 ## Deploying
 

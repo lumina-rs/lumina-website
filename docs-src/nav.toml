@@ -105,6 +105,10 @@ label = "Getting Started (Rust)"
 href = "/docs/getting-started.html"
 
 [[external_links]]
+label = "Lumina UI & Widgets"
+href = "/ui.html"
+
+[[external_links]]
 label = "Try Builder in Browser"
 href = "/try-builder.html"
 

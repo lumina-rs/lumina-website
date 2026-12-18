@@ -34,10 +34,10 @@
       Lumina
     </a>
     <div class="nav-links">
-      <a href="/builder.html">Builder</a>
       <a href="/engine.html" class="nav-link-active" aria-current="page">Engine</a>
+      <a href="/ui.html">UI</a>
+      <a href="/builder.html">Builder</a>
       <a href="/docs/">Docs</a>
-      <a href="https://github.com/lumina-rs/lumina/tree/main/examples">Examples</a>
       <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
       <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -49,10 +49,10 @@
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu">
-    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
     <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/ui.html" onclick="closeMobileMenu()">UI</a>
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
     <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
-    <a href="https://github.com/lumina-rs/lumina/tree/main/examples" onclick="closeMobileMenu()">Examples</a>
     <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
   </div>
 </nav>
@@ -161,7 +161,7 @@
         <div class="effect-visual">
           <img
             src="/assets/effect-vibrant.png"
-            alt="Real Lumina render showing vibrant text adapting across light and dark backdrop tones."
+            alt="Real Lumina render showing vibrant text adapting per pixel across alternating dark and light backdrop bands."
             width="800"
             height="450"
             loading="lazy"
@@ -231,7 +231,7 @@
         <div class="effect-visual">
           <img
             src="/assets/effect-ripple.png"
-            alt="Real Lumina render of concentric GPU interaction ripples expanding across a button surface."
+            alt="Real Lumina render showing soft-edged GPU pointer ripples and cursor-tracking reveal highlights across interactive cards and buttons."
             width="800"
             height="450"
             loading="lazy"
@@ -246,7 +246,7 @@
               driven directly in shaders without per-frame heap&nbsp;allocations.
             </p>
           </div>
-          <code class="effect-api">Style::new().ripple(accent_color)</code>
+          <code class="effect-api">View::new().ripple(accent).reveal_highlight(glow)</code>
         </div>
       </div>
     </div>
@@ -505,12 +505,13 @@
     <h2>Build on Lumina</h2>
     <p class="section-lead">
       Use <code>lumina-engine</code> directly for custom frameworks and full control, or start with
-      <a href="/docs/getting-started.html"><code>lumina-ui</code></a> for widgets and themes out of the&nbsp;box.
+      <a href="/ui.html"><code>lumina-ui</code></a> for widgets and themes out of the&nbsp;box.
     </p>
     <div class="cta-links">
-      <a href="https://github.com/lumina-rs/lumina" class="btn-primary">GitHub</a>
+      <a href="/ui.html" class="btn-primary">Explore Lumina UI</a>
       <a href="https://docs.rs/lumina-engine" class="btn-secondary">Engine API Docs</a>
       <a href="/docs/getting-started.html" class="btn-secondary">Getting Started</a>
+      <a href="https://github.com/lumina-rs/lumina" class="btn-secondary">GitHub</a>
     </div>
   </div>
 </section>

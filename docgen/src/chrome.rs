@@ -6,8 +6,9 @@ use std::path::{Path, PathBuf};
 pub enum NavActive {
     None,
     Home,
-    Builder,
     Engine,
+    Ui,
+    Builder,
     Docs,
     DocsSection,
 }
@@ -17,8 +18,9 @@ impl NavActive {
         match value {
             "none" => Ok(Self::None),
             "home" => Ok(Self::Home),
-            "builder" => Ok(Self::Builder),
             "engine" => Ok(Self::Engine),
+            "ui" => Ok(Self::Ui),
+            "builder" => Ok(Self::Builder),
             "docs" => Ok(Self::Docs),
             "docs-section" => Ok(Self::DocsSection),
             other => Err(format!("unknown chrome:nav active value `{other}`")),
@@ -110,12 +112,16 @@ pub fn render_nav(active: NavActive) -> String {
         NavActive::Home => " class=\"logo\" aria-current=\"page\"",
         _ => " class=\"logo\"",
     };
-    let builder_attrs = match active {
-        NavActive::Builder => " class=\"nav-link-active\" aria-current=\"page\"",
-        _ => "",
-    };
     let engine_attrs = match active {
         NavActive::Engine => " class=\"nav-link-active\" aria-current=\"page\"",
+        _ => "",
+    };
+    let ui_attrs = match active {
+        NavActive::Ui => " class=\"nav-link-active\" aria-current=\"page\"",
+        _ => "",
+    };
+    let builder_attrs = match active {
+        NavActive::Builder => " class=\"nav-link-active\" aria-current=\"page\"",
         _ => "",
     };
     let docs_attrs = match active {
@@ -133,10 +139,10 @@ pub fn render_nav(active: NavActive) -> String {
       Lumina
     </a>
     <div class="nav-links">
-      <a href="/builder.html"{builder_attrs}>Builder</a>
       <a href="/engine.html"{engine_attrs}>Engine</a>
+      <a href="/ui.html"{ui_attrs}>UI</a>
+      <a href="/builder.html"{builder_attrs}>Builder</a>
       <a href="/docs/"{docs_attrs}>Docs</a>
-      <a href="https://github.com/lumina-rs/lumina/tree/main/examples">Examples</a>
       <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
       <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -148,10 +154,10 @@ pub fn render_nav(active: NavActive) -> String {
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu">
-    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
     <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/ui.html" onclick="closeMobileMenu()">UI</a>
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
     <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
-    <a href="https://github.com/lumina-rs/lumina/tree/main/examples" onclick="closeMobileMenu()">Examples</a>
     <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
   </div>
 </nav>"##
@@ -352,9 +358,11 @@ fn discover_static_html(site_root: &Path) -> Result<Vec<PathBuf>, String> {
         collect_dir_html(&docs_dir, &mut files)?;
     }
 
-    let builder_app_index = site_root.join("builder-app/index.html");
-    if builder_app_index.is_file() {
-        files.push(builder_app_index);
+    for app_index in ["builder-app/index.html", "widgets-app/index.html"] {
+        let path = site_root.join(app_index);
+        if path.is_file() {
+            files.push(path);
+        }
     }
 
     files.sort();
@@ -417,6 +425,14 @@ mod tests {
         let nav = render_nav(NavActive::DocsSection);
         assert!(nav.contains("<a href=\"/docs/\" class=\"nav-link-active\">Docs</a>"));
         assert!(!nav.contains("aria-current=\"page\""));
+    }
+
+    #[test]
+    fn renders_ui_nav_active() {
+        let nav = render_nav(NavActive::Ui);
+        assert!(nav.contains(
+            "<a href=\"/ui.html\" class=\"nav-link-active\" aria-current=\"page\">UI</a>"
+        ));
     }
 
     #[test]

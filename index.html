@@ -37,10 +37,10 @@
       Lumina
     </a>
     <div class="nav-links">
-      <a href="/builder.html">Builder</a>
       <a href="/engine.html">Engine</a>
+      <a href="/ui.html">UI</a>
+      <a href="/builder.html">Builder</a>
       <a href="/docs/">Docs</a>
-      <a href="https://github.com/lumina-rs/lumina/tree/main/examples">Examples</a>
       <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
       <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -52,10 +52,10 @@
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu">
-    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
     <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/ui.html" onclick="closeMobileMenu()">UI</a>
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
     <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
-    <a href="https://github.com/lumina-rs/lumina/tree/main/examples" onclick="closeMobileMenu()">Examples</a>
     <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
   </div>
 </nav>
@@ -125,11 +125,11 @@
         <div class="eco-card-role">Widget Toolkit</div>
         <h3>lumina-ui</h3>
         <p>
-          Ready-to-use widgets — buttons, text inputs, sliders, toggles, menus, overlays,
-          dialogs — paired with built-in light, dark, high-contrast, and custom
-          <code>.theme.toml</code> themes.
+          Ready-to-use widgets — buttons, text inputs, sliders, toggles, tables, trees, menus,
+          overlays, and dialogs — paired with 19 built-in themes and custom
+          <code>.theme.toml</code> support.
         </p>
-        <a href="/docs/getting-started.html" class="eco-card-link">Read getting started &rarr;</a>
+        <a href="/ui.html" class="eco-card-link">Explore Lumina UI &rarr;</a>
       </div>
 
       <div class="eco-card">
@@ -408,10 +408,11 @@ ThemeContext::set_current(ThemeContext::new(
         <div class="stack-label">Your Application</div>
         <div class="stack-detail">Hand-written Rust, or visual designs exported from Lumina Builder</div>
       </div>
-      <div class="stack-layer stack-ui">
+      <a href="/ui.html" class="stack-layer stack-ui stack-layer-link">
         <div class="stack-label">lumina-ui</div>
-        <div class="stack-detail">Widgets, layouts, themes, navigation, overlays</div>
-      </div>
+        <div class="stack-detail">Widgets, layouts, 19 themes, navigation, overlays</div>
+        <div class="stack-link-hint">Explore widgets &amp; themes &rarr;</div>
+      </a>
       <a href="/engine.html" class="stack-layer stack-engine stack-layer-link">
         <div class="stack-label">lumina-engine <span style="font-weight:400; color:var(--text-muted);">(use lumina::)</span></div>
         <div class="stack-detail">GPU compositor, SDF renderer, text, layout, signals, accessibility</div>
@@ -459,9 +460,10 @@ ThemeContext::set_current(ThemeContext::new(
     </div>
     <div class="cta-links">
       <a href="/docs/getting-started.html" class="btn-primary">Getting Started</a>
+      <a href="/ui.html" class="btn-secondary">UI &amp; Widgets</a>
       <a href="/engine.html" class="btn-secondary">Engine Overview</a>
+      <a href="/builder.html" class="btn-secondary">Lumina Builder</a>
       <a href="https://github.com/lumina-rs/lumina" class="btn-secondary">GitHub</a>
-      <a href="https://github.com/lumina-rs/lumina/tree/main/examples" class="btn-secondary">Examples</a>
     </div>
   </div>
 </section>

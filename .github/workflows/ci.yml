@@ -62,6 +62,29 @@ jobs:
         run: trunk build
         working-directory: demo
 
+  widgets-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: widgets-app
+          cache-on-failure: true
+
+      - name: Install trunk
+        run: |
+          curl -fsSL https://github.com/trunk-rs/trunk/releases/download/v0.21.14/trunk-x86_64-unknown-linux-gnu.tar.gz \
+            | tar -xz -C "$HOME/.cargo/bin" trunk
+
+      - name: Trunk-build the full Lumina UI widget gallery
+        run: trunk build
+        working-directory: widgets-app
+
   builder-app:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,25 @@
+[package]
+name = "lumina-website-widgets"
+version = "0.1.0"
+edition = "2024"
+description = "Interactive Lumina UI widget gallery compiled to WebAssembly + WebGPU"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Exclude from any parent workspace
+[workspace]
+
+[dependencies]
+lumina-ui = { version = "0.1", features = ["example-scenes"] }
+# Switch on the WebGPU backend via feature unification (matching form_demo_web).
+lumina = { package = "lumina-engine", version = "0.1", default-features = false, features = ["webgpu"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { version = "0.3", features = ["Document", "Element", "Window"] }
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

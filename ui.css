@@ -1,0 +1,219 @@
+/* ─── UI PAGE HERO (extends .page-hero in style.css) ─── */
+.ui-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 44px;
+}
+
+.ui-hero .ui-figure {
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.ui-figure {
+  margin: 0 0 28px;
+}
+
+.ui-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+}
+
+:root[data-theme="light"] .ui-frame {
+  box-shadow: 0 20px 52px rgba(28, 27, 25, 0.12);
+}
+
+.ui-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ui-caption {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.55;
+}
+
+/* ─── THEME SWITCHER (mirrors .workspace-tabs in builder.css) ─── */
+.theme-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+}
+
+.theme-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 9px 18px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.theme-tab:hover {
+  color: var(--text);
+  background: var(--bg-surface-hover);
+}
+
+.theme-tab[aria-selected="true"] {
+  background: var(--accent-subtle);
+  border-color: var(--border-accent);
+  color: var(--accent-link);
+}
+
+.theme-panel {
+  display: none;
+}
+
+.theme-panel.active {
+  display: block;
+}
+
+.theme-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.theme-panel-header h3 {
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.theme-panel-header p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 680px;
+}
+
+.theme-panel-note {
+  margin-top: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.theme-panel-note strong {
+  color: var(--text);
+}
+
+/* ─── WIDGET CATALOG GRID (10 sections = 5x2) ─── */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.catalog-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.catalog-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.catalog-card h3 {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.catalog-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.catalog-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.catalog-widgets {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-link);
+  line-height: 1.55;
+}
+
+.ui-data-showcase {
+  margin-top: 12px;
+}
+
+/* ─── RUN COMMAND STACK ─── */
+.ui-run-commands {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.ui-run-commands .copy-box {
+  max-width: 100%;
+}
+
+.ui-run-commands .copy-box code {
+  font-size: 0.82rem;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .theme-tabs {
+    display: flex;
+    width: 100%;
+  }
+  .theme-tab {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+}

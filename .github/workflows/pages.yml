@@ -46,6 +46,7 @@ jobs:
           workspaces: |
             lumina-website/docgen
             lumina-website/demo
+            lumina-website/widgets-app
             lumina-builder
           key: pages-wasm32-release
           cache-on-failure: true
@@ -63,10 +64,11 @@ jobs:
         working-directory: lumina-website
         run: |
           rm -rf _site
-          mkdir -p _site/demo _site/builder-app
+          mkdir -p _site/demo _site/widgets-app _site/builder-app
           cp *.html *.css site.js favicon.svg _site/
           cp -r assets docs _site/
           cp -r demo/dist _site/demo/dist
+          cp -r widgets-app/dist _site/widgets-app/dist
           cp -r builder-app/dist _site/builder-app/dist
           touch _site/.nojekyll
           printf 'lumina-rs.org\n' > _site/CNAME
