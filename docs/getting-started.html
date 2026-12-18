@@ -304,11 +304,13 @@ count.update(|n| *n += <span class="num">1</span>);
         </ul>
 
         <div class="callout callout-tip">
-          <div class="callout-title">Background threads &amp; untracked reads</div>
+          <div class="callout-title">Background threads, <code>!PartialEq</code> types &amp; untracked reads</div>
           <p>
-            For ad-hoc background work outside <code>Resource</code>, send closures back to the
-            UI thread with <code>cx.main_thread_sender()</code> (<code>MainThreadSender</code>).
-            Inside helpers or event handlers that should not register dependencies, wrap reads in
+            For ad-hoc worker threads outside <code>Resource</code>, bind a signal to a
+            <code>Send</code> handle with <code>let tx = cx.main_thread_sender().bind(&amp;signal);</code>
+            and call <code>tx.set(result)</code> (or <code>tx.set_unchecked(result)</code> for types
+            without <code>PartialEq</code>, matching <code>Signal::set_unchecked</code>). Inside
+            helpers or event handlers that should not register dependencies, wrap reads in
             <code>untrack(|| ...)</code> or call <code>get_untracked()</code> /
             <code>with_untracked()</code>.
           </p>
