@@ -1,10 +1,7 @@
 # Build and deploy lumina-rs.org to GitHub Pages.
 #
-# Runs automatically on pushes to main once the repository is public (GitHub
-# Pages on private repos requires a paid plan, and skipping while private also
-# avoids burning private-repo Actions minutes). Manual workflow_dispatch works
-# anytime — e.g. to refresh the embedded WASM apps after lumina or
-# lumina-builder updates.
+# Runs automatically on pushes to main. Manual workflow_dispatch works anytime
+# — e.g. to refresh the embedded WASM apps after lumina or lumina-builder updates.
 
 name: Deploy Pages
 
@@ -27,48 +24,25 @@ env:
 
 jobs:
   build:
-    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     steps:
-      # Sibling layout: demo/ and builder-app/ reach sibling crates via `../../<repo>`.
+      # Sibling layout: demo/ and builder-app/ reach lumina, lumina-ui, and
+      # lumina-builder via `../../<repo>`.
       - uses: actions/checkout@v4
         with:
           path: lumina-website
       - uses: actions/checkout@v4
         with:
           repository: lumina-rs/lumina
-          ssh-key: ${{ secrets.LUMINA_DEPLOY_KEY }}
           path: lumina
       - uses: actions/checkout@v4
         with:
           repository: lumina-rs/lumina-ui
-          ssh-key: ${{ secrets.LUMINA_UI_DEPLOY_KEY }}
           path: lumina-ui
       - uses: actions/checkout@v4
         with:
           repository: lumina-rs/lumina-builder
-          ssh-key: ${{ secrets.LUMINA_BUILDER_DEPLOY_KEY }}
           path: lumina-builder
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/fontdf
-          ssh-key: ${{ secrets.FONTDF_DEPLOY_KEY }}
-          path: fontdf
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/android-text-input
-          ssh-key: ${{ secrets.ANDROID_TEXT_INPUT_DEPLOY_KEY }}
-          path: android-text-input
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/lumina-devtools
-          ssh-key: ${{ secrets.LUMINA_DEVTOOLS_DEPLOY_KEY }}
-          path: lumina-devtools
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/cargo-ship
-          ssh-key: ${{ secrets.CARGO_SHIP_DEPLOY_KEY }}
-          path: cargo-ship
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -112,7 +86,6 @@ jobs:
 
   deploy:
     needs: build
-    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
