@@ -407,6 +407,9 @@ impl ApplicationHandler for App {
         }
 
         // Read actual iframe viewport size from the browser
+        let dpr = web_sys::window()
+            .map(|w| w.device_pixel_ratio())
+            .unwrap_or(1.0);
         let (vw, vh) = web_sys::window()
             .map(|w| {
                 let width = w
@@ -425,7 +428,7 @@ impl ApplicationHandler for App {
 
         let attrs = Window::default_attributes()
             .with_title("Lumina Widget Gallery")
-            .with_inner_size(LogicalSize::new(vw, vh))
+            .with_inner_size(LogicalSize::new(vw.max(1), vh.max(1)))
             .with_append(true);
 
         let window = Arc::new(
@@ -435,20 +438,29 @@ impl ApplicationHandler for App {
         );
         self.window = Some(window.clone());
 
-        // Spawn async GPU initialization
+        // Spawn async GPU initialization at the physical viewport size rather
+        // than window.inner_size(), which can still be 0x0 on initial iframe
+        // layout before ResizeObserver fires.
+        let phys_w = ((vw as f64 * dpr) as u32).max(1);
+        let phys_h = ((vh as f64 * dpr) as u32).max(1);
         let renderer_slot = self.renderer.clone();
         wasm_bindgen_futures::spawn_local(async move {
-            let size = window.inner_size();
             match Renderer::new(
                 wgpu::SurfaceTarget::Window(Box::new(window.clone())),
-                size.width.max(1),
-                size.height.max(1),
+                phys_w,
+                phys_h,
             )
             .await
             {
                 Ok(mut r) => {
-                    r.set_window(window);
+                    r.set_scale_factor(window.scale_factor() as f32);
+                    let live = window.inner_size();
+                    if live.width > 0 && live.height > 0 {
+                        r.resize(live.width, live.height);
+                    }
+                    r.set_window(window.clone());
                     *renderer_slot.borrow_mut() = Some(r);
+                    window.request_redraw();
 
                     // Signal ready to host page
                     if let Some(w) = web_sys::window() {
@@ -475,6 +487,16 @@ impl ApplicationHandler for App {
         // Check if renderer is ready (async init may still be in progress)
         if !self.gpu_ready {
             if self.renderer.borrow().is_some() {
+                if let Some(window) = &self.window {
+                    let size = window.inner_size();
+                    let scale = window.scale_factor() as f32;
+                    if let Some(renderer) = self.renderer.borrow_mut().as_mut() {
+                        renderer.set_scale_factor(scale);
+                        if size.width > 0 && size.height > 0 {
+                            renderer.resize(size.width, size.height);
+                        }
+                    }
+                }
                 self.gpu_ready = true;
                 self.rebuild_ui();
             } else {
@@ -508,6 +530,18 @@ impl ApplicationHandler for App {
                 let Some(renderer) = renderer_ref.as_mut() else {
                     return;
                 };
+                // Keep surface backing size synced if iframe layout settled
+                // after async GPU init (avoids a 1x1 blank canvas).
+                if let Some(window) = &self.window {
+                    let live = window.inner_size();
+                    if live.width > 0
+                        && live.height > 0
+                        && (live.width, live.height) != renderer.physical_size()
+                    {
+                        renderer.set_scale_factor(window.scale_factor() as f32);
+                        renderer.resize(live.width, live.height);
+                    }
+                }
                 let Some(tree) = self.view_tree.as_mut() else {
                     return;
                 };
