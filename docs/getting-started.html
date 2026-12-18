@@ -252,40 +252,65 @@ lumina-ui = { version = "0.1", default-features = false, features = ["embedded"]
       <section id="state">
         <h2>Reactive State</h2>
         <p>
-          UI state lives in <code>Signal&lt;T&gt;</code> — a lightweight, reference-counted
-          reactive container (<code>Rc&lt;RefCell&lt;..&gt;&gt;</code>) owned on the UI thread.
-          Cloning a signal is cheap, so passing handles into click closures is straightforward.
+          UI state lives in single-threaded, reference-counted handles owned on the UI thread —
+          no disposed-handle panics when an event closure outlives a scope. Use
+          <code>clone!</code> to capture handles into event closures without boilerplate, and
+          <code>with</code> / <code>mutate</code> to read or edit large values without cloning
+          <code>T</code>.
         </p>
 
-        <pre class="code-block"><code><span class="kw">use</span> lumina::Signal;
-<span class="kw">use</span> lumina_ui::prelude::*;
+        <pre class="code-block"><code><span class="kw">use</span> lumina_ui::prelude::*;
 
 <span class="kw">let</span> count = Signal::new(<span class="num">0i32</span>);
 
-<span class="cm">// Read and subscribe to changes</span>
+<span class="cm">// Read and subscribe (or borrow without cloning via `with`)</span>
 <span class="kw">let</span> current = count.get();
 
-<span class="cm">// Replace or update in place (triggers UI rebuild)</span>
+<span class="cm">// Replace or mutate in place (triggers UI rebuild)</span>
 count.set(<span class="num">42</span>);
 count.update(|n| *n += <span class="num">1</span>);
 
-<span class="cm">// Clone cheaply to move into event closures</span>
+<span class="cm">// Capture handles cleanly with `clone!`</span>
 <span class="kw">let</span> inc = button(<span class="str">"Increment"</span>)
     .variant(ButtonVariant::Primary)
     .build()
-    .on_click({
-        <span class="kw">let</span> count = count.clone();
-        <span class="kw">move</span> || count.update(|n| *n += <span class="num">1</span>)
-    });</code></pre>
+    .on_click(clone!([count], <span class="kw">move</span> || count.update(|n| *n += <span class="num">1</span>)));</code></pre>
+
+        <p>
+          As state grows beyond a few signals, the reactive layer scales without switching models:
+        </p>
+        <ul>
+          <li>
+            <strong><code>Store&lt;T&gt;</code> &amp; <code>#[derive(Store)]</code></strong> —
+            keep nested application state behind one cloneable handle with per-field and
+            per-row reactivity (<code>state.todos().at(i).done()</code>, structural
+            <code>len()</code> tracking, panic-free <code>Option</code> lenses).
+          </li>
+          <li>
+            <strong><code>Computed&lt;T&gt;</code> &amp; <code>LinkedSignal&lt;T&gt;</code></strong> —
+            glitch-free lazy memos with <code>PartialEq</code> cuts, plus writable derived
+            signals that keep local edits until their upstream source changes.
+          </li>
+          <li>
+            <strong><code>StateStore</code> &amp; <code>component_state()</code></strong> —
+            keyed persistent widget-state store inside <code>component(...)</code> closures,
+            with automatic <code>on_cleanup</code> and child-effect disposal on rebuild or unmount.
+          </li>
+          <li>
+            <strong><code>Resource&lt;T, E&gt;</code></strong> —
+            async derived state with <code>Reloading(T)</code> previous-value retention and
+            generation-stamped cancellation across native and WebGPU/WASM.
+          </li>
+        </ul>
 
         <div class="callout callout-tip">
           <div class="callout-title">Background threads &amp; untracked reads</div>
           <p>
-            Because <code>Signal&lt;T&gt;</code> is single-threaded by design, send results from
-            worker threads back to the UI thread using <code>cx.main_thread_sender()</code>
-            (<code>MainThreadSender</code>). Inside event handlers or manual rebuild paths where
-            you don't want to register a dependency, call <code>get_untracked()</code> instead of
-            <code>get()</code>.
+            For ad-hoc background work outside <code>Resource</code>, send closures back to the
+            UI thread with <code>cx.main_thread_sender()</code> (<code>MainThreadSender</code>).
+            Inside helpers or event handlers that should not register dependencies, wrap reads in
+            <code>untrack(|| ...)</code> or call <code>get_untracked()</code> /
+            <code>with_untracked()</code>.
           </p>
         </div>
       </section>
