@@ -49,7 +49,7 @@ Codegen is one-way (`.lumina` → Rust) — Builder cannot reconstruct a visual 
 
 ## How `UiState` and `AppState` work together
 
-Interactive inputs you design in Builder (`TextInput`, `TextArea`, `NumberInput`, `DatePicker`, `Calendar`, `Slider`, `Toggle`, `Checkbox`, `Select`, `Combobox`, `Tabs`, `RadioGroup`) and [Node States](./repeaters-and-states.md#node-states) automatically get reactive state handles (`Signal<T>`, `TextFieldState`, `NumberInputState`, `DatePickerState`, `CalendarState`, `ComboboxState`) on `UiState` inside `src/ui.rs`.
+Interactive inputs you design in Builder (`TextInput`, `TextArea`, `NumberInput`, `DatePicker`, `Calendar`, `Slider`, `Toggle`, `Checkbox`, `Select`, `Combobox`, `Tabs`, `RadioGroup`) and [Node States](./repeaters-and-states.md#node-states) automatically get reactive state handles (`Signal<T>`, `TextFieldState`, `NumberInputState`, `DatePickerState`, `CalendarState`, `ComboboxState`, `MultiComboboxState`) on `UiState` inside `src/ui.rs`.
 
 `AppState` holds `pub ui: crate::ui::UiState`, so your handlers in `src/app.rs` read or mutate designed controls directly without wiring manual plumbing:
 
