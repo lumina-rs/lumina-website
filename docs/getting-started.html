@@ -143,10 +143,11 @@ cargo add lumina-engine --no-default-features</code></pre>
           <p>
             Default features include overlays, toasts, accessibility, SVG icons, common raster
             images (PNG, JPEG, WebP), bundled Inter fonts (WOFF2), clipboard, and the app runner.
-            Enable extra formats, native file dialogs, or custom themes as needed:
+            Enable pure-Rust Markdown rendering (<code>markdown</code>), extra image formats, native
+            file dialogs, or custom theme serialization as needed:
           </p>
-          <pre><code># Enable CustomTheme::from_file / TOML serialization, file dialogs, or extra image codecs
-lumina-ui = { version = "0.1", features = ["serde", "file-dialogs", "raster-images-extra"] }
+          <pre><code># Enable opt-in Markdown widget, TOML theme serialization, file dialogs, or extra image codecs
+lumina-ui = { version = "0.1", features = ["markdown", "serde", "file-dialogs", "raster-images-extra"] }
 
 # Lean embedded profile (DRM/KMS + text)
 lumina-ui = { version = "0.1", default-features = false, features = ["embedded"] }</code></pre>
@@ -248,6 +249,13 @@ lumina-ui = { version = "0.1", default-features = false, features = ["embedded"]
             <span class="widget-tag">Tab bar with active indicator</span>
           </div>
         </div>
+
+        <p>
+          For rich formatted prose, enable the opt-in <code>markdown</code> feature to render
+          CommonMark and GFM documents (headings, inline links, lists, task checklists, callouts,
+          code blocks with copy buttons, and tables) through <code>markdown(source).on_link(...).build()</code>,
+          styled via <code>Theme::markdown()</code> (run <code>cargo run --example markdown_demo --features markdown</code>).
+        </p>
       </section>
 
       <!-- ─── Reactive State ─── -->
