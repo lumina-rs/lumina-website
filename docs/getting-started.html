@@ -410,16 +410,16 @@ ThemeContext::set_current(ThemeContext::new(custom.clone(), custom));</code></pr
         <p>
           Lumina ships a protocol-driven MCP server, <code>lumina-mcp</code> (from
           <code>lumina-devtools</code>), so coding agents like Claude Code, Cursor, or Codex can
-          launch your app, inspect the live widget tree, click and type through the app's own event
-          path, capture exact swapchain PNG screenshots, check motion continuity, and profile frame
-          times — without OS screen-scraping or accessibility hacks, on macOS, Linux (Wayland/X11),
-          and Windows.
+          launch or attach to your app, inspect the live widget tree, click and type through the
+          app's own event path, capture exact swapchain PNG screenshots, check motion continuity,
+          and profile frame times — without OS screen-scraping or accessibility hacks, across macOS,
+          Linux (Wayland/X11), Windows, and browser (WebAssembly / WebGPU) targets.
         </p>
 
         <p>
           <strong>1. Expose an opt-in <code>devtools</code> feature in your app's <code>Cargo.toml</code></strong>
-          (so agent/debug runs start the local WebSocket inspector on port <code>9229</code> while
-          release binaries keep zero devtools overhead):
+          (so desktop debug runs listen on port <code>9229</code> and browser WASM builds reverse-connect
+          to <code>ws://127.0.0.1:9229</code>, while release binaries keep zero devtools overhead):
         </p>
 
         <pre class="code-block"><code><span class="kw">[features]</span>
@@ -453,14 +453,26 @@ claude mcp add lumina -- lumina-mcp</code></pre>
         </p>
 
         <pre class="code-block"><code>To verify UI changes live, use the `lumina` MCP server:
-- Call `launch` with `features: ["devtools"]` (or `connect` to a running `cargo run --features devtools` process).
+- Desktop: call `launch` with `features: ["devtools"]` (or `connect` to a running `cargo run --features devtools` process).
+- Browser (WASM): call `listen` (default `127.0.0.1:9229`) and open your app served with `trunk serve --features devtools` (override the port via `?devtools=9230`, or disable with `?devtools=off`).
 - Inspect bounds/keys with `list_elements`, drive flows with `click` / `type_text` / `press_key` / `scroll` / `resize`.
 - Visually verify with `screenshot`, check animations with `check_continuity`, and profile with `get_frame_stats`.</code></pre>
 
         <p>
+          <strong>Browser (WASM) parity:</strong> Because browsers cannot bind a listening socket,
+          calling <code>listen</code> in <code>lumina-mcp</code> binds a local loopback WebSocket
+          server that your browser tab dials automatically with reconnect backoff — no
+          <code>lumina-builder</code> required. Once connected, <code>list_elements</code>,
+          synthetic input replay (<code>click</code>, <code>drag</code>, <code>scroll</code>,
+          <code>type_text</code>, <code>press_key</code>), <code>check_continuity</code>, and async
+          WebGPU canvas <code>screenshot</code> capture all work over the same protocol, and
+          <code>lumina-mcp</code> re-attaches automatically across page and Trunk live reloads.
+        </p>
+
+        <p>
           You can also connect <a href="/docs/builder/live-connect.html">Lumina Builder's Live Connect</a>
-          to the same <code>cargo run --features devtools</code> process to inspect styles and live-edit
-          properties interactively.
+          to the same desktop or browser <code>--features devtools</code> app to inspect styles and
+          live-edit properties interactively.
         </p>
       </section>
 

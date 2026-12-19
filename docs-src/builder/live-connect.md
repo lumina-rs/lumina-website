@@ -59,6 +59,9 @@ lumina_ui::app("My Web App")
 
 URL precedence on `wasm32` is `?devtools=...` in the page query string, then `.devtools_url(url)`, then `ws://127.0.0.1:<devtools_port|9229>`.
 
+> [!TIP]
+> The exact same `--features devtools` browser build also works standalone with `lumina-mcp`'s `listen` tool — no Builder window required — giving AI agents full `list_elements`, synthetic input replay, `check_continuity`, and async WebGPU swapchain `screenshot` parity in the browser. See [AI Agents & Live Inspection (MCP)](/docs/getting-started.html#ai-agents-mcp).
+
 ## 2. Connect from Lumina Builder
 
 Open Lumina Builder on desktop and click **Connect** in the top-right toolbar, then choose the connection mode matching your target:
