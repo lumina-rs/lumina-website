@@ -54,7 +54,7 @@ Beyond Builder's own editor hotkeys, you can define **app-level keyboard shortcu
 
 ## Form validation rules
 
-Input widgets (`TextInput`, `TextArea`, `NumberInput`, `DatePicker`, and `Select`) expose a **Validation** section in the Inspector. Add one or more `ValidationRule` entries and pick a `ValidationTrigger`:
+Input widgets (`TextInput`, `TextArea`, `NumberInput`, `DatePicker`, `Select`, and `Combobox`) expose a **Validation** section in the Inspector. Add one or more `ValidationRule` entries and pick a `ValidationTrigger`:
 
 | Trigger | When Rules Evaluate |
 |---|---|

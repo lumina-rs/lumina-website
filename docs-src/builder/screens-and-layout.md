@@ -32,13 +32,13 @@ Every `WidgetNode` supports three organizational flags in the Layers tree and In
 
 ## Widget Palette catalog
 
-Builder ships 40 built-in widgets plus a `Repeater` preset grouped across nine categories, alongside your project's reusable components and custom widgets:
+Builder ships 41 built-in widgets plus a `Repeater` preset grouped across nine categories, alongside your project's reusable components and custom widgets:
 
 | Category | Widgets |
 |---|---|
 | **Layout** | `VStack`, `HStack`, `ZStack`, `Spacer`, `Divider`, `RouteOutlet`, `ComponentSlot` |
 | **Containers** | `ScrollView`, `SplitView`, `Panel` |
-| **Input** | `Button`, `Checkbox`, `Toggle`, `RadioGroup`, `Slider`, `TextInput`, `TextArea`, `NumberInput`, `ColorPicker`, `DatePicker`, `Calendar`, `Select` |
+| **Input** | `Button`, `Checkbox`, `Toggle`, `RadioGroup`, `Slider`, `TextInput`, `TextArea`, `NumberInput`, `ColorPicker`, `DatePicker`, `Calendar`, `Select`, `Combobox` |
 | **Display** | `Label`, `Image`, `Icon`, `Tabs`, `ProgressBar`, `Badge`, `Chip` |
 | **Data** | `Table`, `TreeView`, `ListView`, `Repeater` |
 | **Compound** | `RichLabel`, `IconButton`, `Menu` |
