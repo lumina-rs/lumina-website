@@ -1392,9 +1392,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-engine"
-version = "0.1.3"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f18c98af6c256e97abc5313c4cdc2d619a124e6f10560500e844a15f8faee6fd"
+checksum = "10d6be3d2f17606988052c9975e460870bdf4316f72e7d3d61c9f0204ed34efd"
 dependencies = [
  "accesskit",
  "accesskit_winit",
@@ -1418,6 +1418,7 @@ dependencies = [
  "taffy",
  "thiserror 2.0.18",
  "tracing",
+ "unicode-bidi",
  "unicode-script",
  "unicode-segmentation",
  "wasm-bindgen",
@@ -1433,9 +1434,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-ui"
-version = "0.1.2"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38f1d8b01238cb1928b7c3e48d7047250502d9e2ba2dc04b0cc6d9fe31465e4c"
+checksum = "7417f24f39432c8815407f44f98adb354984ab1ceeb8a70e511550e48aea0140"
 dependencies = [
  "console_error_panic_hook",
  "lumina-engine",

@@ -31,13 +31,17 @@ You can launch Builder in two ways:
 - **Natively on desktop** (macOS, Linux, Windows) with full filesystem save/load, `<project>.lumina.history/` snapshots, custom widget manifest hot-reloading (`widgets/*.json`), [Live Connect](./live-connect.md) runtime inspection over WebSocket, and integrated `cargo-ship` packaging:
 
 ```bash
+cargo install lumina-builder
+lumina-builder
+```
+
+Or build from source (dependencies resolve from crates.io, no sibling checkouts needed):
+
+```bash
 git clone https://github.com/lumina-rs/lumina-builder
 cd lumina-builder
 cargo run
 ```
-
-> [!NOTE]
-> While local path dependencies are active in development, running from source requires sibling checkouts of `lumina`, `lumina-ui`, `fontdf`, `android-text-input`, `lumina-devtools`, and `cargo-ship` alongside `lumina-builder`. Once `0.1.0` is published on crates.io, you can also install directly with `cargo install lumina-builder`.
 
 ## Your first app in ten minutes
 
