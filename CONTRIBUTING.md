@@ -1,6 +1,6 @@
 # Contributing to the Lumina Website
 
-The site is plain HTML and CSS with no framework and no build step, plus two WebAssembly targets built with Trunk — the landing-page widget gallery (`demo/`) and the full Lumina Builder (`builder-app/`). Contributions of prose, pages, and demo code are all welcome, and so are reports of things that are wrong.
+The site is plain HTML and CSS with no framework and no build step, plus three WebAssembly targets built with Trunk — the landing-page demo (`demo/`), the full `lumina-ui` widget gallery (`widgets-app/`), and the full Lumina Builder (`builder-app/`). Contributions of prose, pages, and demo code are all welcome, and so are reports of things that are wrong.
 
 ## Reporting Problems
 
@@ -31,23 +31,23 @@ The site describes a project with active peers — iced, egui, Slint, Floem, GPU
 
 ## The WASM Apps
 
-`demo/` depends on `lumina` and `lumina-ui`, and `builder-app/` compiles the sibling `lumina-builder` crate through relative paths, so this repository must be checked out beside them. Build both with:
+`demo/`, `widgets-app/`, and `builder-app/` all resolve `lumina-engine`, `lumina-ui`, and `lumina-builder` from crates.io, so the repository builds standalone without sibling checkouts. Build all three with:
 
 ```bash
 rustup target add wasm32-unknown-unknown
 cargo install trunk
-./build.sh          # release builds into demo/dist/ and builder-app/dist/
+./build.sh          # release builds into demo/dist/, widgets-app/dist/, and builder-app/dist/
 ./build.sh serve    # then serve the whole site on http://localhost:8888
 ```
 
-Because the WASM apps follow the sibling crates' APIs, they break when those move, not when this repo changes. CI builds them on every push and on a weekly schedule for that reason. If a sibling change breaks the demo, the fix belongs here, in the same spirit as updating an example.
+Because each WASM app pins its crate versions in `Cargo.lock` (`demo/Cargo.lock`, `widgets-app/Cargo.lock`, `builder-app/Cargo.lock`), bump the manifests and lockfiles after publishing new Lumina crate releases. CI builds all three on every push and on a weekly schedule.
 
 ## Before You Open a PR
 
 - Open every page you touched from `./build.sh serve`, in both themes.
-- Run `trunk build` in `demo/` or `builder-app/` if you touched either target.
+- Run `trunk build` in `demo/`, `widgets-app/`, or `builder-app/` if you touched any of those targets.
 - Run `./build.sh docs` if you edited `docs-src/` or `docgen/`.
-- Don't commit `docs/builder/`, `demo/dist/`, or `builder-app/dist/`; all three are generated and ignored.
+- Don't commit `docs/builder/`, `demo/dist/`, `widgets-app/dist/`, or `builder-app/dist/`; all four are generated and ignored.
 
 ## Reporting Vulnerabilities
 

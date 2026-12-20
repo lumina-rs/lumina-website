@@ -1,0 +1,20 @@
+[package]
+name = "lumina-website-builder"
+version = "0.1.0"
+edition = "2024"
+description = "Full Lumina Builder compiled to WebAssembly + WebGPU"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Exclude from any parent workspace
+[workspace]
+
+[dependencies]
+lumina-builder = "0.2.1"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

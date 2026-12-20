@@ -52,6 +52,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: demo
+          cache-on-failure: true
 
       - name: Install trunk
         run: |
@@ -89,13 +90,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: lumina-website
-
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/lumina-builder
-          path: lumina-builder
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -103,8 +97,8 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: lumina-builder
-          key: wasm32
+          workspaces: builder-app
+          cache-on-failure: true
 
       - name: Install trunk
         run: |
@@ -113,4 +107,4 @@ jobs:
 
       - name: Trunk-build the full Lumina Builder web app
         run: trunk build
-        working-directory: lumina-website/builder-app
+        working-directory: builder-app

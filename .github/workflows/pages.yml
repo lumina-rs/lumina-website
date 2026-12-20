@@ -26,16 +26,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # Sibling layout: builder-app/ reaches lumina-builder via
-      # `../../lumina-builder`. demo/ resolves lumina-engine and lumina-ui from
-      # crates.io.
+      # All three WASM apps (demo/, widgets-app/, builder-app/) resolve their
+      # Lumina dependencies from crates.io, so no sibling checkouts are needed.
       - uses: actions/checkout@v4
-        with:
-          path: lumina-website
-      - uses: actions/checkout@v4
-        with:
-          repository: lumina-rs/lumina-builder
-          path: lumina-builder
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -44,10 +37,10 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: |
-            lumina-website/docgen
-            lumina-website/demo
-            lumina-website/widgets-app
-            lumina-builder
+            docgen
+            demo
+            widgets-app
+            builder-app
           key: pages-wasm32-release
           cache-on-failure: true
 
@@ -58,10 +51,8 @@ jobs:
 
       - name: Build docs, widget-gallery demo, and Lumina Builder WASM apps
         run: ./build.sh
-        working-directory: lumina-website
 
       - name: Stage static site artifact
-        working-directory: lumina-website
         run: |
           rm -rf _site
           mkdir -p _site/demo _site/widgets-app _site/builder-app
@@ -77,7 +68,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: lumina-website/_site
+          path: _site
 
   deploy:
     needs: build

@@ -14,7 +14,7 @@ a live widget-gallery demo, and the full Lumina Builder compiled to WebAssembly.
 | `assets/` | Real Lumina-rendered captures for the engine showcase, Builder preview, WebGPU fallback, and social card. |
 | `demo/` | The compact multi-theme mini-app embedded on the landing page: a Rust crate compiled to WASM with [Trunk](https://trunkrs.dev). |
 | `widgets-app/` | The full 10-section `lumina-ui` Widget Gallery (`widgets_demo`) compiled to WASM for `/try-widgets.html`. |
-| `builder-app/` | Trunk wrapper that compiles the sibling `lumina-builder` crate to WASM for `/try-builder.html`. |
+| `builder-app/` | Full `lumina-builder` compiled to WASM via crates.io for `/try-builder.html`. |
 
 ## Prerequisites
 
@@ -25,18 +25,12 @@ rustup target add wasm32-unknown-unknown
 cargo install trunk
 ```
 
-`demo/` resolves `lumina-engine` and `lumina-ui` from crates.io, so it builds standalone. Building `builder-app/` compiles the sibling `lumina-builder` repository via `../../lumina-builder`, so `./build.sh` expects `lumina-builder/` alongside `lumina-website/`:
-
-```
-workspace/
-├── lumina-builder/
-└── lumina-website/
-```
+All three WASM apps (`demo/`, `widgets-app/`, and `builder-app/`) resolve `lumina-engine`, `lumina-ui`, and `lumina-builder` from crates.io, so `./build.sh` runs completely standalone with no sibling checkouts required.
 
 ## Building and serving
 
 ```sh
-./build.sh          # build docs/builder/, demo/dist/, and builder-app/dist/ (release)
+./build.sh          # build docs/builder/, demo/dist/, widgets-app/dist/, and builder-app/dist/ (release)
 ./build.sh docs     # rebuild only docs/builder/ from docs-src/ (fast, no trunk needed)
 ./build.sh serve    # build everything, then serve the whole site on http://localhost:8888
 ```
@@ -45,8 +39,8 @@ workspace/
 
 ## Deploying
 
-The deployable artifact is this directory as-is, plus freshly built `demo/dist/` and
-`builder-app/dist/`. Any static host works — there is no server-side code.
+The deployable artifact is this directory as-is, plus freshly built `demo/dist/`,
+`widgets-app/dist/`, and `builder-app/dist/`. Any static host works — there is no server-side code.
 
 ## Contributing
 

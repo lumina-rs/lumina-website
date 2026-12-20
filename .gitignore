@@ -3,6 +3,7 @@ demo/target/
 demo/dist/
 widgets-app/target/
 widgets-app/dist/
+builder-app/target/
 builder-app/dist/
 docgen/target/
 
