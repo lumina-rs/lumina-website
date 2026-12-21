@@ -177,6 +177,9 @@ function launchChrome(chromePath, profileDir) {
     "--no-default-browser-check",
     "--disable-extensions",
     "--disable-background-networking",
+    "--disable-background-timer-throttling",
+    "--disable-renderer-backgrounding",
+    "--disable-backgrounding-occluded-windows",
     "--disable-dev-shm-usage",
     "--window-size=1280,800",
     `--user-data-dir=${profileDir}`,
@@ -188,9 +191,11 @@ function launchChrome(chromePath, profileDir) {
       0,
       "--no-sandbox",
       "--disable-gpu-sandbox",
+      "--use-angle=swiftshader",
       "--enable-unsafe-swiftshader",
-      "--enable-unsafe-webgpu",
+      "--use-vulkan=swiftshader",
       "--enable-features=Vulkan",
+      "--enable-unsafe-webgpu",
     );
   }
   return spawn(chromePath, args, { stdio: ["ignore", "pipe", "pipe"] });
