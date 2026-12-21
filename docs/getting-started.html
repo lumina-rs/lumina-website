@@ -472,9 +472,12 @@ lumina-ui = { version = <span class="str">"0.2"</span>, features = [<span class=
           <code>TestHarness::click</code> checks real hit-testing and overlay occlusion (returning
           <code>TestError::NotHittable</code> if a modal backdrop or sibling covers the control),
           <code>TestHarness::from_app</code> wires <code>AppBuilder</code> shortcuts, intervals, and
-          <code>MainThreadSender</code> on CPU, and <code>test-harness-gpu</code> adds offscreen
-          GPU <code>render()</code>, <code>FidelityReport</code> drop checking, and same-run
-          <code>compare_renders</code> reftests.
+          <code>MainThreadSender</code> on CPU, <code>record_continuity</code> /
+          <code>record_continuity_sequence</code> enforce frame-by-frame motion continuity
+          (<code>ContinuityPolicy::smooth()</code> / <code>instant()</code>) without a GPU, and
+          <code>test-harness-gpu</code> adds offscreen GPU <code>render()</code>,
+          <code>FidelityReport</code> drop checking, and same-run <code>compare_renders</code>
+          reftests.
         </p>
       </section>
 
