@@ -75,6 +75,7 @@
       <a href="#state" class="sidebar-link" onclick="closeDocsSidebar()">Reactive State</a>
       <a href="#layout" class="sidebar-link" onclick="closeDocsSidebar()">Layout</a>
       <a href="#theming" class="sidebar-link" onclick="closeDocsSidebar()">Theming</a>
+      <a href="#testing" class="sidebar-link" onclick="closeDocsSidebar()">Testing Your App</a>
       <a href="#ai-agents-mcp" class="sidebar-link" onclick="closeDocsSidebar()">AI Agents &amp; MCP</a>
       <a href="#release-builds" class="sidebar-link" onclick="closeDocsSidebar()">Release Builds</a>
       <a href="#next" class="sidebar-link" onclick="closeDocsSidebar()">Next Steps</a>
@@ -425,6 +426,55 @@ ThemeContext::set_current(ThemeContext::new(custom.clone(), custom));</code></pr
         <p>
           Themes are plain data — colors, spacing tokens, corner radii, and spring parameters — so
           you can version or share them as <code>.theme.toml</code> files.
+        </p>
+      </section>
+
+      <!-- ─── Testing Your App ─── -->
+      <section id="testing">
+        <h2>Testing Your App</h2>
+        <p>
+          Add the lean CPU-only <code>test-harness</code> feature under
+          <code>[dev-dependencies]</code> to test widgets, focus order, overlays, IME, shortcuts,
+          and reactive/async state through real layout and event dispatch in <code>cargo test</code>
+          — no GPU or display server required:
+        </p>
+
+        <pre class="code-block"><code><span class="kw">[dev-dependencies]</span>
+lumina-ui = { version = <span class="str">"0.2"</span>, features = [<span class="str">"test-harness"</span>] }</code></pre>
+
+        <pre class="code-block"><code><span class="kw">use</span> std::time::Duration;
+<span class="kw">use</span> lumina::Signal;
+<span class="kw">use</span> lumina_ui::prelude::*;
+<span class="kw">use</span> lumina_ui::testing::{TestError, TestHarness, by_label, by_text};
+
+#[test]
+<span class="kw">fn</span> counter_increments() -&gt; Result&lt;(), TestError&gt; {
+    <span class="kw">let</span> count = Signal::new(<span class="num">0u32</span>);
+    <span class="kw">let</span> c = count.clone();
+    <span class="kw">let mut</span> harness = TestHarness::new(<span class="num">400</span>, <span class="num">300</span>, <span class="kw">move</span> || {
+        <span class="kw">let</span> c_click = c.clone();
+        vstack([
+            label(format!(<span class="str">"Count: {}"</span>, c.get())).build(),
+            button(<span class="str">"Increment"</span>)
+                .build()
+                .on_click(<span class="kw">move</span> || c_click.set(c_click.get() + <span class="num">1</span>)),
+        ])
+        .build()
+    })?;
+
+    harness.click(&amp;by_label(<span class="str">"Increment"</span>))?;
+    harness.run_until_idle(Duration::from_secs(<span class="num">1</span>))?;
+    assert!(harness.find(&amp;by_text(<span class="str">"Count: 1"</span>)).is_ok());
+    Ok(())
+}</code></pre>
+
+        <p>
+          <code>TestHarness::click</code> checks real hit-testing and overlay occlusion (returning
+          <code>TestError::NotHittable</code> if a modal backdrop or sibling covers the control),
+          <code>TestHarness::from_app</code> wires <code>AppBuilder</code> shortcuts, intervals, and
+          <code>MainThreadSender</code> on CPU, and <code>test-harness-gpu</code> adds offscreen
+          GPU <code>render()</code>, <code>FidelityReport</code> drop checking, and same-run
+          <code>compare_renders</code> reftests.
         </p>
       </section>
 
