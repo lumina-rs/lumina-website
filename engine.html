@@ -357,17 +357,18 @@
     <h2>One renderer, every GPU&nbsp;target</h2>
     <p class="section-lead">
       Your app brings the same scene graph, shaders, and materials to Linux, macOS, Windows, and
-      WebGPU browsers — without per-platform drawing backends.
+      WebGPU browsers — with experimental Vulkan/Metal mobile targets on Android and iOS — without
+      per-platform drawing backends.
     </p>
 
     <div class="platform-grid">
       <div class="platform-card">
         <div class="platform-name">Vulkan</div>
-        <div class="platform-os">Linux &middot; SteamOS &middot; Windows</div>
+        <div class="platform-os">Linux &middot; SteamOS &middot; Windows &middot; Android (experimental)</div>
       </div>
       <div class="platform-card">
         <div class="platform-name">Metal</div>
-        <div class="platform-os">macOS</div>
+        <div class="platform-os">macOS &middot; iOS (experimental)</div>
       </div>
       <div class="platform-card">
         <div class="platform-name">DirectX 12</div>
@@ -385,8 +386,14 @@
 
     <p class="platform-note">
       Visual features are verified with headless pixel assertions and same-run reftests across
-      backends. The DRM/KMS direct-display path builds and passes its tests as of September 2026,
-      and has not yet been verified on physical kiosk hardware.
+      backends. As of December 2026, Android (Vulkan, touch, safe-area insets, system fonts, and
+      soft-keyboard IME via <code>android-text-input</code>) is verified on Pixel 9 Pro hardware
+      and in the Android Emulator; iOS (Metal, <code>UIScene</code> lifecycle, safe-area insets,
+      system fonts, and <code>UITextInput</code> soft keyboards via <code>ios-text-input</code>) is
+      verified on the iOS 27 Simulator (physical device testing, TalkBack/VoiceOver mobile
+      accessibility, and store packaging are still pending). The DRM/KMS direct-display path builds
+      and passes its tests as of September 2026, and has not yet been verified on physical kiosk
+      hardware.
     </p>
   </div>
 </section>
