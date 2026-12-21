@@ -76,6 +76,8 @@
       <a href="/docs/getting-started.html#state" class="sidebar-link">Reactive State</a>
       <a href="/docs/getting-started.html#layout" class="sidebar-link">Layout</a>
       <a href="/docs/getting-started.html#theming" class="sidebar-link">Theming</a>
+      <a href="/docs/testing.html" class="sidebar-link">Testing Guide</a>
+      <a href="/docs/getting-started.html#ai-agents-mcp" class="sidebar-link">AI Agents &amp; MCP</a>
     </div>
 
     <div class="sidebar-section">
@@ -113,7 +115,6 @@
       <span class="sidebar-planned">Widget Catalog</span>
       <span class="sidebar-planned">Views, Styles &amp; Materials</span>
       <span class="sidebar-planned">Custom Themes (.theme.toml)</span>
-      <span class="sidebar-planned">Accessibility Testing</span>
       <span class="sidebar-planned">Deploying to WebAssembly</span>
     </div>
   </aside>
@@ -127,7 +128,7 @@
       <p>Guides, quick reference, and crate links for building GPU-accelerated desktop and WebGPU interfaces in Rust.</p>
     </div>
 
-    <!-- Live entry cards (6 working cards = 3x2) -->
+    <!-- Live entry cards (8 working cards = 4x2) -->
     <div class="docs-cards">
       <a href="/docs/getting-started.html" class="docs-card docs-card-primary">
         <div class="docs-card-icon" aria-hidden="true">
@@ -142,6 +143,19 @@
         <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
       </a>
 
+      <a href="/docs/testing.html" class="docs-card docs-card-primary">
+        <div class="docs-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <div class="docs-card-body">
+          <h2>Testing Guide</h2>
+          <p>Test apps on CPU in <code>cargo test</code> with <code>TestHarness</code> — AccessKit queries, occlusion checks, IME, motion continuity gates, and opt-in GPU reftests.</p>
+        </div>
+        <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
+      </a>
+
       <a href="/docs/builder/" class="docs-card docs-card-primary">
         <div class="docs-card-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -151,6 +165,19 @@
         <div class="docs-card-body">
           <h2>Builder Manual</h2>
           <p>In-depth 15-chapter guide covering all five workspaces, design tokens, accessibility auditing, Live Connect, repeaters, node states, custom widgets, codegen, and <code>cargo-ship</code>.</p>
+        </div>
+        <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
+      </a>
+
+      <a href="/docs/getting-started.html#ai-agents-mcp" class="docs-card">
+        <div class="docs-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <div class="docs-card-body">
+          <h2>AI Agents &amp; MCP</h2>
+          <p>Attach <code>lumina-mcp</code> to live desktop or WebGPU apps to inspect widgets, inject input, capture screenshots, and check continuity.</p>
         </div>
         <div class="docs-card-arrow" aria-hidden="true">&rarr;</div>
       </a>
@@ -248,8 +275,9 @@ trunk build --release</code></pre>
         </div>
         <div class="ecosystem-card ecosystem-card-accent">
           <div class="ecosystem-name">lumina-ui</div>
-          <p>Widget toolkit — buttons, inputs, sliders, toggles, menus, overlays, themes, navigation, and app runner.</p>
+          <p>Widget toolkit — buttons, inputs, sliders, toggles, menus, overlays, themes, navigation, app runner, and CPU/GPU <code>TestHarness</code>.</p>
           <div class="ecosystem-links">
+            <a href="/docs/testing.html">Testing Guide</a>
             <a href="https://github.com/lumina-rs/lumina-ui">GitHub</a>
             <a href="https://docs.rs/lumina-ui">docs.rs</a>
           </div>
@@ -279,9 +307,9 @@ trunk build --release</code></pre>
       <h2>More guides in progress</h2>
       <div class="planned-note">
         <strong>Pre-1.0 docs:</strong> Long-form guides for the widget catalog, custom <code>.theme.toml</code> authoring,
-        accessibility testing, and WebAssembly packaging are still being written. Until they land,
+        and WebAssembly packaging are still being written. Until they land,
         the crate rustdocs (<a href="https://docs.rs/lumina-ui">lumina-ui</a>,
-        <a href="https://docs.rs/lumina-engine">lumina-engine</a>) and the runnable examples in both
+        <a href="https://docs.rs/lumina-engine">lumina-engine</a>), the <a href="/docs/testing.html">Testing Guide</a>, and the runnable examples in both
         repositories are kept up to date with every API change.
       </div>
     </div>

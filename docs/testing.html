@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testing Guide — Lumina</title>
+  <meta name="description" content="Test Lumina UI apps and custom widgets in cargo test with TestHarness: AccessKit-first queries, occlusion-checked clicks, IME, async convergence, motion continuity, and offscreen GPU reftests.">
+  <meta property="og:title" content="Testing Guide — Lumina">
+  <meta property="og:description" content="CPU-fast, AccessKit-first UI testing, motion continuity gates, and opt-in GPU reftests for Lumina UI applications.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lumina-rs.org/assets/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="docs-body">
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- chrome:nav active="docs-section" -->
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </a>
+    <div class="nav-links">
+      <a href="/engine.html">Engine</a>
+      <a href="/ui.html">UI</a>
+      <a href="/builder.html">Builder</a>
+      <a href="/docs/" class="nav-link-active">Docs</a>
+      <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/ui.html" onclick="closeMobileMenu()">UI</a>
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
+    <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
+    <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
+  </div>
+</nav>
+<!-- /chrome:nav -->
+
+<div class="docs-layout">
+  <div class="docs-mobile-bar">
+    <button type="button" class="docs-sidebar-toggle" aria-expanded="false" aria-controls="docs-sidebar" onclick="toggleDocsSidebar(this)">
+      On this page
+    </button>
+  </div>
+
+  <aside class="docs-sidebar" id="docs-sidebar" aria-label="Testing guide">
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Testing Guide</div>
+      <a href="#why-test-harness" class="sidebar-link" onclick="closeDocsSidebar()">Philosophy &amp; Pyramid</a>
+      <a href="#setup" class="sidebar-link" onclick="closeDocsSidebar()">Installation &amp; Features</a>
+      <a href="#first-test" class="sidebar-link" onclick="closeDocsSidebar()">Your First Test</a>
+      <a href="#queries" class="sidebar-link" onclick="closeDocsSidebar()">Querying the Tree</a>
+      <a href="#input-occlusion" class="sidebar-link" onclick="closeDocsSidebar()">Input, IME &amp; Occlusion</a>
+      <a href="#full-apps" class="sidebar-link" onclick="closeDocsSidebar()">Full Apps, Clock &amp; Async</a>
+      <a href="#config-environments" class="sidebar-link" onclick="closeDocsSidebar()">Themes, RTL &amp; Preferences</a>
+      <a href="#motion-continuity" class="sidebar-link" onclick="closeDocsSidebar()">Motion Continuity Gates</a>
+      <a href="#gpu-reftests" class="sidebar-link" onclick="closeDocsSidebar()">GPU &amp; Visual Reftests</a>
+      <a href="#recipes-ci" class="sidebar-link" onclick="closeDocsSidebar()">Recipes &amp; Headless CI</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Also see</div>
+      <a href="/docs/" class="sidebar-link">Docs Overview</a>
+      <a href="/docs/getting-started.html" class="sidebar-link">Getting Started</a>
+      <a href="/docs/builder/" class="sidebar-link">Builder Manual</a>
+      <a href="/ui.html" class="sidebar-link">Lumina UI &amp; Widgets</a>
+      <a href="https://docs.rs/lumina-ui/latest/lumina_ui/testing/" class="sidebar-link">lumina_ui::testing API</a>
+      <a href="https://github.com/lumina-rs/lumina-ui/blob/main/docs/reference/TESTING.md" class="sidebar-link">TESTING.md (GitHub)</a>
+    </div>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <article class="docs-article">
+
+      <div class="article-header">
+        <div class="article-breadcrumb"><a href="/docs/">Docs</a> / Testing Guide</div>
+        <h1>Testing Lumina UI Apps</h1>
+        <p class="article-lead">
+          Write fast, deterministic UI tests right inside <code>cargo test</code> — querying controls the
+          same way users and screen readers find them, driving real layout and occlusion-checked input,
+          enforcing smooth motion continuity, and opting into offscreen GPU reftests when pixels matter.
+        </p>
+        <div class="article-meta">
+          <span>lumina-ui 0.2.1+</span>
+          <span>Pure CPU by default</span>
+          <span>No GPU or display server required</span>
+        </div>
+      </div>
+
+      <!-- ─── Philosophy & Pyramid ─── -->
+      <section id="why-test-harness">
+        <h2>Philosophy &amp; Testing Pyramid</h2>
+        <p>
+          <code>lumina_ui::testing::TestHarness</code> follows the same guiding principle as
+          <strong>Testing Library</strong> and <strong>Playwright</strong>: test what a user can
+          actually see, reach, and operate — not internal state mutations or private widget trees.
+        </p>
+        <p>
+          Every query walks the live laid-out tree and active overlays front-to-back using AccessKit
+          roles and labels. Every pointer click checks real hit-testing and occlusion before firing.
+          And because the entire layout, text shaping, accessibility, reactive, and 240&nbsp;Hz spring
+          pipeline runs on CPU with a deterministic virtual clock, tests execute in milliseconds in
+          standard <code>cargo test</code> with zero Xvfb, zero GPU driver flakes, and zero sleep calls.
+        </p>
+
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Tool / Feature</th>
+                <th>Runs on</th>
+                <th>Best for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Widgets, Flows &amp; Continuity</strong></td>
+                <td><code>TestHarness</code> (<code>test-harness</code>)</td>
+                <td>Pure CPU in <code>cargo test</code></td>
+                <td>Component behavior, forms, modals, focus order, shortcuts, IME, async <code>Resource</code>s, RTL/dark mode, and motion continuity gates.</td>
+              </tr>
+              <tr>
+                <td><strong>Visual &amp; Fidelity Reftests</strong></td>
+                <td><code>TestHarness</code> (<code>test-harness-gpu</code>)</td>
+                <td>Offscreen GPU (<code>HeadlessContext</code>)</td>
+                <td>Same-run pixel diffs (<code>compare_renders</code>), shader/material output, and zero-drop <code>FidelityReport</code> verification.</td>
+              </tr>
+              <tr>
+                <td><strong>Live Desktop &amp; Browser E2E</strong></td>
+                <td><code>lumina-mcp</code> / Live Connect (<code>devtools</code>)</td>
+                <td>Running native or WebGPU app</td>
+                <td>Driving full packaged apps over WebSocket, capturing swapchain PNGs, and AI-assisted visual verification. See <a href="/docs/getting-started.html#ai-agents-mcp">AI Agents &amp; MCP</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── Installation & Features ─── -->
+      <section id="setup">
+        <h2>Installation &amp; Cargo Features</h2>
+        <p>
+          Enable <code>test-harness</code> under <code>[dev-dependencies]</code> so your shipped
+          application pays <strong>zero compile-time or binary-size overhead</strong>:
+        </p>
+
+        <pre class="code-block"><code><span class="kw">[dependencies]</span>
+lumina-ui = <span class="str">"0.2.1"</span>
+
+<span class="kw">[dev-dependencies]</span>
+<span class="cm"># Pure CPU test harness — runs in standard `cargo test` without a GPU</span>
+lumina-ui = { version = <span class="str">"0.2.1"</span>, features = [<span class="str">"test-harness"</span>] }
+
+<span class="cm"># Optional: add offscreen GPU rendering, FidelityReport checks, and reftests</span>
+<span class="cm"># lumina-ui = { version = "0.2.1", features = ["test-harness-gpu"] }</span></code></pre>
+
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Dependency Footprint</th>
+                <th>What It Enables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>test-harness</code></td>
+                <td>Pure CPU (<code>default-fonts</code> only; no <code>winit</code>, <code>pollster</code>, <code>resvg</code>, <code>arboard</code>, or <code>rfd</code>)</td>
+                <td><code>TestHarness</code>, <code>TestConfig</code>, <code>TestError</code>, AccessKit-first queries, occlusion-checked input, IME, 240&nbsp;Hz virtual clock, <code>run_until_idle</code>, <code>from_app</code> (with <code>app-runner</code>), CPU motion continuity, and RAII thread-local isolation.</td>
+              </tr>
+              <tr>
+                <td><code>test-harness-gpu</code></td>
+                <td><code>test-harness</code> + <code>lumina/testing</code> + <code>pollster</code> + <code>wgpu</code> (never pulls <code>example-scenes</code>)</td>
+                <td><code>new_gpu</code>, <code>from_view_gpu</code>, <code>from_app_gpu</code>, <code>render()</code>, <code>RenderedFrame</code>, automatic <code>FidelityReport</code> drop checking, <code>compare_renders</code>, and <code>capture_for_review</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Parallel-safe by construction</div>
+          <p>
+            Every <code>TestHarness</code> saves and restores thread-local <code>ThemeContext</code>,
+            <code>viewport()</code>, <code>SystemPreferences</code>, and the async task spawner on
+            <code>Drop</code>, so parallel <code>cargo test</code> threads stay isolated without global
+            mutexes.
+          </p>
+        </div>
+      </section>
+
+      <!-- ─── Your First Test ─── -->
+      <section id="first-test">
+        <h2>Your First Test</h2>
+        <p>
+          Every fallible method on <code>TestHarness</code> returns <code>Result&lt;_, TestError&gt;</code>,
+          so test functions can return <code>Result&lt;(), TestError&gt;</code> and propagate failures
+          cleanly with <code>?</code> — printing exact tree diagnostics if a query or hit-test fails.
+        </p>
+
+        <pre class="code-block"><code><span class="kw">use</span> std::time::Duration;
+<span class="kw">use</span> lumina::{Role, Signal};
+<span class="kw">use</span> lumina_ui::prelude::*;
+<span class="kw">use</span> lumina_ui::testing::{TestError, TestHarness, by_label, by_role_and_label, by_text};
+
+#[test]
+<span class="kw">fn</span> counter_increments_on_click() -&gt; Result&lt;(), TestError&gt; {
+    <span class="kw">let</span> count = Signal::new(<span class="num">0u32</span>);
+    <span class="kw">let</span> c = count.clone();
+
+    <span class="kw">let mut</span> harness = TestHarness::new(<span class="num">400</span>, <span class="num">300</span>, <span class="kw">move</span> || {
+        <span class="kw">let</span> c_click = c.clone();
+        vstack([
+            label(format!(<span class="str">"Count: {}"</span>, c.get())).build(),
+            button(<span class="str">"Increment"</span>)
+                .build()
+                .on_click(<span class="kw">move</span> || c_click.set(c_click.get() + <span class="num">1</span>)),
+        ])
+        .gap(Space::Md)
+        .padding(Space::Md)
+        .build()
+    })?;
+
+    <span class="cm">// Query by accessible role + label — verifies screen-reader discoverability too</span>
+    <span class="kw">let</span> btn = harness.find(&amp;by_role_and_label(Role::Button, <span class="str">"Increment"</span>))?;
+    assert!(btn.bounds.width &gt; <span class="num">0.0</span>);
+
+    <span class="cm">// Click routes through real hit-testing and occlusion checks</span>
+    harness.click(&amp;by_label(<span class="str">"Increment"</span>))?;
+    harness.run_until_idle(Duration::from_secs(<span class="num">1</span>))?;
+
+    assert_eq!(count.get(), <span class="num">1</span>);
+    assert!(harness.find(&amp;by_text(<span class="str">"Count: 1"</span>)).is_ok());
+    Ok(())
+}</code></pre>
+      </section>
+
+      <!-- ─── Querying the Tree ─── -->
+      <section id="queries">
+        <h2>Querying the Tree (AccessKit-First)</h2>
+        <p>
+          <code>harness.find(&amp;target)</code> and <code>harness.find_all(&amp;target)</code> walk
+          active overlays front-to-back before the main view tree and return
+          <code>NodeSnapshot</code> values with window-space <code>bounds</code> (including overlay
+          and per-view transforms). Prefer semantic queries in this priority order:
+        </p>
+
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Query</th>
+                <th>Matches</th>
+                <th>When to use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1 (Best)</strong></td>
+                <td><code>by_role_and_label(Role::Button, "Save")</code></td>
+                <td>AccessKit <code>Role</code> + accessible name</td>
+                <td>Default choice for interactive controls — guarantees both role and label are exposed to VoiceOver, NVDA, and Orca.</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td><code>by_label("Save")</code></td>
+                <td>Accessible label</td>
+                <td>Unique labeled controls when the role is already obvious or checked on the returned snapshot.</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td><code>by_role(Role::Dialog)</code></td>
+                <td>AccessKit <code>Role</code></td>
+                <td>Structural landmarks such as dialogs, alerts, status bars, or enumerating all buttons via <code>find_all</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td><code>by_text("Count: 1")</code></td>
+                <td>Exact rendered text content</td>
+                <td>Non-interactive labels, validation messages, badges, and status text.</td>
+              </tr>
+              <tr>
+                <td><strong>5 (Escape hatch)</strong></td>
+                <td><code>by_key("sidebar")</code> / <code>by_id(id)</code></td>
+                <td>Declared <code>.key(...)</code> or <code>ViewId</code></td>
+                <td>Layout containers, repeated identical controls, or asserting exact geometry when no semantic distinction applies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Rich failure diagnostics &amp; <code>NodeSnapshot</code></h3>
+        <p>
+          <code>find()</code> requires a unique match: it returns <code>TestError::NotFound</code> when
+          nothing matches and <code>TestError::Ambiguous</code> (listing every matched node's role,
+          label, key, overlay layer, and bounds) when more than one node matches. Each returned
+          <code>NodeSnapshot</code> exposes:
+        </p>
+        <ul>
+          <li><strong>Identity &amp; geometry:</strong> <code>id</code>, <code>key</code>, <code>layer</code> (<code>Some(overlay_key)</code> inside an overlay or <code>None</code> in the main tree), <code>bounds</code>, and <code>center()</code>.</li>
+          <li><strong>Accessibility &amp; content:</strong> <code>role</code>, <code>label</code>, <code>text</code>, <code>value</code> (automatically masked to bullets for password fields), and <code>numeric_value</code> (sliders, progress bars, spin buttons).</li>
+          <li><strong>Live state:</strong> <code>focused</code>, <code>hovered</code>, <code>disabled</code>, <code>checked</code>, <code>expanded</code>, and <code>selected</code>.</li>
+        </ul>
+        <p>
+          You can also inspect <code>harness.focused()</code>, <code>harness.all_nodes()</code>,
+          <code>harness.bounds(id)</code>, <code>harness.style(id)</code>,
+          <code>harness.effective_style(id)</code>, <code>harness.text_runs()</code>, and
+          <code>harness.quad_count()</code>.
+        </p>
+      </section>
+
+      <!-- ─── Input, IME & Occlusion ─── -->
+      <section id="input-occlusion">
+        <h2>Driving Real Input, IME &amp; Occlusion Checks</h2>
+        <p>
+          Targeted pointer methods (<code>click</code>, <code>double_click</code>,
+          <code>right_click</code>, <code>hover</code>, <code>scroll</code>) do not invoke handlers
+          directly. They resolve the target's window-space center and verify via
+          <code>ViewTree::node_at</code> and overlay routing that a real user pointer at that coordinate
+          actually lands on the target or one of its descendants.
+        </p>
+
+        <div class="callout callout-info">
+          <div class="callout-title">Automatic occlusion detection (<code>TestError::NotHittable</code>)</div>
+          <p>
+            If a modal backdrop, popover, higher z-index sibling, or zero-size layout collapse covers
+            the control, <code>harness.click(&amp;by_label("Background Button"))</code> fails with
+            <code>Err(TestError::NotHittable { .. })</code> instead of silently clicking the covering
+            element. You can assert on <code>NotHittable</code> directly to verify modal isolation.
+          </p>
+        </div>
+
+        <pre class="code-block"><code><span class="kw">use</span> lumina::{Key, Modifiers, Role};
+<span class="kw">use</span> lumina_ui::testing::{TestError, TestHarness, by_label, by_role_and_label};
+
+<span class="cm">// Pointer, drag, and scroll</span>
+harness.hover(&amp;by_label(<span class="str">"Tooltip Trigger"</span>))?;
+harness.click(&amp;by_role_and_label(Role::Button, <span class="str">"Open Settings"</span>))?;
+harness.double_click(&amp;by_label(<span class="str">"Layer 1"</span>))?;
+harness.right_click(&amp;by_label(<span class="str">"Canvas Item"</span>))?;
+harness.scroll(&amp;by_key(<span class="str">"file-list"</span>), <span class="num">0.0</span>, -<span class="num">240.0</span>)?;
+harness.drag((<span class="num">200.0</span>, <span class="num">150.0</span>), (<span class="num">340.0</span>, <span class="num">150.0</span>), <span class="num">8</span>)?;
+
+<span class="cm">// Focus navigation, keyboard shortcuts, and text typing</span>
+harness.press_tab()?;
+assert_eq!(harness.focused().and_then(|n| n.label), Some(<span class="str">"Email"</span>.into()));
+harness.type_text(<span class="str">"ada@example.com"</span>)?;
+harness.press_key(Key::Enter, Modifiers::none())?;
+harness.press_key(Key::Z, Modifiers::ctrl())?;
+
+<span class="cm">// IME composition (CJK / dead keys)</span>
+harness.ime_preedit(<span class="str">"にほん"</span>, Some((<span class="num">0</span>, <span class="str">"にほん"</span>.len())))?;
+harness.ime_commit(<span class="str">"日本"</span>)?;</code></pre>
+
+        <p>
+          Low-level coordinate methods (<code>move_to</code>, <code>pointer_down</code>,
+          <code>pointer_up</code>, <code>click_at</code>, <code>scroll_at</code>) are also available for
+          canvas gestures, backdrop dismissal outside a modal, or split-pane drags.
+        </p>
+      </section>
+
+      <!-- ─── Full Apps, Clock & Async ─── -->
+      <section id="full-apps">
+        <h2>Testing Full Apps, Virtual Clock &amp; Async Tasks</h2>
+        <p>
+          To test an entire application — including global shortcuts registered on
+          <code>AppBuilder</code>, action bindings, <code>on_interval</code> timers,
+          <code>MainThreadSender</code> callbacks, and <code>after_layout</code> hooks — pass your
+          <code>AppBuilder</code> directly to <code>TestHarness::from_app</code>:
+        </p>
+
+        <pre class="code-block"><code><span class="kw">use</span> std::time::Duration;
+<span class="kw">use</span> lumina::{Key, Modifier, Modifiers, Shortcut, Signal};
+<span class="kw">use</span> lumina_ui::prelude::*;
+<span class="kw">use</span> lumina_ui::testing::{TestError, TestHarness, by_text};
+
+#[test]
+<span class="kw">fn</span> app_shortcuts_and_intervals_work_on_cpu() -&gt; Result&lt;(), TestError&gt; {
+    <span class="kw">let</span> saved = Signal::new(<span class="kw">false</span>);
+    <span class="kw">let</span> saved_shortcut = saved.clone();
+    <span class="kw">let</span> saved_view = saved.clone();
+    <span class="kw">let</span> ticks = Signal::new(<span class="num">0u32</span>);
+    <span class="kw">let</span> ticks_interval = ticks.clone();
+    <span class="kw">let</span> ticks_view = ticks.clone();
+
+    <span class="kw">let</span> builder = lumina_ui::app(<span class="str">"My App"</span>)
+        .size(<span class="num">800</span>, <span class="num">600</span>)
+        .global_shortcut(Shortcut::new(Modifier::Ctrl, Key::S), <span class="str">"Save"</span>, <span class="kw">move</span> || {
+            saved_shortcut.set(<span class="kw">true</span>);
+        })
+        .on_interval(Duration::from_millis(<span class="num">100</span>), <span class="kw">move</span> || {
+            ticks_interval.set(ticks_interval.get() + <span class="num">1</span>);
+        })
+        .build(<span class="kw">move</span> |_cx| {
+            vstack([
+                label(format!(<span class="str">"saved={}"</span>, saved_view.get())).build(),
+                label(format!(<span class="str">"ticks={}"</span>, ticks_view.get())).build(),
+            ])
+            .build()
+        });
+
+    <span class="kw">let mut</span> harness = TestHarness::from_app(builder)?;
+    harness.press_key(Key::S, Modifiers::ctrl())?;
+    assert!(harness.find(&amp;by_text(<span class="str">"saved=true"</span>)).is_ok());
+
+    harness.step(Duration::from_millis(<span class="num">250</span>))?;
+    assert!(harness.find(&amp;by_text(<span class="str">"ticks=2"</span>)).is_ok());
+    Ok(())
+}</code></pre>
+
+        <h3>Deterministic time &amp; convergence</h3>
+        <ul>
+          <li><code>harness.step(duration)</code> — advances the virtual clock at the configured FPS (default 60&nbsp;fps) using 240&nbsp;Hz fixed-step physics, fires due <code>on_interval</code> timers, drains <code>component()</code> partial rebuilds, polls local <code>lumina::Resource</code> async tasks, and re-runs layout.</li>
+          <li><code>harness.step_frames(n)</code> — advances an exact number of frames (useful for frame-by-frame animation assertions or checking idle quiescence).</li>
+          <li><code>harness.run_until_idle(max_duration)</code> — steps until all pending rebuilds, async tasks, and animations settle, returning the elapsed virtual <code>Duration</code> — or <code>Err(TestError::DidNotSettle { elapsed })</code> instead of ever hanging CI.</li>
+          <li><code>harness.settle_animations()</code> — advances until all active springs and transitions reach rest.</li>
+        </ul>
+      </section>
+
+      <!-- ─── Themes, RTL & Preferences ─── -->
+      <section id="config-environments">
+        <h2>Themes, HiDPI, RTL &amp; System Preferences</h2>
+        <p>
+          Use <code>TestConfig</code> with <code>TestHarness::with_config</code> or
+          <code>TestHarness::from_app_with_config</code> to test dark mode, reduced motion, high
+          contrast, right-to-left layouts, HiDPI scale factors, or live viewport resizes:
+        </p>
+
+        <pre class="code-block"><code><span class="kw">use</span> lumina::{ColorScheme, Direction, MotionPreference, SystemPreferences};
+<span class="kw">use</span> lumina_ui::testing::{TestConfig, TestError, TestHarness};
+
+<span class="kw">let</span> config = TestConfig::new(<span class="num">1024</span>, <span class="num">720</span>)
+    .scale(<span class="num">2.0</span>)
+    .fps(<span class="num">60</span>)
+    .direction(Direction::Rtl)
+    .preferences(SystemPreferences {
+        color_scheme: ColorScheme::Dark,
+        motion: MotionPreference::Reduce,
+        ..SystemPreferences::default()
+    });
+
+<span class="kw">let mut</span> harness = TestHarness::with_config(config, <span class="kw">move</span> || build_view())?;
+
+<span class="cm">// Test responsive breakpoints and live preference changes mid-session</span>
+harness.resize(<span class="num">375</span>, <span class="num">812</span>)?;
+harness.set_preferences(SystemPreferences {
+    color_scheme: ColorScheme::Light,
+    ..SystemPreferences::default()
+})?;</code></pre>
+      </section>
+
+      <!-- ─── Motion Continuity Gates ─── -->
+      <section id="motion-continuity">
+        <h2>Motion Continuity Gates (CPU-Only)</h2>
+        <p>
+          Animations break in subtle ways that unit assertions on final state never catch: a drawer that
+          pops out 6&nbsp;px early on close, a modal whose backdrop snaps on frame&nbsp;1, a tab
+          indicator that stalls mid-flight when retargeted, or a spring that never settles.
+        </p>
+        <p>
+          <code>TestHarness</code> integrates <code>lumina::continuity</code> directly on CPU so you can
+          assert frame-by-frame motion quality in normal <code>cargo test</code> — catching regressions
+          before anyone opens a window:
+        </p>
+
+        <pre class="code-block"><code><span class="kw">use</span> std::time::Duration;
+<span class="kw">use</span> lumina_ui::testing::{ContinuityPolicy, ContinuityStep, TestError, TestHarness, by_label};
+
+#[test]
+<span class="kw">fn</span> drawer_open_and_mid_flight_retarget_are_continuous() -&gt; Result&lt;(), TestError&gt; {
+    <span class="kw">let mut</span> harness = TestHarness::new(<span class="num">800</span>, <span class="num">600</span>, <span class="kw">move</span> || build_drawer_scene())?;
+
+    <span class="cm">// 1. Single interaction: open and settle smoothly over 900 ms at 60 fps</span>
+    <span class="kw">let</span> report = harness.record_continuity(Duration::from_millis(<span class="num">900</span>), <span class="num">60</span>, |h| {
+        h.click(&amp;by_label(<span class="str">"Open Drawer"</span>))
+    })?;
+    report.check(&amp;ContinuityPolicy::smooth())?;
+
+    <span class="cm">// 2. Mid-flight reversal: open, then reverse closed at t = 120 ms</span>
+    <span class="kw">let</span> retarget = harness.record_continuity_sequence(
+        <span class="num">60</span>,
+        [
+            ContinuityStep::new(Duration::from_millis(<span class="num">120</span>), |h| h.click(&amp;by_label(<span class="str">"Open Drawer"</span>))),
+            ContinuityStep::new(Duration::from_millis(<span class="num">900</span>), |h| h.click(&amp;by_label(<span class="str">"Close Drawer"</span>))),
+        ],
+    )?;
+    retarget.check(&amp;ContinuityPolicy::smooth())?;
+    Ok(())
+}</code></pre>
+
+        <ul>
+          <li><code>ContinuityPolicy::smooth()</code> rejects any snap beside smooth motion (<code>beside_motion</code>), unallowed <code>instant</code> jump, mid-flight <code>MotionStall</code>, premature <code>cut_exit</code>, <code>never_settled</code> animation, or truncated recording.</li>
+          <li><code>ContinuityPolicy::instant()</code> (paired with <code>MotionPreference::Reduce</code>) allows wholly instant state changes while still rejecting mixed snap-beside-motion, stalls, cut exits, and stuck springs.</li>
+          <li>Intentional exceptions (such as an indeterminate loading spinner or a deliberate snap) require a documented reason via <code>.allow_unsettled("spinner", "indeterminate loading indicator")</code> or <code>.allow_instant("popover", "anchored pop-in")</code>.</li>
+        </ul>
+      </section>
+
+      <!-- ─── GPU & Visual Reftests ─── -->
+      <section id="gpu-reftests">
+        <h2>Offscreen GPU Rendering &amp; Reftests (<code>test-harness-gpu</code>)</h2>
+        <p>
+          When you need to verify rendered pixels, custom shaders, backdrop blur, or zero dropped
+          content, opt into <code>test-harness-gpu</code> in <code>[dev-dependencies]</code>. It uses
+          <code>lumina</code>'s offscreen <code>HeadlessContext</code> without pulling
+          <code>example-scenes</code>:
+        </p>
+
+        <pre class="code-block"><code><span class="kw">use</span> lumina_ui::testing::{Fuzz, TestError, TestHarness, by_label};
+
+#[test]
+<span class="kw">fn</span> toggle_updates_rendered_pixels_without_drops() -&gt; Result&lt;(), TestError&gt; {
+    <span class="kw">let mut</span> harness = TestHarness::new_gpu(<span class="num">320</span>, <span class="num">200</span>, <span class="kw">move</span> || build_toggle_view())?;
+    harness.settle_animations()?;
+
+    <span class="cm">// `render()` checks FidelityReport automatically — fails on any dropped draw/glyph/effect</span>
+    <span class="kw">let</span> before = harness.render()?;
+    assert!(before.fidelity().is_complete());
+
+    harness.click(&amp;by_label(<span class="str">"Dark Mode"</span>))?;
+    harness.settle_animations()?;
+    <span class="kw">let</span> after = harness.render()?;
+
+    <span class="cm">// Same-run reftest on the same GPU (no brittle checked-in reference PNGs)</span>
+    assert!(harness.compare_renders(<span class="str">"toggle_changed"</span>, &amp;after, &amp;before, Fuzz::EXACT).is_err());
+
+    <span class="cm">// Optional: save PNGs when LUMINA_RENDER_DIR is set for visual review</span>
+    harness.capture_for_review(<span class="str">"toggle_after"</span>, &amp;after)?;
+    Ok(())
+}</code></pre>
+
+        <div class="callout callout-note">
+          <div class="callout-title">Automatic <code>FidelityReport</code> drop checking</div>
+          <p>
+            Every <code>harness.render()</code> inspects the frame's <code>FidelityReport</code> and
+            returns <code>Err(TestError::DroppedContent(report))</code> if any quad, glyph, or effect
+            was silently dropped (for example, an exhausted atlas or unsupported nested filter). If a
+            test intentionally exercises a fallback limit, allow it explicitly with
+            <code>harness.allow_dropped(Dropped::..., "reason")</code>.
+          </p>
+        </div>
+
+        <p>
+          <code>TestHarness::from_app_gpu(builder)</code> additionally invokes
+          <code>AppBuilder::on_setup</code> with a headless <code>SetupContext</code> so apps that load
+          custom fonts or textures at startup render identically in tests.
+        </p>
+      </section>
+
+      <!-- ─── Recipes & Headless CI ─── -->
+      <section id="recipes-ci">
+        <h2>Common Recipes &amp; Headless CI</h2>
+
+        <h3>1. Verifying modal occlusion &amp; Escape dismissal</h3>
+        <pre class="code-block"><code><span class="cm">// Open modal, confirm background control is occluded, then dismiss with Escape</span>
+harness.click(&amp;by_label(<span class="str">"Delete Account"</span>))?;
+harness.run_until_idle(Duration::from_secs(<span class="num">1</span>))?;
+
+assert!(matches!(
+    harness.click(&amp;by_label(<span class="str">"Behind Modal"</span>)),
+    Err(TestError::NotHittable { .. })
+));
+
+harness.press_key(Key::Escape, Modifiers::none())?;
+harness.run_until_idle(Duration::from_secs(<span class="num">1</span>))?;
+harness.click(&amp;by_label(<span class="str">"Behind Modal"</span>))?;</code></pre>
+
+        <h3>2. Checking password masking through AccessKit</h3>
+        <pre class="code-block"><code>harness.click(&amp;by_label(<span class="str">"Password"</span>))?;
+harness.type_text(<span class="str">"s3cr3t!"</span>)?;
+<span class="kw">let</span> field = harness.find(&amp;by_label(<span class="str">"Password"</span>))?;
+assert_eq!(field.value.as_deref(), Some(<span class="str">"•••••••"</span>));</code></pre>
+
+        <h3>3. Running in GitHub Actions (zero Xvfb or GPU needed)</h3>
+        <p>
+          CPU <code>test-harness</code> tests run directly on standard Linux, macOS, and Windows CI
+          runners with no display server setup:
+        </p>
+        <pre class="code-block"><code><span class="kw">jobs:</span>
+  <span class="kw">test:</span>
+    <span class="kw">runs-on:</span> ubuntu-latest
+    <span class="kw">steps:</span>
+      - <span class="kw">uses:</span> actions/checkout@v4
+      - <span class="kw">uses:</span> dtolnay/rust-toolchain@stable
+      - <span class="kw">run:</span> cargo test</code></pre>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Exported from Lumina Builder?</div>
+          <p>
+            Projects exported by <a href="/docs/builder/export-and-codegen.html">Lumina Builder</a> are
+            standard <code>lumina-ui</code> Rust crates. Add
+            <code>lumina-ui = { version = "0.2.1", features = ["test-harness"] }</code> under
+            <code>[dev-dependencies]</code> and drive your exported <code>ui::build_screen</code> or
+            <code>AppBuilder</code> directly with <code>TestHarness</code> — re-exporting from Builder
+            preserves your <code>Cargo.toml</code> and <code>tests/</code> directory untouched.
+          </p>
+        </div>
+      </section>
+
+      <!-- ─── Next Steps ─── -->
+      <section id="next">
+        <h2>Next Steps</h2>
+        <div class="next-grid">
+          <a href="https://docs.rs/lumina-ui/latest/lumina_ui/testing/" class="next-card">
+            <h3><code>lumina_ui::testing</code> API Docs</h3>
+            <p>Full rustdoc reference for <code>TestHarness</code>, <code>TestConfig</code>, <code>NodeSnapshot</code>, and <code>ContinuityPolicy</code>.</p>
+          </a>
+          <a href="/docs/getting-started.html#ai-agents-mcp" class="next-card">
+            <h3>AI Agents &amp; Live Inspection (MCP)</h3>
+            <p>Drive running desktop and WebGPU apps over WebSocket with <code>lumina-mcp</code> for live screenshots and profiling.</p>
+          </a>
+          <a href="/docs/builder/accessibility.html" class="next-card">
+            <h3>Builder Accessibility &amp; Auditing</h3>
+            <p>Run automated WCAG contrast, focus-order, and screen-reader audits in Lumina Builder or headless CI.</p>
+          </a>
+          <a href="/docs/getting-started.html" class="next-card">
+            <h3>Getting Started</h3>
+            <p>Build your first app, wire reactive signals, customize themes, and configure lean release builds.</p>
+          </a>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+
+<!-- chrome:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </div>
+    <div class="footer-meta">
+      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html">AI built</a> &middot; <a href="/gift.html">Gift</a></p>
+      <p>From state to pixel, the compiler has your&nbsp;back.</p>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+
+<script src="../site.js"></script>
+</body>
+</html>

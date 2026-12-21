@@ -108,6 +108,17 @@ Active [Design Lint](./screens-and-layout.md#design-lint) findings also appear i
 
 Any widget metadata configured in the Inspector's **Accessibility** section exports directly as standard `lumina` `View` modifiers (`.role(...)`, `.label(...)`, `.a11y_description(...)`, `.a11y_hidden(true)`, `.focusable(true)`). Design token bindings emit `theme.colors().*`, `Space::*`, `Radius::*`, `theme.shadow_preset(ShadowLevel::*)`, `TextTier::*`, and `TOKEN_*` constants — see [Design Tokens & Reactive Theming](./design-tokens.md#how-tokens-export-to-rust). For automated CI checks, run `lumina-builder audit <project.lumina>` — see [Accessibility & Auditing](./accessibility.md#headless-ci-auditing-lumina-builder-audit).
 
+## Testing your exported crate
+
+Because Builder exports a standard `lumina-ui` crate, you can test your exported screens, validation rules, overlays, and `src/app.rs` handlers directly in `cargo test` on CPU — with zero GPU or display server required. Add `test-harness` under `[dev-dependencies]` in your exported `Cargo.toml` (safe across re-exports, since Builder preserves your `Cargo.toml` and `tests/` directory):
+
+```toml
+[dev-dependencies]
+lumina-ui = { version = "0.2.1", features = ["test-harness"] }
+```
+
+Then drive your exported UI through real layout, hit-testing, AccessKit queries, keyboard/IME input, and motion continuity checks with `lumina_ui::testing::TestHarness`. See the [Testing Guide](/docs/testing.html) for full examples, occlusion checks, and headless CI setup.
+
 ## Graduating to hand-written Rust
 
 Every line in `src/ui.rs` is formatted with `rustfmt`-clean, idiomatic `lumina-ui` Rust — no macros, no hidden DSL, and no binary runtime assets. If a screen eventually outgrows visual editing, you can stop re-exporting and maintain the crate directly as a normal Rust project with zero lock-in.

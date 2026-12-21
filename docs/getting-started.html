@@ -84,6 +84,7 @@
     <div class="sidebar-section">
       <div class="sidebar-heading">Also see</div>
       <a href="/docs/" class="sidebar-link">Docs Overview</a>
+      <a href="/docs/testing.html" class="sidebar-link">Testing Guide</a>
       <a href="/docs/builder/" class="sidebar-link">Builder Manual</a>
       <a href="/engine.html" class="sidebar-link">Engine Overview</a>
       <a href="/ui.html" class="sidebar-link">Lumina UI &amp; Widgets</a>
@@ -440,7 +441,7 @@ ThemeContext::set_current(ThemeContext::new(custom.clone(), custom));</code></pr
         </p>
 
         <pre class="code-block"><code><span class="kw">[dev-dependencies]</span>
-lumina-ui = { version = <span class="str">"0.2"</span>, features = [<span class="str">"test-harness"</span>] }</code></pre>
+lumina-ui = { version = <span class="str">"0.2.1"</span>, features = [<span class="str">"test-harness"</span>] }</code></pre>
 
         <pre class="code-block"><code><span class="kw">use</span> std::time::Duration;
 <span class="kw">use</span> lumina::Signal;
@@ -477,7 +478,8 @@ lumina-ui = { version = <span class="str">"0.2"</span>, features = [<span class=
           (<code>ContinuityPolicy::smooth()</code> / <code>instant()</code>) without a GPU, and
           <code>test-harness-gpu</code> adds offscreen GPU <code>render()</code>,
           <code>FidelityReport</code> drop checking, and same-run <code>compare_renders</code>
-          reftests.
+          reftests. See the full <a href="/docs/testing.html">Testing Guide</a> for AccessKit query
+          priority, IME, occlusion checks, continuity policies, GPU reftests, and headless CI recipes.
         </p>
       </section>
 
@@ -588,6 +590,10 @@ lumina-ui = { version = <span class="str">"0.2"</span>, default-features = <span
       <section id="next">
         <h2>Next Steps</h2>
         <div class="next-grid">
+          <a href="/docs/testing.html" class="next-card">
+            <h3>Testing Guide</h3>
+            <p>AccessKit-first queries, occlusion checks, IME, motion continuity gates, and opt-in GPU reftests in <code>cargo test</code>.</p>
+          </a>
           <a href="/engine.html" class="next-card">
             <h3>Engine Overview</h3>
             <p>See how backdrop blur, SDF shapes, text shaping, and closed-form springs work under the hood.</p>
@@ -599,10 +605,6 @@ lumina-ui = { version = <span class="str">"0.2"</span>, default-features = <span
           <a href="https://github.com/lumina-rs/lumina-ui/tree/main/examples" class="next-card">
             <h3>Widget Examples</h3>
             <p>Run <code>starter</code>, or pass <code>--features example-scenes</code> for <code>widgets_demo</code>, <code>glass_workshop</code>, and <code>form_demo</code>.</p>
-          </a>
-          <a href="https://github.com/lumina-rs/lumina/tree/main/examples" class="next-card">
-            <h3>Engine Examples</h3>
-            <p>Explore 49 runnable examples covering glass materials, optical refraction, text, and a11y.</p>
           </a>
         </div>
       </section>
