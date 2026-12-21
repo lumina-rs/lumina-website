@@ -9,6 +9,7 @@ on:
     branches: [main]
   schedule:
     - cron: "0 6 * * 1"
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
@@ -63,6 +64,13 @@ jobs:
         run: trunk build
         working-directory: demo
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Smoke-boot demo in headless Chrome (WebGPU)
+        run: node scripts/smoke_wasm.mjs /demo/dist/
+
   widgets-app:
     runs-on: ubuntu-latest
     steps:
@@ -86,6 +94,13 @@ jobs:
         run: trunk build
         working-directory: widgets-app
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Smoke-boot widgets-app in headless Chrome (WebGPU + ARIA)
+        run: node scripts/smoke_wasm.mjs /widgets-app/dist/ --expect-aria
+
   builder-app:
     runs-on: ubuntu-latest
     steps:
@@ -108,3 +123,10 @@ jobs:
       - name: Trunk-build the full Lumina Builder web app
         run: trunk build
         working-directory: builder-app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Smoke-boot builder-app in headless Chrome (WebGPU + ARIA)
+        run: node scripts/smoke_wasm.mjs /builder-app/dist/ --expect-aria
