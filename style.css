@@ -394,8 +394,8 @@ body > nav {
   max-width: var(--max-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1.08fr;
-  gap: 56px;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 44px;
   align-items: center;
 }
 
@@ -505,27 +505,43 @@ body > nav {
   border-radius: inherit;
 }
 
-.demo-badge {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  background: rgba(30, 29, 26, 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #f0eee9;
-  font-size: 0.72rem;
-  font-family: var(--font-mono);
-  padding: 4px 10px;
-  border-radius: 6px;
-  pointer-events: none;
-  border: 1px solid rgba(240, 238, 233, 0.14);
+.hero-demo-bar {
+  margin-top: 10px;
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
-.hero-demo-caption {
-  margin-top: 10px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  text-align: center;
+.demo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.demo-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.demo-status.is-fallback .demo-status-dot {
+  background: var(--text-muted);
+}
+
+.hero-demo-link {
+  font-size: 0.78rem;
+  font-weight: 550;
+  color: var(--accent-link);
+  white-space: nowrap;
 }
 
 /* ─── SECTIONS ─── */

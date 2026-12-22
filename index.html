@@ -82,21 +82,24 @@
     </p>
   </div>
 
-  <!-- Live widget gallery — real Lumina UI compiled to WASM -->
+  <!-- Live compositor & multi-theme demo — real Lumina compiled to WASM -->
   <div class="hero-demo">
     <div class="demo-surface demo-surface-live" id="hero-demo-canvas">
       <iframe
         id="hero-demo-iframe"
         src="demo/dist/index.html"
         data-theme-iframe="lumina-demo-ready"
-        title="Interactive Lumina UI widget gallery compiled to WebAssembly"
+        title="Interactive Lumina Surface GPU compositor and multi-theme demo compiled to WebAssembly"
         loading="eager"
       ></iframe>
-      <div class="demo-badge" id="hero-demo-badge">Live WASM &middot; WebGPU</div>
     </div>
-    <p class="hero-demo-caption">
-      Interactive <code>lumina-ui</code> widgets running in your browser via WebAssembly &amp; WebGPU.
-    </p>
+    <div class="hero-demo-bar">
+      <span class="demo-status" id="hero-demo-badge">
+        <span class="demo-status-dot" aria-hidden="true"></span>
+        <span id="hero-demo-badge-label">Live WASM &middot; WebGPU</span>
+      </span>
+      <a href="/try-widgets.html" class="hero-demo-link">Full widget gallery &rarr;</a>
+    </div>
   </div>
 </header>
 
@@ -497,7 +500,9 @@ ThemeContext::set_current(ThemeContext::new(
 window.addEventListener('message', function(e) {
   if (e.data && e.data.type === 'lumina-demo-fallback') {
     var badge = document.getElementById('hero-demo-badge');
-    if (badge) badge.textContent = 'Captured frame · WebGPU unavailable';
+    var label = document.getElementById('hero-demo-badge-label');
+    if (badge) badge.classList.add('is-fallback');
+    if (label) label.textContent = 'Captured frame \u00b7 WebGPU unavailable';
   }
 });
 </script>

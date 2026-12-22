@@ -3,17 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lumina Widget Gallery</title>
+  <title>Lumina Surface Demo</title>
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1d1a; }
-    @media (prefers-color-scheme: light) {
-      html, body { background: #faf9f6; }
+    :root {
+      --bg: #1e1d1a;
+      --text-muted: #9f9a90;
+      --spinner-track: rgba(240, 238, 233, 0.14);
+      --accent: #e5be67;
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #faf9f6;
+      --text-muted: #666159;
+      --spinner-track: rgba(28, 27, 25, 0.14);
+      --accent: #c99834;
+      color-scheme: light;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
     }
     canvas {
       width: 100% !important;
       height: 100% !important;
       display: block;
+      outline: none;
     }
     #loading {
       position: fixed;
@@ -22,27 +44,21 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #1e1d1a;
-      color: #9f9a90;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      font-size: 14px;
-      gap: 14px;
-      transition: opacity 0.25s;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+      font-size: 13.5px;
+      gap: 12px;
+      transition: opacity 0.25s ease;
       z-index: 2;
-    }
-    @media (prefers-color-scheme: light) {
-      #loading { background: #faf9f6; color: #666159; }
     }
     .spinner {
       width: 24px;
       height: 24px;
-      border: 2px solid rgba(240, 238, 233, 0.14);
-      border-top-color: #e5be67;
+      border: 2px solid var(--spinner-track);
+      border-top-color: var(--accent);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
-    }
-    @media (prefers-color-scheme: light) {
-      .spinner { border-color: rgba(28, 27, 25, 0.14); border-top-color: #c99834; }
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -51,7 +67,7 @@
       inset: 0;
       display: none;
       flex-direction: column;
-      background: #1e1d1a;
+      background: var(--bg);
       z-index: 3;
     }
     #fallback.visible { display: flex; }
@@ -64,25 +80,27 @@
   </style>
 </head>
 <body>
-  <div id="loading">
-    <div class="spinner"></div>
-    <p>Loading WebGPU widget gallery&hellip;</p>
+  <div id="loading" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Loading WebGPU surface demo&hellip;</p>
   </div>
 
-  <div id="fallback" role="region" aria-label="Captured Lumina UI multi-theme demo">
-    <img src="../../assets/demo-fallback.png" alt="Lumina UI multi-theme demo showing Glass, Win 11, Breeze, Adwaita, and Aqua theme switcher above a frosted Lumina Studio panel with text input, slider, progress bar, toggle, checkbox, and buttons.">
+  <div id="fallback" role="region" aria-label="Captured Lumina Surface interactive demo">
+    <img src="../../assets/demo-fallback.png" alt="Lumina Surface demo showing a live refractive glass lens bending an architectural grid with vibrant text on the left and a themed Lumina UI inspector (Glass, Win 11, Breeze, Adwaita, Aqua) on the right.">
   </div>
 
   <!-- Trunk compiles and injects the WASM module -->
   <link data-trunk rel="rust" href="Cargo.toml" data-wasm-opt="z" data-wasm-opt-params="--enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals" />
 
   <script>
-    window.__lumina_scheme = null;
+    window.__lumina_scheme = document.documentElement.getAttribute('data-theme') || null;
     window.__lumina_ready = false;
+    window.__lumina_fallback_shown = false;
 
     window.addEventListener('message', function(e) {
-      if (e.data && e.data.type === 'lumina-theme') {
+      if (e.data && e.data.type === 'lumina-theme' && e.data.scheme) {
         window.__lumina_scheme = e.data.scheme;
+        document.documentElement.setAttribute('data-theme', e.data.scheme);
         if (typeof window.__lumina_on_scheme === 'function') {
           window.__lumina_on_scheme(e.data.scheme);
         }
@@ -90,39 +108,76 @@
     });
 
     function hideLoading() {
-      const el = document.getElementById('loading');
+      var el = document.getElementById('loading');
       if (el) {
         el.style.opacity = '0';
-        setTimeout(() => el.remove(), 260);
+        setTimeout(function() { if (el.parentNode) el.remove(); }, 260);
       }
     }
 
-    function showFallback() {
-      if (window.__lumina_ready) return;
+    function markReady() {
+      if (window.__lumina_ready || window.__lumina_fallback_shown) return;
+      window.__lumina_ready = true;
       hideLoading();
-      const fb = document.getElementById('fallback');
+      try { window.parent.postMessage({ type: 'lumina-demo-ready' }, '*'); } catch (e) {}
+    }
+
+    function showFallback() {
+      if (window.__lumina_ready || window.__lumina_fallback_shown) return;
+      window.__lumina_fallback_shown = true;
+      hideLoading();
+      var fb = document.getElementById('fallback');
       if (fb) fb.classList.add('visible');
       try { window.parent.postMessage({ type: 'lumina-demo-fallback' }, '*'); } catch (e) {}
     }
 
-    window.addEventListener('lumina-ready', function() {
-      window.__lumina_ready = true;
-      hideLoading();
-      try { window.parent.postMessage({ type: 'lumina-demo-ready' }, '*'); } catch (e) {}
-    });
-
+    window.addEventListener('lumina-ready', markReady);
     window.addEventListener('lumina-fallback', showFallback);
 
-    // If the browser does not expose WebGPU at all, switch cleanly to the captured render.
-    // Otherwise wait for WASM download + startup before watching for WebGPU readiness,
-    // so slow connections never trip the fallback prematurely.
     if (!('gpu' in navigator)) {
       showFallback();
     } else {
       window.addEventListener('TrunkApplicationStarted', function() {
-        setTimeout(function() {
-          if (!window.__lumina_ready) showFallback();
-        }, 8000);
+        navigator.gpu.requestAdapter().then(function(adapter) {
+          if (!adapter) showFallback();
+        }).catch(function() {
+          showFallback();
+        });
+
+        function checkCanvasReady() {
+          if (window.__lumina_ready || window.__lumina_fallback_shown) return true;
+          var canvas = document.querySelector('canvas');
+          if (canvas && canvas.getAttribute('aria-hidden') === 'true') {
+            requestAnimationFrame(function() {
+              requestAnimationFrame(markReady);
+            });
+            return true;
+          }
+          return false;
+        }
+
+        if (!checkCanvasReady()) {
+          var observer = new MutationObserver(function() {
+            if (checkCanvasReady()) observer.disconnect();
+          });
+          observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['aria-hidden']
+          });
+
+          setTimeout(function() {
+            observer.disconnect();
+            if (window.__lumina_ready || window.__lumina_fallback_shown) return;
+            var canvas = document.querySelector('canvas');
+            if (canvas && canvas.width > 0 && canvas.height > 0) {
+              markReady();
+            } else {
+              showFallback();
+            }
+          }, 8000);
+        }
       });
     }
   </script>
