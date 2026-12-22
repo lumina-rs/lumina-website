@@ -1,7 +1,10 @@
 # Build and deploy lumina-rs.org to GitHub Pages.
 #
-# Runs automatically on pushes to main. Manual workflow_dispatch works anytime
-# — e.g. to refresh the embedded WASM apps after lumina or lumina-builder updates.
+# Runs automatically on pushes to main. Each WASM app builds in its own parallel
+# job and caches its release dist/ keyed on tracked app inputs, so docs/HTML/CSS
+# edits reuse cached WASM bundles (~40s end-to-end) and release bumps build all
+# four apps concurrently. Manual workflow_dispatch defaults to rebuilding WASM
+# fresh (or can reuse cached dist/ when rebuild_wasm is unchecked).
 
 name: Deploy Pages
 
@@ -9,6 +12,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      rebuild_wasm:
+        description: "Force fresh release WASM builds (bypass dist/ cache)"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -21,37 +29,103 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  TRUNK_VERSION: "0.21.14"
 
 jobs:
-  build:
+  wasm:
+    name: Build WASM (${{ matrix.app }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - demo
+          - widgets-app
+          - builder-app
+          - trace-app
     steps:
-      # All four WASM apps (demo/, widgets-app/, builder-app/, trace-app/) resolve their
-      # Lumina dependencies from crates.io, so no sibling checkouts are needed.
+      # All four WASM apps resolve their Lumina dependencies from crates.io, so
+      # no sibling checkouts are needed.
       - uses: actions/checkout@v4
 
+      - name: Compute WASM input hash
+        id: cache-key
+        shell: bash
+        run: |
+          hash=$(git ls-files -z -- "${{ matrix.app }}" .cargo/config.toml \
+            | LC_ALL=C sort -z \
+            | xargs -0 sha256sum \
+            | sha256sum \
+            | awk '{print $1}')
+          echo "key=wasm-dist-v1-${{ runner.os }}-${{ matrix.app }}-trunk-${{ env.TRUNK_VERSION }}-${hash}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore cached WASM dist
+        id: dist-cache
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.rebuild_wasm) }}
+        uses: actions/cache@v4
+        with:
+          path: ${{ matrix.app }}/dist
+          key: ${{ steps.cache-key.outputs.key }}
+
       - uses: dtolnay/rust-toolchain@stable
+        if: steps.dist-cache.outputs.cache-hit != 'true'
         with:
           targets: wasm32-unknown-unknown
 
       - uses: Swatinem/rust-cache@v2
+        if: steps.dist-cache.outputs.cache-hit != 'true'
         with:
-          workspaces: |
-            docgen
-            demo
-            widgets-app
-            builder-app
-            trace-app
-          key: pages-wasm32-release
+          workspaces: ${{ matrix.app }}
+          key: pages-wasm32-release-${{ matrix.app }}
           cache-on-failure: true
 
       - name: Install trunk
+        if: steps.dist-cache.outputs.cache-hit != 'true'
         run: |
-          curl -fsSL https://github.com/trunk-rs/trunk/releases/download/v0.21.14/trunk-x86_64-unknown-linux-gnu.tar.gz \
+          curl -fsSL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-gnu.tar.gz" \
             | tar -xz -C "$HOME/.cargo/bin" trunk
 
-      - name: Build docs, widget-gallery demo, and Lumina Builder WASM apps
-        run: ./build.sh
+      - name: Build ${{ matrix.app }} WASM (release)
+        if: steps.dist-cache.outputs.cache-hit != 'true'
+        working-directory: ${{ matrix.app }}
+        run: trunk build --release
+
+      - name: Verify ${{ matrix.app }} dist output
+        run: |
+          test -f "${{ matrix.app }}/dist/index.html"
+          ls -lh "${{ matrix.app }}/dist/"*.wasm
+
+      - name: Upload ${{ matrix.app }} dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wasm-dist-${{ matrix.app }}
+          path: ${{ matrix.app }}/dist
+          retention-days: 1
+          if-no-files-found: error
+
+  assemble:
+    name: Assemble site
+    needs: wasm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: docgen
+          key: pages-docgen
+          cache-on-failure: true
+
+      - name: Generate manual HTML and sync site chrome
+        run: ./build.sh docs
+
+      - name: Download built WASM apps
+        uses: actions/download-artifact@v4
+        with:
+          pattern: wasm-dist-*
+          path: _wasm-dist
 
       - name: Stage static site artifact
         run: |
@@ -59,10 +133,11 @@ jobs:
           mkdir -p _site/demo _site/widgets-app _site/builder-app _site/trace-app
           cp *.html *.css site.js favicon.svg _site/
           cp -r assets docs _site/
-          cp -r demo/dist _site/demo/dist
-          cp -r widgets-app/dist _site/widgets-app/dist
-          cp -r builder-app/dist _site/builder-app/dist
-          cp -r trace-app/dist _site/trace-app/dist
+          for app in demo widgets-app builder-app trace-app; do
+            cp -r "_wasm-dist/wasm-dist-${app}" "_site/${app}/dist"
+            test -f "_site/${app}/dist/index.html"
+            ls "_site/${app}/dist/"*.wasm >/dev/null
+          done
           touch _site/.nojekyll
           printf 'lumina-rs.org\n' > _site/CNAME
 
@@ -73,7 +148,7 @@ jobs:
           path: _site
 
   deploy:
-    needs: build
+    needs: assemble
     runs-on: ubuntu-latest
     environment:
       name: github-pages
