@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Try Lumina Trace Scope — Lumina</title>
+  <meta name="description" content="Inspect a 48-frame Lumina flight-recorder capture or drop your own .lumina-trace file directly in the browser via WebAssembly and WebGPU. Runs locally in your browser without uploading files.">
+  <meta property="og:title" content="Lumina Trace Scope — Interactive Browser Viewer">
+  <meta property="og:description" content="Scrub a frame filmstrip, CPU/GPU flamegraph with median ghost diffs, spatial damage heatmap, and state-machine swimlanes in WebGPU.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lumina-rs.org/assets/trace-scope-preview.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="builder.css">
+</head>
+<body class="try-page">
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- chrome:nav active="ui" -->
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </a>
+    <div class="nav-links">
+      <a href="/engine.html">Engine</a>
+      <a href="/ui.html" class="nav-link-active" aria-current="page">UI</a>
+      <a href="/builder.html">Builder</a>
+      <a href="/docs/">Docs</a>
+      <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/ui.html" onclick="closeMobileMenu()">UI</a>
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
+    <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
+    <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
+  </div>
+</nav>
+<!-- /chrome:nav -->
+
+<main id="main" class="try-main">
+  <div class="try-bar" role="region" aria-label="Lumina Trace Scope web viewer controls">
+    <div class="try-bar-left">
+      <a href="/ui.html#diagnostics" class="try-bar-back">&larr; Trace Scope docs</a>
+      <span class="try-bar-sep" aria-hidden="true">&middot;</span>
+      <span class="try-bar-status" id="trace-status" aria-live="polite">Loading WebGPU&hellip;</span>
+    </div>
+    <div class="try-bar-right">
+      <span class="try-bar-note">Drop any <code>.lumina-trace</code> file &mdash; runs locally in your browser</span>
+      <input type="file" id="trace-file-input" accept=".lumina-trace" style="display:none">
+      <button type="button" class="try-bar-btn" onclick="document.getElementById('trace-file-input').click()">Open .lumina-trace&hellip;</button>
+      <button type="button" class="try-bar-btn" onclick="reloadSampleTrace()">Demo capture</button>
+      <button type="button" class="try-bar-btn" id="fullscreen-btn" onclick="toggleFullscreen()" aria-pressed="false">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/>
+        </svg>
+        <span id="fullscreen-label">Fullscreen</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="try-stage" id="trace-stage">
+    <iframe
+      id="trace-iframe"
+      src="trace-app/dist/index.html"
+      data-theme-iframe="lumina-trace-ready"
+      title="Lumina Trace Scope compiled to WebAssembly"
+      allow="clipboard-read; clipboard-write"
+      allowfullscreen
+      loading="eager"
+    ></iframe>
+  </div>
+</main>
+
+<script src="site.js"></script>
+<script>
+function updateFullscreenButton() {
+  const btn = document.getElementById('fullscreen-btn');
+  const label = document.getElementById('fullscreen-label');
+  const active = Boolean(document.fullscreenElement);
+  if (btn) btn.setAttribute('aria-pressed', String(active));
+  if (label) label.textContent = active ? 'Exit fullscreen' : 'Fullscreen';
+}
+function toggleFullscreen() {
+  const stage = document.getElementById('trace-stage');
+  if (!stage || !document.fullscreenEnabled) return;
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(function() {});
+  } else {
+    stage.requestFullscreen().catch(function() {});
+  }
+}
+function reloadSampleTrace() {
+  const iframe = document.getElementById('trace-iframe');
+  if (iframe && iframe.contentWindow) {
+    iframe.contentWindow.postMessage({ type: 'lumina-load-sample' }, '*');
+  }
+}
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+
+(function() {
+  const fsBtn = document.getElementById('fullscreen-btn');
+  if (fsBtn && !document.fullscreenEnabled) {
+    fsBtn.style.display = 'none';
+  }
+  const fileInput = document.getElementById('trace-file-input');
+  if (fileInput) {
+    fileInput.addEventListener('change', function() {
+      const file = fileInput.files && fileInput.files[0];
+      const iframe = document.getElementById('trace-iframe');
+      if (!file || !iframe || !iframe.contentWindow) return;
+      file.arrayBuffer().then(function(buf) {
+        iframe.contentWindow.postMessage({ type: 'lumina-load-trace', bytes: buf, name: file.name }, '*', [buf]);
+        const status = document.getElementById('trace-status');
+        if (status) status.textContent = 'Loaded ' + file.name;
+      });
+      fileInput.value = '';
+    });
+  }
+  window.addEventListener('message', function(e) {
+    const status = document.getElementById('trace-status');
+    if (e.data && e.data.type === 'lumina-trace-ready') {
+      if (status) {
+        status.textContent = 'Live WASM · WebGPU';
+        status.classList.add('ready');
+      }
+    }
+    if (e.data && e.data.type === 'lumina-trace-loaded') {
+      if (status && e.data.name) {
+        status.textContent = 'Loaded ' + e.data.name;
+      }
+    }
+    if (e.data && e.data.type === 'lumina-trace-fallback') {
+      if (status) {
+        status.textContent = 'WebGPU unavailable';
+        status.classList.add('fallback');
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -47,6 +47,14 @@ cd ..
 echo "==> Builder built: builder-app/dist/"
 echo "    WASM size: $(du -sh builder-app/dist/*.wasm 2>/dev/null | cut -f1 || echo 'N/A')"
 
+echo "==> Building Lumina Trace Scope WASM viewer (release)..."
+cd trace-app
+trunk build --release
+cd ..
+
+echo "==> Trace Scope built: trace-app/dist/"
+echo "    WASM size: $(du -sh trace-app/dist/*.wasm 2>/dev/null | cut -f1 || echo 'N/A')"
+
 if [ "${1:-}" = "serve" ]; then
     echo "==> Serving at http://localhost:8888"
     python3 -m http.server 8888

@@ -26,7 +26,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # All three WASM apps (demo/, widgets-app/, builder-app/) resolve their
+      # All four WASM apps (demo/, widgets-app/, builder-app/, trace-app/) resolve their
       # Lumina dependencies from crates.io, so no sibling checkouts are needed.
       - uses: actions/checkout@v4
 
@@ -41,6 +41,7 @@ jobs:
             demo
             widgets-app
             builder-app
+            trace-app
           key: pages-wasm32-release
           cache-on-failure: true
 
@@ -55,12 +56,13 @@ jobs:
       - name: Stage static site artifact
         run: |
           rm -rf _site
-          mkdir -p _site/demo _site/widgets-app _site/builder-app
+          mkdir -p _site/demo _site/widgets-app _site/builder-app _site/trace-app
           cp *.html *.css site.js favicon.svg _site/
           cp -r assets docs _site/
           cp -r demo/dist _site/demo/dist
           cp -r widgets-app/dist _site/widgets-app/dist
           cp -r builder-app/dist _site/builder-app/dist
+          cp -r trace-app/dist _site/trace-app/dist
           touch _site/.nojekyll
           printf 'lumina-rs.org\n' > _site/CNAME
 

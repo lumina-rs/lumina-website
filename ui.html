@@ -419,6 +419,22 @@ NavigationStack::new(&amp;nav)
       right inside your&nbsp;app.
     </p>
 
+    <figure class="ui-figure" style="margin-bottom: 36px;">
+      <div class="ui-frame">
+        <img
+          src="/assets/trace-scope-preview.png"
+          alt="Real Lumina UI capture of Trace Scope showing a 48-frame filmstrip against the 16.67 ms budget, CPU/GPU flamegraph with rolling-median ghost markers, spatial wireframe damage heatmap, state-machine swimlanes, and per-frame batching counters."
+          width="1280"
+          height="800"
+          loading="lazy"
+        >
+      </div>
+      <figcaption class="ui-caption">
+        <code>TraceScopePanel</code> rendered natively by <code>lumina-ui</code> &mdash; inspecting a 48-frame capture with a drag-frame spike, blur escalation, and glyph-shelf eviction.
+        <a href="/try-trace.html">Try Trace Scope in your browser&nbsp;&rarr;</a>
+      </figcaption>
+    </figure>
+
     <div class="catalog-grid">
       <div class="catalog-card">
         <div class="catalog-card-head">
@@ -452,7 +468,7 @@ NavigationStack::new(&amp;nav)
 
     <div class="code-grid">
       <div class="code-card">
-        <div class="code-card-header">Built into any <code>lumina-ui</code> app (zero code changes)</div>
+        <div class="code-card-header">Built into any <code>lumina-ui</code> app (feature-gated)</div>
         <pre><code><span class="cm"># Freeze last ~15 s and open Trace Scope on F10 (off in default release builds)</span>
 cargo run --features trace-viewer
 
@@ -472,10 +488,11 @@ recorder.dump_to_file(<span class="str">"capture.lumina-trace"</span>)?;</code><
     </div>
 
     <div class="theme-panel-note">
-      <strong>Zero observer-effect distortion &amp; portable captures:</strong> pressing <kbd>F10</kbd>
-      freezes the ring buffer before rendering the overlay, so the viewer never pollutes the captured
+      <strong>Freeze-first capture &amp; portable traces:</strong> pressing <kbd>F10</kbd>
+      freezes the ring buffer before rendering the overlay, so the viewer does not pollute the captured
       frame timings. Save any frozen session as a compact binary <code>.lumina-trace</code> file to
-      inspect later in <a href="/docs/builder/live-connect.html#5-trace-scope-flight-recorder-offline-traces">Lumina Builder Live Connect</a>,
+      inspect locally in the <a href="/try-trace.html">browser Trace Scope viewer</a> or in
+      <a href="/docs/builder/live-connect.html#5-trace-scope-flight-recorder-offline-traces">Lumina Builder Live Connect</a>,
       or click <strong>Export Perfetto JSON</strong> to open the CPU, GPU, and counter tracks in Perfetto.
     </div>
   </div>
@@ -501,6 +518,7 @@ recorder.dump_to_file(<span class="str">"capture.lumina-trace"</span>)?;</code><
     </div>
     <div class="cta-links">
       <a href="/try-widgets.html" class="btn-primary">Try Widget Gallery in browser</a>
+      <a href="/try-trace.html" class="btn-secondary">Try Trace Scope in browser</a>
       <a href="/docs/getting-started.html" class="btn-secondary">Getting Started</a>
       <a href="https://docs.rs/lumina-ui" class="btn-secondary">lumina-ui API Docs</a>
       <a href="https://github.com/lumina-rs/lumina-ui/tree/main/examples" class="btn-secondary">Widget Examples</a>

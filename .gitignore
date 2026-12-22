@@ -5,6 +5,8 @@ widgets-app/target/
 widgets-app/dist/
 builder-app/target/
 builder-app/dist/
+trace-app/target/
+trace-app/dist/
 docgen/target/
 
 # Generated manual pages (built from docs-src/ via docgen)

@@ -358,7 +358,11 @@ fn discover_static_html(site_root: &Path) -> Result<Vec<PathBuf>, String> {
         collect_dir_html(&docs_dir, &mut files)?;
     }
 
-    for app_index in ["builder-app/index.html", "widgets-app/index.html"] {
+    for app_index in [
+        "builder-app/index.html",
+        "widgets-app/index.html",
+        "trace-app/index.html",
+    ] {
         let path = site_root.join(app_index);
         if path.is_file() {
             files.push(path);
