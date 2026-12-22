@@ -36,10 +36,15 @@ Signing secrets, certificates, and notarization passwords are **never** written 
 
 | Environment Variable | Purpose |
 |---|---|
-| `SHIP_MACOS_SIGNING_IDENTITY` | Developer ID Application signing identity in Keychain (overrides project setting). |
-| `SHIP_APPLE_ID` | Apple ID email used for `notarytool` submission. |
+| `SHIP_MACOS_SIGNING_IDENTITY` | Developer ID Application signing identity in Keychain (or `-` for ad-hoc signing; overrides project setting). |
+| `SHIP_APPLE_API_KEY_PATH` | Path to an App Store Connect API `.p8` private key for `notarytool` submission (recommended for CI; takes precedence over Apple ID). |
+| `SHIP_APPLE_API_KEY_ID` | App Store Connect API Key ID paired with `SHIP_APPLE_API_KEY_PATH`. |
+| `SHIP_APPLE_API_ISSUER` | App Store Connect Issuer UUID paired with `SHIP_APPLE_API_KEY_PATH`. |
+| `SHIP_APPLE_ID` | Apple ID email used for `notarytool` submission (alternative to App Store Connect API Key). |
 | `SHIP_APPLE_TEAM_ID` | 10-character Apple Developer Team ID. |
 | `SHIP_APPLE_PASSWORD` | App-specific password for notarization (env-only, never stored in project files). |
+
+All `SHIP_MACOS_*` and `SHIP_APPLE_*` variables take precedence over project configuration and apply even when no `[macos]` table is present. When signing is enabled without a custom `[macos].entitlements` plist, `cargo-ship` automatically generates a default hardened-runtime entitlements plist. Partial notarization credentials (for example, setting `SHIP_APPLE_API_KEY_ID` without `SHIP_APPLE_API_KEY_PATH` and `SHIP_APPLE_API_ISSUER`) fail fast before compilation rather than silently shipping an un-notarized bundle; pass `--no-sign` on the CLI to skip signing and notarization for unsigned local builds.
 
 ### Windows Authenticode signing
 
@@ -51,7 +56,17 @@ Signing secrets, certificates, and notarization passwords are **never** written 
 | `SHIP_WINDOWS_TIMESTAMP_URL` | RFC 3161 timestamp server URL. |
 | `SHIP_WINDOWS_SIGN_COMMAND` | Custom signing command override (e.g., for cloud KMS / Azure Trusted Signing). |
 
-Example launch with macOS signing credentials in your shell:
+Example launch with macOS signing and App Store Connect API Key notarization (recommended for CI and headless releases):
+
+```bash
+export SHIP_MACOS_SIGNING_IDENTITY="Developer ID Application: Example Co (TEAMID1234)"
+export SHIP_APPLE_API_KEY_PATH="/path/to/AuthKey_ABC123DEF4.p8"
+export SHIP_APPLE_API_KEY_ID="ABC123DEF4"
+export SHIP_APPLE_API_ISSUER="00000000-0000-0000-0000-000000000000"
+cargo run --manifest-path /path/to/lumina-builder/Cargo.toml
+```
+
+Or with Apple ID notarization:
 
 ```bash
 export SHIP_MACOS_SIGNING_IDENTITY="Developer ID Application: Example Co (TEAMID1234)"
@@ -74,8 +89,8 @@ If your `cargo-ship` configuration defines pre/post build hooks, `cargo-ship` ex
 | `SHIP_PROFILE` | Always | Build profile (`release` or `debug`). |
 | `SHIP_TARGET_TRIPLE` | Post-compile | Rust target triple built. |
 | `SHIP_BINARY_PATH` | Post-compile | Path to compiled binary. |
-| `SHIP_BUNDLE_PATH` | Post-bundle | Path to bundle output directory. |
-| `SHIP_PACKAGE_PATH` | Post-package | Path to final packaged artifact. |
+| `SHIP_BUNDLE_PATH` | Post-bundle | Path to bundle output (e.g. `.app` bundle on macOS, before signing and `.dmg` packaging). |
+| `SHIP_PACKAGE_PATH` | Post-package | Path to final packaged artifact (e.g. `.dmg`, `.deb`, `.exe`). |
 
 > [!TIP]
 > Need only raw Rust source without compiling or bundling? Press <kbd>Cmd+Shift+E</kbd> (<kbd>Ctrl+Shift+E</kbd>) or use **File → Export** to run the standalone [Export Crate](./export-and-codegen.md) flow.
