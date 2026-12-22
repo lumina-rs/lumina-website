@@ -195,9 +195,9 @@
           <div>
             <h3>SDF shape rendering</h3>
             <p>
-              Rounded rectangles, squircles, ellipses, stars, and polygons evaluated analytically
-              in the fragment shader — sharp at any scale with smooth soft shadows and zero
-              shape texture&nbsp;atlases.
+              Rounded rectangles, squircles, ellipses, stars, arbitrary-vertex polygons, and
+              analytical GPU polylines evaluated directly in the fragment shader — sharp at any
+              scale with smooth soft shadows and zero shape texture&nbsp;atlases.
             </p>
           </div>
           <code class="effect-api">.shape(Shape::star(5, 0.45))</code>
@@ -314,8 +314,8 @@
         <p>Only changed regions re-render, and the occlusion-aware frame pacer sleeps the event loop when nothing is moving or the window is hidden.</p>
       </div>
       <div class="arch-detail">
-        <strong>Linear color blending</strong>
-        <p>Compositing runs in linear light rather than gamma-encoded sRGB, avoiding dark halos around soft shadows and blurred edges.</p>
+        <strong>Linear color blending &amp; transparent windows</strong>
+        <p>Compositing runs in linear light rather than gamma-encoded sRGB, avoiding dark halos around soft shadows and blurred edges, with premultiplied alpha swapchain negotiation (<code>RendererConfig::transparent</code> / <code>AppLoop::transparent</code>) for translucent and floating HUD windows.</p>
       </div>
       <div class="arch-detail">
         <strong>Binary flight-recorder tracing</strong>

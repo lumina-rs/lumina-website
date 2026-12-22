@@ -114,7 +114,7 @@ Because Builder exports a standard `lumina-ui` crate, you can test your exported
 
 ```toml
 [dev-dependencies]
-lumina-ui = { version = "0.2.1", features = ["test-harness"] }
+lumina-ui = { version = "0.3", features = ["test-harness"] }
 ```
 
 Then drive your exported UI through real layout, hit-testing, AccessKit queries, keyboard/IME input, and motion continuity checks with `lumina_ui::testing::TestHarness`. See the [Testing Guide](/docs/testing.html) for full examples, occlusion checks, and headless CI setup.

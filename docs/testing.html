@@ -168,14 +168,14 @@
         </p>
 
         <pre class="code-block"><code><span class="kw">[dependencies]</span>
-lumina-ui = <span class="str">"0.2.1"</span>
+lumina-ui = <span class="str">"0.3"</span>
 
 <span class="kw">[dev-dependencies]</span>
 <span class="cm"># Pure CPU test harness — runs in standard `cargo test` without a GPU</span>
-lumina-ui = { version = <span class="str">"0.2.1"</span>, features = [<span class="str">"test-harness"</span>] }
+lumina-ui = { version = <span class="str">"0.3"</span>, features = [<span class="str">"test-harness"</span>] }
 
 <span class="cm"># Optional: add offscreen GPU rendering, FidelityReport checks, and reftests</span>
-<span class="cm"># lumina-ui = { version = "0.2.1", features = ["test-harness-gpu"] }</span></code></pre>
+<span class="cm"># lumina-ui = { version = "0.3", features = ["test-harness-gpu"] }</span></code></pre>
 
         <div class="doc-table-wrap">
           <table class="doc-table">
@@ -612,7 +612,7 @@ assert_eq!(field.value.as_deref(), Some(<span class="str">"•••••••
           <p>
             Projects exported by <a href="/docs/builder/export-and-codegen.html">Lumina Builder</a> are
             standard <code>lumina-ui</code> Rust crates. Add
-            <code>lumina-ui = { version = "0.2.1", features = ["test-harness"] }</code> under
+            <code>lumina-ui = { version = "0.3", features = ["test-harness"] }</code> under
             <code>[dev-dependencies]</code> and drive your exported <code>ui::build_screen</code> or
             <code>AppBuilder</code> directly with <code>TestHarness</code> — re-exporting from Builder
             preserves your <code>Cargo.toml</code> and <code>tests/</code> directory untouched.

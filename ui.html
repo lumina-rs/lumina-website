@@ -241,7 +241,7 @@
           <span class="catalog-index">02</span>
         </div>
         <p>Binary, discrete, and continuous controls bound straight to reactive signals.</p>
-        <div class="catalog-widgets">toggle &middot; checkbox &middot; radio_group &middot; slider</div>
+        <div class="catalog-widgets">toggle &middot; checkbox &middot; radio_group &middot; segmented_control &middot; slider</div>
       </div>
 
       <div class="catalog-card">
@@ -401,7 +401,7 @@ NavigationStack::new(&amp;nav)
       </div>
       <div class="property">
         <div class="property-title">One scene across desktop, WebGPU &amp; experimental mobile</div>
-        <p>The same widget scenes compile natively on macOS, Linux, and Windows and to WebAssembly/WebGPU for the browser, with experimental Android and iOS harnesses (<code>form_demo_android</code>, <code>form_demo_ios</code>) adding touch selection handles, magnifier loupes, keyboard-avoidance scrolling, and reactive safe-area insets.</p>
+        <p>The same widget scenes compile natively on macOS, Linux, and Windows (including transparent &amp; borderless floating windows via <code>AppBuilder::{transparent, decorations, window_attributes}</code> and <code>drag_window()</code>) and to WebAssembly/WebGPU for the browser, with experimental Android and iOS harnesses (<code>form_demo_android</code>, <code>form_demo_ios</code>) adding touch selection handles, magnifier loupes, keyboard-avoidance scrolling, and reactive safe-area insets.</p>
       </div>
     </div>
   </div>
@@ -478,7 +478,7 @@ LUMINA_TRACE_OUT=capture.lumina-trace cargo run --features trace-capture</code><
 
       <div class="code-card">
         <div class="code-card-header">Plain <code>lumina-engine</code> apps (no <code>lumina-ui</code> required)</div>
-        <pre><code><span class="cm">// Cargo.toml: lumina-devtools = { version = "0.2", default-features = false, features = ["trace-capture"] }</span>
+        <pre><code><span class="cm">// Cargo.toml: lumina-devtools = { version = "0.3", default-features = false, features = ["trace-capture"] }</span>
 <span class="kw">let</span> recorder = lumina_devtools::trace::install_flight_recorder(
     lumina_devtools::TraceRingConfig::default().with_app_name(<span class="str">"my-engine-app"</span>),
 )?;
