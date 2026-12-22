@@ -62,7 +62,7 @@ dependencies = [
  "hashbrown 0.16.1",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
- "objc2-ui-kit",
+ "objc2-ui-kit 0.2.2",
 ]
 
 [[package]]
@@ -866,15 +866,16 @@ dependencies = [
 
 [[package]]
 name = "cargo-ship-cli"
-version = "0.1.2"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "db4fa2ddcaf2587c6b9ebdcf2966d409f0aece5264d68536412f0226a1b63717"
+checksum = "ba2002f85c11c0baf1990fcead8829857a91d3e61ecca1d59229bc06a7881f25"
 dependencies = [
  "cargo-packager",
  "editpe",
  "hex",
  "image",
  "serde",
+ "serde_json",
  "sha2",
  "thiserror 2.0.21",
  "toml 0.9.12+spec-1.1.0",
@@ -2358,6 +2359,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "ios-text-input"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "695951df4910cbf9faa60554c59adbcd54945f9b836007fd1748af8f82cf4337"
+dependencies = [
+ "dispatch2",
+ "log",
+ "objc2 0.6.5",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+ "objc2-ui-kit 0.3.2",
+ "raw-window-handle",
+]
+
+[[package]]
 name = "itertools"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2667,9 +2683,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-builder"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b9bc890d943cf07c99b97eced8910a7e03d0b510364f5d4e4688ceeb5ea1f58"
+checksum = "c654afa4c2ac8e8e805077e81cb6aac2a5aa3540a801c7275ba49ebfbfad49c7"
 dependencies = [
  "cargo-ship-cli",
  "dirs",
@@ -2705,9 +2721,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-engine"
-version = "0.2.1"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "caf96b288213dd4c974b3fb28eba4cea558b49bb3479ebd89b5eee16ba90086a"
+checksum = "32759d6e1aea1c85a2333d091626c2b99739881289035b58a14b006b7a048e82"
 dependencies = [
  "accesskit",
  "accesskit_winit",
@@ -2722,16 +2738,18 @@ dependencies = [
  "glam",
  "half",
  "image",
+ "ios-text-input",
  "js-sys",
  "lumina-android-insets",
  "lumina-engine-macros",
+ "lumina-ios-insets",
  "notify",
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
  "pollster 1.0.3",
  "resvg",
  "rfd",
- "rustc-hash 1.1.0",
+ "rustc-hash 2.1.5",
  "serde",
  "serde_json",
  "swash",
@@ -2766,10 +2784,24 @@ dependencies = [
 ]
 
 [[package]]
-name = "lumina-ui"
-version = "0.2.1"
+name = "lumina-ios-insets"
+version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "49225802584e2f448cc98c31a5f8c7768e59b9a5c1405020176f46e4c5a1a67f"
+checksum = "afe982a608264c2f62703eafcbe15061bc8e8825a420c16cfb424855a7463142"
+dependencies = [
+ "dispatch2",
+ "objc2 0.6.5",
+ "objc2-foundation 0.3.2",
+ "objc2-ui-kit 0.3.2",
+ "raw-window-handle",
+ "tracing",
+]
+
+[[package]]
+name = "lumina-ui"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57af55e33ff28273f4ffa034a9708171c0ee63a3ff85b35e2f64f7d871eafb56"
 dependencies = [
  "console_error_panic_hook",
  "lumina-engine",
@@ -3445,6 +3477,18 @@ dependencies = [
  "objc2-symbols",
  "objc2-uniform-type-identifiers",
  "objc2-user-notifications",
+]
+
+[[package]]
+name = "objc2-ui-kit"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d87d638e33c06f577498cbcc50491496a3ed4246998a7fbba7ccb98b1e7eab22"
+dependencies = [
+ "bitflags 2.13.2",
+ "objc2 0.6.5",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
 ]
 
 [[package]]
@@ -6392,7 +6436,7 @@ dependencies = [
  "objc2 0.5.3",
  "objc2-app-kit 0.2.2",
  "objc2-foundation 0.2.2",
- "objc2-ui-kit",
+ "objc2-ui-kit 0.2.2",
  "orbclient",
  "percent-encoding",
  "pin-project",
