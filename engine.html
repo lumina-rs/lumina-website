@@ -101,7 +101,7 @@
 <!-- ─── VISUAL EFFECTS ─── -->
 <section class="section section-alt" id="effects">
   <div class="section-inner">
-    <h2>Compositor-level materials everywhere</h2>
+    <h2>Compositor-level materials everywhere <a class="heading-anchor" href="#effects" aria-label="Link to Compositor-level materials everywhere">#</a></h2>
     <p class="section-lead">
       Lumina brings backdrop blur, glass materials, optical distortion, and vibrant text into a
       portable GPU pipeline. As of late 2026, none of iced, egui,
@@ -110,7 +110,7 @@
     </p>
 
     <div class="effects-grid">
-      <div class="effect-card">
+      <div class="effect-card" id="blur">
         <div class="effect-visual">
           <img
             src="/assets/effect-glass.png"
@@ -123,7 +123,7 @@
         </div>
         <div class="effect-info">
           <div>
-            <h3>Backdrop blur &amp; glass materials</h3>
+            <h3>Backdrop blur &amp; glass materials <a class="heading-anchor" href="#blur" aria-label="Link to Backdrop blur and glass materials">#</a></h3>
             <p>
               Real-time multi-pass Gaussian and Kawase blur with rounded-corner masking and
               configurable tinting. Includes <code>Regular</code>, <code>Clear</code>, <code>Menu</code>, and <code>Tooltip</code> glass presets for both
@@ -134,7 +134,7 @@
         </div>
       </div>
 
-      <div class="effect-card">
+      <div class="effect-card" id="refraction">
         <div class="effect-visual">
           <img
             src="/assets/effect-liquid.png"
@@ -147,7 +147,7 @@
         </div>
         <div class="effect-info">
           <div>
-            <h3>Optical distortion &amp; refractive glass</h3>
+            <h3>Optical distortion &amp; refractive glass <a class="heading-anchor" href="#refraction" aria-label="Link to Optical distortion and refractive glass">#</a></h3>
             <p>
               Convex and concave lenses, ripple displacement, heat haze, and swirl — computed on
               the GPU via SDF distortion fields, interactive and&nbsp;animatable.
@@ -157,7 +157,7 @@
         </div>
       </div>
 
-      <div class="effect-card">
+      <div class="effect-card" id="vibrant-text">
         <div class="effect-visual">
           <img
             src="/assets/effect-vibrant.png"
@@ -170,7 +170,7 @@
         </div>
         <div class="effect-info">
           <div>
-            <h3>Vibrant text</h3>
+            <h3>Vibrant text <a class="heading-anchor" href="#vibrant-text" aria-label="Link to Vibrant text">#</a></h3>
             <p>
               Text samples and adapts to the luminance behind it in real time so labels remain
               legible over translucent glass and varying&nbsp;backdrops.
@@ -180,7 +180,7 @@
         </div>
       </div>
 
-      <div class="effect-card">
+      <div class="effect-card" id="sdf">
         <div class="effect-visual">
           <img
             src="/assets/effect-sdf.png"
@@ -193,7 +193,7 @@
         </div>
         <div class="effect-info">
           <div>
-            <h3>SDF shape rendering</h3>
+            <h3>SDF shape rendering <a class="heading-anchor" href="#sdf" aria-label="Link to SDF shape rendering">#</a></h3>
             <p>
               Rounded rectangles, squircles, ellipses, stars, arbitrary-vertex polygons, and
               analytical GPU polylines evaluated directly in the fragment shader — sharp at any
@@ -204,7 +204,7 @@
         </div>
       </div>
 
-      <div class="effect-card">
+      <div class="effect-card" id="springs">
         <div class="effect-visual">
           <img
             src="/assets/effect-spring.png"
@@ -217,7 +217,7 @@
         </div>
         <div class="effect-info">
           <div>
-            <h3>Spring-physics animation</h3>
+            <h3>Spring-physics animation <a class="heading-anchor" href="#springs" aria-label="Link to Spring-physics animation">#</a></h3>
             <p>
               Interruptible damped springs solved analytically in closed form, decoupled from the display refresh
               loop so motion traces the exact same curve on 60Hz, 120Hz, and high-refresh&nbsp;displays.
@@ -227,7 +227,7 @@
         </div>
       </div>
 
-      <div class="effect-card">
+      <div class="effect-card" id="interaction">
         <div class="effect-visual">
           <img
             src="/assets/effect-ripple.png"
@@ -240,7 +240,7 @@
         </div>
         <div class="effect-info">
           <div>
-            <h3>Interaction feedback</h3>
+            <h3>Interaction feedback <a class="heading-anchor" href="#interaction" aria-label="Link to Interaction feedback">#</a></h3>
             <p>
               Pointer ripples, cursor-tracking reveal highlights, and procedural surface effects
               driven directly in shaders without per-frame heap&nbsp;allocations.
@@ -256,7 +256,7 @@
 <!-- ─── ARCHITECTURE ─── -->
 <section class="section" id="architecture">
   <div class="section-inner section-narrow">
-    <h2>How it works</h2>
+    <h2>How it works <a class="heading-anchor" href="#architecture" aria-label="Link to How it works">#</a></h2>
     <p class="section-lead">
       Lumina is a retained-mode compositor. You describe a tree of views with styles; the engine
       diffs, lays out, animates, and renders on the&nbsp;GPU.
@@ -319,7 +319,7 @@
       </div>
       <div class="arch-detail">
         <strong>Binary flight-recorder tracing</strong>
-        <p><code>AppLoop</code> enters the canonical <code>lumina.frame</code> span automatically (and custom loops can call <code>lumina::trace_frame_span</code>). Add <code>lumina-devtools</code> with <code>features = ["trace-capture"]</code> (no <code>lumina-ui</code> or WebSocket deps) to capture compact <code>.lumina-trace</code> dumps and inspect them in the <a href="/try-trace.html">browser Trace Scope viewer</a>, Lumina Builder, or Perfetto.</p>
+        <p><code>AppLoop</code> enters the canonical <code>lumina.frame</code> span automatically (and custom loops can call <code>lumina::trace_frame_span</code>). Add <code>lumina-devtools</code> with <code>features = ["trace-capture"]</code> (no <code>lumina-ui</code> or WebSocket deps) to capture compact <code>.lumina-trace</code> dumps and inspect them in <a href="/ui.html#trace-scope">Trace Scope</a>, the <a href="/try-trace.html">browser viewer</a>, Lumina Builder, or Perfetto.</p>
       </div>
     </div>
   </div>
@@ -328,7 +328,7 @@
 <!-- ─── TEXT ─── -->
 <section class="section section-alt" id="text">
   <div class="section-inner section-narrow">
-    <h2>Text that works&nbsp;everywhere</h2>
+    <h2>Text that works&nbsp;everywhere <a class="heading-anchor" href="#text" aria-label="Link to Text that works everywhere">#</a></h2>
     <p class="section-lead">
       Shaping, fallback, IME, and selection make up most of a real UI. Lumina builds them into
       the core text pipeline rather than bolting them on&nbsp;later.
@@ -358,7 +358,7 @@
 <!-- ─── PLATFORMS ─── -->
 <section class="section section-platforms" id="platforms">
   <div class="section-inner">
-    <h2>One renderer, every GPU&nbsp;target</h2>
+    <h2>One renderer, every GPU&nbsp;target <a class="heading-anchor" href="#platforms" aria-label="Link to One renderer, every GPU target">#</a></h2>
     <p class="section-lead">
       Your app brings the same scene graph, shaders, and materials to Linux, macOS, Windows, and
       WebGPU browsers — with experimental Vulkan/Metal mobile targets on Android and iOS — without
@@ -405,7 +405,7 @@
 <!-- ─── EXAMPLES (4 categories = 2x2) ─── -->
 <section class="section section-alt" id="examples">
   <div class="section-inner">
-    <h2>Runnable examples</h2>
+    <h2>Runnable examples <a class="heading-anchor" href="#examples" aria-label="Link to Runnable examples">#</a></h2>
     <p class="section-lead">
       The <code>lumina</code> repository includes 49 runnable examples covering materials, optical
       effects, text, accessibility, and performance. Clone the repo and run any of them&nbsp;locally.
@@ -511,9 +511,9 @@
 </section>
 
 <!-- ─── CTA ─── -->
-<section class="section section-cta">
+<section class="section section-cta" id="build">
   <div class="section-inner section-narrow">
-    <h2>Build on Lumina</h2>
+    <h2>Build on Lumina <a class="heading-anchor" href="#build" aria-label="Link to Build on Lumina">#</a></h2>
     <p class="section-lead">
       Use <code>lumina-engine</code> directly for custom frameworks and full control, or start with
       <a href="/ui.html"><code>lumina-ui</code></a> for widgets and themes out of the&nbsp;box.

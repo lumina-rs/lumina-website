@@ -113,7 +113,7 @@
 
       <!-- ─── Prerequisites ─── -->
       <section id="prerequisites">
-        <h2>Prerequisites</h2>
+        <h2>Prerequisites <a class="heading-anchor" href="#prerequisites" aria-label="Link to Prerequisites">#</a></h2>
         <p>You need a current Rust toolchain. If you don't have one installed yet:</p>
         <pre class="code-block"><code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code></pre>
         <p>
@@ -124,7 +124,7 @@
 
       <!-- ─── Installation ─── -->
       <section id="install">
-        <h2>Installation</h2>
+        <h2>Installation <a class="heading-anchor" href="#install" aria-label="Link to Installation">#</a></h2>
         <p>Create a new binary project and add the crates:</p>
         <pre class="code-block"><code>cargo new my-app
 <span class="kw">cd</span> my-app
@@ -158,7 +158,7 @@ lumina-ui = { version = "0.3", default-features = false, features = ["embedded"]
 
       <!-- ─── First App ─── -->
       <section id="first-app">
-        <h2>Your First App</h2>
+        <h2>Your First App <a class="heading-anchor" href="#first-app" aria-label="Link to Your First App">#</a></h2>
         <p>Replace <code>src/main.rs</code> with:</p>
 
         <pre class="code-block"><code><span class="kw">use</span> lumina_ui::prelude::*;
@@ -196,7 +196,7 @@ lumina-ui = { version = "0.3", default-features = false, features = ["embedded"]
 
       <!-- ─── Adding Widgets ─── -->
       <section id="widgets">
-        <h2>Adding Widgets</h2>
+        <h2>Adding Widgets <a class="heading-anchor" href="#widgets" aria-label="Link to Adding Widgets">#</a></h2>
         <p>
           Widgets are ordinary functions that return a <code>View</code>. Call the constructor,
           chain configuration methods, and finish with <code>.build()</code>. Spacing comes from
@@ -278,7 +278,7 @@ lumina-ui = { version = "0.3", default-features = false, features = ["embedded"]
 
       <!-- ─── Reactive State ─── -->
       <section id="state">
-        <h2>Reactive State</h2>
+        <h2>Reactive State <a class="heading-anchor" href="#state" aria-label="Link to Reactive State">#</a></h2>
         <p>
           UI state lives in single-threaded, reference-counted handles owned on the UI thread —
           no disposed-handle panics when an event closure outlives a scope. Use
@@ -347,7 +347,7 @@ count.update(|n| *n += <span class="num">1</span>);
 
       <!-- ─── Layout ─── -->
       <section id="layout">
-        <h2>Layout</h2>
+        <h2>Layout <a class="heading-anchor" href="#layout" aria-label="Link to Layout">#</a></h2>
         <p>
           Lumina uses flexbox and grid layout via <a href="https://github.com/DioxusLabs/taffy">Taffy</a>.
           The <code>vstack</code> and <code>hstack</code> helpers handle most screens cleanly:
@@ -382,7 +382,7 @@ count.update(|n| *n += <span class="num">1</span>);
 
       <!-- ─── Theming ─── -->
       <section id="theming">
-        <h2>Theming</h2>
+        <h2>Theming <a class="heading-anchor" href="#theming" aria-label="Link to Theming">#</a></h2>
         <p>
           Widgets read their styling from the active <code>ThemeContext</code>, which holds a
           light/dark pair and automatically follows the OS appearance. Built-in themes include:
@@ -432,7 +432,7 @@ ThemeContext::set_current(ThemeContext::new(custom.clone(), custom));</code></pr
 
       <!-- ─── Testing Your App ─── -->
       <section id="testing">
-        <h2>Testing Your App</h2>
+        <h2>Testing Your App <a class="heading-anchor" href="#testing" aria-label="Link to Testing Your App">#</a></h2>
         <p>
           Add the lean CPU-only <code>test-harness</code> feature under
           <code>[dev-dependencies]</code> to test widgets, focus order, overlays, IME, shortcuts,
@@ -485,7 +485,7 @@ lumina-ui = { version = <span class="str">"0.3"</span>, features = [<span class=
 
       <!-- ─── AI Agents & MCP ─── -->
       <section id="ai-agents-mcp">
-        <h2>AI Agents &amp; Live Inspection (MCP)</h2>
+        <h2>AI Agents &amp; Live Inspection (MCP) <a class="heading-anchor" href="#ai-agents-mcp" aria-label="Link to AI Agents and Live Inspection (MCP)">#</a></h2>
         <p>
           Lumina ships a protocol-driven MCP server, <code>lumina-mcp</code> (from
           <code>lumina-devtools</code>), so coding agents like Claude Code, Cursor, or Codex can
@@ -557,7 +557,7 @@ claude mcp add lumina -- lumina-mcp</code></pre>
 
       <!-- ─── Release Builds ─── -->
       <section id="release-builds">
-        <h2>Release Builds</h2>
+        <h2>Release Builds <a class="heading-anchor" href="#release-builds" aria-label="Link to Release Builds">#</a></h2>
         <p>
           Cargo ignores <code>[profile.release]</code> inside dependency crates, so add this block
           to your application's <code>Cargo.toml</code> before distributing a binary. Because Lumina
@@ -588,7 +588,7 @@ lumina-ui = { version = <span class="str">"0.3"</span>, default-features = <span
 
       <!-- ─── Next Steps ─── -->
       <section id="next">
-        <h2>Next Steps</h2>
+        <h2>Next Steps <a class="heading-anchor" href="#next" aria-label="Link to Next Steps">#</a></h2>
         <div class="next-grid">
           <a href="/docs/testing.html" class="next-card">
             <h3>Testing Guide</h3>

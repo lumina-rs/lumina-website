@@ -94,26 +94,31 @@
 
 <!-- ─── FIVE WORKSPACES ─── -->
 <section class="section section-alt" id="workspaces">
+  <span id="screens" class="anchor-alias" aria-hidden="true"></span>
+  <span id="flow" class="anchor-alias" aria-hidden="true"></span>
+  <span id="theme" class="anchor-alias" aria-hidden="true"></span>
+  <span id="materials" class="anchor-alias" aria-hidden="true"></span>
+  <span id="distribute" class="anchor-alias" aria-hidden="true"></span>
   <div class="section-inner">
-    <h2>Five workspaces, one&nbsp;project</h2>
+    <h2>Five workspaces, one&nbsp;project <a class="heading-anchor" href="#workspaces" aria-label="Link to Five workspaces, one project">#</a></h2>
     <p class="section-lead">
       Switch between composing screens, mapping navigation flows, tuning themes, authoring optical
       materials, and packaging native installers — all backed by the same portable JSON project&nbsp;file.
     </p>
 
     <div class="workspace-tabs" role="tablist" aria-label="Lumina Builder workspaces">
-      <button type="button" class="workspace-tab" role="tab" id="tab-screens" aria-selected="true" aria-controls="panel-screens" onclick="selectWorkspace('screens')">Screens</button>
-      <button type="button" class="workspace-tab" role="tab" id="tab-flow" aria-selected="false" aria-controls="panel-flow" tabindex="-1" onclick="selectWorkspace('flow')">Flow</button>
-      <button type="button" class="workspace-tab" role="tab" id="tab-theme" aria-selected="false" aria-controls="panel-theme" tabindex="-1" onclick="selectWorkspace('theme')">Theme</button>
-      <button type="button" class="workspace-tab" role="tab" id="tab-materials" aria-selected="false" aria-controls="panel-materials" tabindex="-1" onclick="selectWorkspace('materials')">Materials</button>
-      <button type="button" class="workspace-tab" role="tab" id="tab-distribute" aria-selected="false" aria-controls="panel-distribute" tabindex="-1" onclick="selectWorkspace('distribute')">Distribute</button>
+      <button type="button" class="workspace-tab" role="tab" id="tab-screens" aria-selected="true" aria-controls="panel-screens" onclick="selectWorkspace('screens', true)">Screens</button>
+      <button type="button" class="workspace-tab" role="tab" id="tab-flow" aria-selected="false" aria-controls="panel-flow" tabindex="-1" onclick="selectWorkspace('flow', true)">Flow</button>
+      <button type="button" class="workspace-tab" role="tab" id="tab-theme" aria-selected="false" aria-controls="panel-theme" tabindex="-1" onclick="selectWorkspace('theme', true)">Theme</button>
+      <button type="button" class="workspace-tab" role="tab" id="tab-materials" aria-selected="false" aria-controls="panel-materials" tabindex="-1" onclick="selectWorkspace('materials', true)">Materials</button>
+      <button type="button" class="workspace-tab" role="tab" id="tab-distribute" aria-selected="false" aria-controls="panel-distribute" tabindex="-1" onclick="selectWorkspace('distribute', true)">Distribute</button>
     </div>
 
     <!-- Screens -->
     <div class="workspace-panel active" id="panel-screens" role="tabpanel" aria-labelledby="tab-screens">
       <div class="workspace-panel-copy">
         <div>
-          <h3>Live canvas &amp; typed inspector</h3>
+          <h3>Live canvas &amp; typed inspector <a class="heading-anchor" href="#screens" aria-label="Link to Screens workspace">#</a></h3>
           <p>
             The center canvas runs the real <code>lumina-ui</code> widget tree under your chosen
             app theme — Frosted, Obsidian, Breeze, Adwaita, Default, Ember, Solstice, or a custom
@@ -146,7 +151,7 @@
     <div class="workspace-panel" id="panel-flow" role="tabpanel" aria-labelledby="tab-flow">
       <div class="workspace-panel-copy">
         <div>
-          <h3>Interactive navigation graph &amp; overlays</h3>
+          <h3>Interactive navigation graph &amp; overlays <a class="heading-anchor" href="#flow" aria-label="Link to Flow workspace">#</a></h3>
           <p>
             See every screen card and directed transition arrow on one pannable graph. Configure
             <code>Push</code>, <code>Replace</code>, and <code>Reset</code> stack modes, pick
@@ -167,7 +172,7 @@
     <div class="workspace-panel" id="panel-theme" role="tabpanel" aria-labelledby="tab-theme">
       <div class="workspace-panel-copy">
         <div>
-          <h3>Progressive Theme Studio &amp; contrast health</h3>
+          <h3>Progressive Theme Studio &amp; contrast health <a class="heading-anchor" href="#theme" aria-label="Link to Theme workspace">#</a></h3>
           <p>
             Start from any of 19 built-in themes (including Windows 11, Breeze, and Adwaita Light/Dark) and customize left to right — macro <strong>DNA</strong>
             sliders, reactive <strong>Design Tokens</strong>, and targeted <strong>Widget</strong> overrides —
@@ -189,7 +194,7 @@
     <div class="workspace-panel" id="panel-materials" role="tabpanel" aria-labelledby="tab-materials">
       <div class="workspace-panel-copy">
         <div>
-          <h3>Optical materials on a live stage</h3>
+          <h3>Optical materials on a live stage <a class="heading-anchor" href="#materials" aria-label="Link to Materials workspace">#</a></h3>
           <p>
             Tune backdrop blur, vibrancy, refractive lens strength, specular highlights, and
             surface effects interactively on a GPU stage. Save them as named project materials
@@ -220,7 +225,7 @@
     <div class="workspace-panel" id="panel-distribute" role="tabpanel" aria-labelledby="tab-distribute">
       <div class="workspace-panel-copy">
         <div>
-          <h3>Native packaging via <code>cargo-ship</code></h3>
+          <h3>Native packaging via <code>cargo-ship</code> <a class="heading-anchor" href="#distribute" aria-label="Link to Distribute workspace">#</a></h3>
           <p>
             Turn an exported crate into native desktop installers — <code>.app</code>/<code>.dmg</code>
             on macOS, <code>.deb</code>/AppImage/pacman on Linux, Portable <code>.exe</code>/NSIS on Windows, and Web/PWA
@@ -253,7 +258,7 @@
 <!-- ─── ROUND-TRIP EXPORT ─── -->
 <section class="section" id="export">
   <div class="section-inner">
-    <h2>Signal-native Rust, safe to&nbsp;re-export</h2>
+    <h2>Signal-native Rust, safe to&nbsp;re-export <a class="heading-anchor" href="#export" aria-label="Link to Signal-native Rust, safe to re-export">#</a></h2>
     <p class="section-lead">
       Builder generates a standard Cargo crate with a clean wall between generated UI code and
       your hand-written logic. No message-enum boilerplate, no proprietary runtime, and no merge
@@ -348,7 +353,7 @@
 <!-- ─── FEATURES (6 cards = 3x2) ─── -->
 <section class="section section-alt" id="features">
   <div class="section-inner">
-    <h2>Built for day-to-day&nbsp;work</h2>
+    <h2>Built for day-to-day&nbsp;work <a class="heading-anchor" href="#features" aria-label="Link to Built for day-to-day work">#</a></h2>
     <p class="section-lead">
       Builder is also our flagship proof of <code>lumina-ui</code> — every panel, tree view,
       inspector field, and dialog is built with the same widgets it&nbsp;exports.
@@ -386,7 +391,7 @@
 <!-- ─── RUN IT ─── -->
 <section class="section section-cta" id="run">
   <div class="section-inner">
-    <h2>Try Lumina Builder</h2>
+    <h2>Try Lumina Builder <a class="heading-anchor" href="#run" aria-label="Link to Try Lumina Builder">#</a></h2>
     <p class="section-lead">
       Use the full Builder directly in any WebGPU-capable browser, or install it natively with
       local file saving, version history, Live Connect, and <code>cargo-ship</code>&nbsp;packaging.
@@ -432,7 +437,7 @@
 <script src="site.js"></script>
 <script>
 const WORKSPACES = ['screens', 'flow', 'theme', 'materials', 'distribute'];
-function selectWorkspace(id) {
+function selectWorkspace(id, updateHash) {
   WORKSPACES.forEach(function(name) {
     const tab = document.getElementById('tab-' + name);
     const panel = document.getElementById('panel-' + name);
@@ -445,7 +450,21 @@ function selectWorkspace(id) {
       panel.classList.toggle('active', active);
     }
   });
+  if (updateHash && window.history && window.history.replaceState) {
+    window.history.replaceState(null, '', '#' + id);
+  }
 }
+
+function syncWorkspaceFromHash() {
+  const raw = window.location.hash.replace(/^#/, '');
+  if (!raw) return;
+  const name = raw.replace(/^(?:panel-|tab-)/, '');
+  if (WORKSPACES.indexOf(name) === -1) return;
+  selectWorkspace(name, false);
+}
+
+syncWorkspaceFromHash();
+window.addEventListener('hashchange', syncWorkspaceFromHash);
 
 document.querySelectorAll('.workspace-tab').forEach(function(tab, idx) {
   tab.addEventListener('keydown', function(e) {
@@ -453,7 +472,7 @@ document.querySelectorAll('.workspace-tab').forEach(function(tab, idx) {
       e.preventDefault();
       const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : WORKSPACES.length - 1)) % WORKSPACES.length;
       const nextId = WORKSPACES[nextIdx];
-      selectWorkspace(nextId);
+      selectWorkspace(nextId, true);
       const nextTab = document.getElementById('tab-' + nextId);
       if (nextTab) nextTab.focus();
     }

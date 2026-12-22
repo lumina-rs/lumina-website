@@ -1,3 +1,4 @@
+mod anchors;
 mod chrome;
 mod highlight;
 mod markdown;
@@ -10,6 +11,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use crate::anchors::validate_static_html_anchors;
 use crate::chrome::{ChromeSyncReport, sync_static_pages};
 use crate::markdown::{RenderedMarkdown, render_markdown};
 use crate::nav::{FlatPage, NavManifest};
@@ -129,6 +131,9 @@ fn generate_site(site_root: &Path, check_only: bool) -> Result<SiteReport, Strin
 
     // Sync (or verify in --check mode) shared site chrome across static HTML pages
     let chrome = sync_static_pages(site_root, check_only)?;
+
+    // Validate static HTML id uniqueness and cross-page #anchor links
+    validate_static_html_anchors(site_root, &pages, &rendered_pages)?;
 
     if check_only {
         return Ok(SiteReport {

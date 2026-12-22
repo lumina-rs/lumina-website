@@ -111,7 +111,7 @@
 
       <!-- ─── Philosophy & Pyramid ─── -->
       <section id="why-test-harness">
-        <h2>Philosophy &amp; Testing Pyramid</h2>
+        <h2>Philosophy &amp; Testing Pyramid <a class="heading-anchor" href="#why-test-harness" aria-label="Link to Philosophy and Testing Pyramid">#</a></h2>
         <p>
           <code>lumina_ui::testing::TestHarness</code> follows the same guiding principle as
           <strong>Testing Library</strong> and <strong>Playwright</strong>: test what a user can
@@ -161,7 +161,7 @@
 
       <!-- ─── Installation & Features ─── -->
       <section id="setup">
-        <h2>Installation &amp; Cargo Features</h2>
+        <h2>Installation &amp; Cargo Features <a class="heading-anchor" href="#setup" aria-label="Link to Installation and Cargo Features">#</a></h2>
         <p>
           Enable <code>test-harness</code> under <code>[dev-dependencies]</code> so your shipped
           application pays <strong>zero compile-time or binary-size overhead</strong>:
@@ -214,7 +214,7 @@ lumina-ui = { version = <span class="str">"0.3"</span>, features = [<span class=
 
       <!-- ─── Your First Test ─── -->
       <section id="first-test">
-        <h2>Your First Test</h2>
+        <h2>Your First Test <a class="heading-anchor" href="#first-test" aria-label="Link to Your First Test">#</a></h2>
         <p>
           Every fallible method on <code>TestHarness</code> returns <code>Result&lt;_, TestError&gt;</code>,
           so test functions can return <code>Result&lt;(), TestError&gt;</code> and propagate failures
@@ -260,7 +260,7 @@ lumina-ui = { version = <span class="str">"0.3"</span>, features = [<span class=
 
       <!-- ─── Querying the Tree ─── -->
       <section id="queries">
-        <h2>Querying the Tree (AccessKit-First)</h2>
+        <h2>Querying the Tree (AccessKit-First) <a class="heading-anchor" href="#queries" aria-label="Link to Querying the Tree (AccessKit-First)">#</a></h2>
         <p>
           <code>harness.find(&amp;target)</code> and <code>harness.find_all(&amp;target)</code> walk
           active overlays front-to-back before the main view tree and return
@@ -313,7 +313,7 @@ lumina-ui = { version = <span class="str">"0.3"</span>, features = [<span class=
           </table>
         </div>
 
-        <h3>Rich failure diagnostics &amp; <code>NodeSnapshot</code></h3>
+        <h3 id="node-snapshot">Rich failure diagnostics &amp; <code>NodeSnapshot</code> <a class="heading-anchor" href="#node-snapshot" aria-label="Link to Rich failure diagnostics and NodeSnapshot">#</a></h3>
         <p>
           <code>find()</code> requires a unique match: it returns <code>TestError::NotFound</code> when
           nothing matches and <code>TestError::Ambiguous</code> (listing every matched node's role,
@@ -335,7 +335,7 @@ lumina-ui = { version = <span class="str">"0.3"</span>, features = [<span class=
 
       <!-- ─── Input, IME & Occlusion ─── -->
       <section id="input-occlusion">
-        <h2>Driving Real Input, IME &amp; Occlusion Checks</h2>
+        <h2>Driving Real Input, IME &amp; Occlusion Checks <a class="heading-anchor" href="#input-occlusion" aria-label="Link to Driving Real Input, IME and Occlusion Checks">#</a></h2>
         <p>
           Targeted pointer methods (<code>click</code>, <code>double_click</code>,
           <code>right_click</code>, <code>hover</code>, <code>scroll</code>) do not invoke handlers
@@ -385,7 +385,7 @@ harness.ime_commit(<span class="str">"日本"</span>)?;</code></pre>
 
       <!-- ─── Full Apps, Clock & Async ─── -->
       <section id="full-apps">
-        <h2>Testing Full Apps, Virtual Clock &amp; Async Tasks</h2>
+        <h2>Testing Full Apps, Virtual Clock &amp; Async Tasks <a class="heading-anchor" href="#full-apps" aria-label="Link to Testing Full Apps, Virtual Clock and Async Tasks">#</a></h2>
         <p>
           To test an entire application — including global shortcuts registered on
           <code>AppBuilder</code>, action bindings, <code>on_interval</code> timers,
@@ -432,7 +432,7 @@ harness.ime_commit(<span class="str">"日本"</span>)?;</code></pre>
     Ok(())
 }</code></pre>
 
-        <h3>Deterministic time &amp; convergence</h3>
+        <h3 id="virtual-clock">Deterministic time &amp; convergence <a class="heading-anchor" href="#virtual-clock" aria-label="Link to Deterministic time and convergence">#</a></h3>
         <ul>
           <li><code>harness.step(duration)</code> — advances the virtual clock at the configured FPS (default 60&nbsp;fps) using 240&nbsp;Hz fixed-step physics, fires due <code>on_interval</code> timers, drains <code>component()</code> partial rebuilds, polls local <code>lumina::Resource</code> async tasks, and re-runs layout.</li>
           <li><code>harness.step_frames(n)</code> — advances an exact number of frames (useful for frame-by-frame animation assertions or checking idle quiescence).</li>
@@ -443,7 +443,7 @@ harness.ime_commit(<span class="str">"日本"</span>)?;</code></pre>
 
       <!-- ─── Themes, RTL & Preferences ─── -->
       <section id="config-environments">
-        <h2>Themes, HiDPI, RTL &amp; System Preferences</h2>
+        <h2>Themes, HiDPI, RTL &amp; System Preferences <a class="heading-anchor" href="#config-environments" aria-label="Link to Themes, HiDPI, RTL and System Preferences">#</a></h2>
         <p>
           Use <code>TestConfig</code> with <code>TestHarness::with_config</code> or
           <code>TestHarness::from_app_with_config</code> to test dark mode, reduced motion, high
@@ -475,7 +475,7 @@ harness.set_preferences(SystemPreferences {
 
       <!-- ─── Motion Continuity Gates ─── -->
       <section id="motion-continuity">
-        <h2>Motion Continuity Gates (CPU-Only)</h2>
+        <h2>Motion Continuity Gates (CPU-Only) <a class="heading-anchor" href="#motion-continuity" aria-label="Link to Motion Continuity Gates (CPU-Only)">#</a></h2>
         <p>
           Animations break in subtle ways that unit assertions on final state never catch: a drawer that
           pops out 6&nbsp;px early on close, a modal whose backdrop snaps on frame&nbsp;1, a tab
@@ -521,7 +521,7 @@ harness.set_preferences(SystemPreferences {
 
       <!-- ─── GPU & Visual Reftests ─── -->
       <section id="gpu-reftests">
-        <h2>Offscreen GPU Rendering &amp; Reftests (<code>test-harness-gpu</code>)</h2>
+        <h2>Offscreen GPU Rendering &amp; Reftests (<code>test-harness-gpu</code>) <a class="heading-anchor" href="#gpu-reftests" aria-label="Link to Offscreen GPU Rendering and Reftests">#</a></h2>
         <p>
           When you need to verify rendered pixels, custom shaders, backdrop blur, or zero dropped
           content, opt into <code>test-harness-gpu</code> in <code>[dev-dependencies]</code>. It uses
@@ -572,9 +572,9 @@ harness.set_preferences(SystemPreferences {
 
       <!-- ─── Recipes & Headless CI ─── -->
       <section id="recipes-ci">
-        <h2>Common Recipes &amp; Headless CI</h2>
+        <h2>Common Recipes &amp; Headless CI <a class="heading-anchor" href="#recipes-ci" aria-label="Link to Common Recipes and Headless CI">#</a></h2>
 
-        <h3>1. Verifying modal occlusion &amp; Escape dismissal</h3>
+        <h3 id="recipe-modal-occlusion">1. Verifying modal occlusion &amp; Escape dismissal <a class="heading-anchor" href="#recipe-modal-occlusion" aria-label="Link to Verifying modal occlusion and Escape dismissal">#</a></h3>
         <pre class="code-block"><code><span class="cm">// Open modal, confirm background control is occluded, then dismiss with Escape</span>
 harness.click(&amp;by_label(<span class="str">"Delete Account"</span>))?;
 harness.run_until_idle(Duration::from_secs(<span class="num">1</span>))?;
@@ -588,13 +588,13 @@ harness.press_key(Key::Escape, Modifiers::none())?;
 harness.run_until_idle(Duration::from_secs(<span class="num">1</span>))?;
 harness.click(&amp;by_label(<span class="str">"Behind Modal"</span>))?;</code></pre>
 
-        <h3>2. Checking password masking through AccessKit</h3>
+        <h3 id="recipe-password-masking">2. Checking password masking through AccessKit <a class="heading-anchor" href="#recipe-password-masking" aria-label="Link to Checking password masking through AccessKit">#</a></h3>
         <pre class="code-block"><code>harness.click(&amp;by_label(<span class="str">"Password"</span>))?;
 harness.type_text(<span class="str">"s3cr3t!"</span>)?;
 <span class="kw">let</span> field = harness.find(&amp;by_label(<span class="str">"Password"</span>))?;
 assert_eq!(field.value.as_deref(), Some(<span class="str">"•••••••"</span>));</code></pre>
 
-        <h3>3. Running in GitHub Actions (zero Xvfb or GPU needed)</h3>
+        <h3 id="recipe-github-actions">3. Running in GitHub Actions (zero Xvfb or GPU needed) <a class="heading-anchor" href="#recipe-github-actions" aria-label="Link to Running in GitHub Actions">#</a></h3>
         <p>
           CPU <code>test-harness</code> tests run directly on standard Linux, macOS, and Windows CI
           runners with no display server setup:
@@ -622,7 +622,7 @@ assert_eq!(field.value.as_deref(), Some(<span class="str">"•••••••
 
       <!-- ─── Next Steps ─── -->
       <section id="next">
-        <h2>Next Steps</h2>
+        <h2>Next Steps <a class="heading-anchor" href="#next" aria-label="Link to Next Steps">#</a></h2>
         <div class="next-grid">
           <a href="https://docs.rs/lumina-ui/latest/lumina_ui/testing/" class="next-card">
             <h3><code>lumina_ui::testing</code> API Docs</h3>

@@ -546,7 +546,91 @@ body > nav {
 
 /* ─── SECTIONS ─── */
 .section {
+  position: relative;
   padding: var(--section-padding);
+}
+
+.section[id] {
+  scroll-margin-top: 59px;
+}
+
+.anchor-alias {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-margin-top: 59px;
+  pointer-events: none;
+}
+
+h2[id],
+h3[id],
+.effect-card[id] {
+  scroll-margin-top: 80px;
+}
+
+.heading-anchor {
+  position: relative;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 400;
+  opacity: 0;
+  margin-left: 0.28em;
+  padding: 0 2px;
+  transition: opacity 0.14s, color 0.14s;
+}
+
+.heading-anchor:hover {
+  text-decoration: none;
+}
+
+h2:hover .heading-anchor,
+h3:hover .heading-anchor,
+.heading-anchor:hover,
+.heading-anchor:focus-visible,
+.heading-anchor.is-copied {
+  opacity: 1;
+  color: var(--accent-link);
+}
+
+.section-cta h2 .heading-anchor {
+  display: inline-block;
+  width: 0;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.heading-anchor.is-copied::after {
+  content: "Copied";
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-link);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-card);
+  z-index: 20;
+}
+
+.section-cta h2 .heading-anchor.is-copied::after {
+  left: 0.35em;
+}
+
+@media (hover: none) {
+  .heading-anchor {
+    opacity: 0.45;
+  }
 }
 
 .section-alt {

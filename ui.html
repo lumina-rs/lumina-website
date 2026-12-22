@@ -95,8 +95,13 @@
 
 <!-- ─── THEMING SHOWCASE ─── -->
 <section class="section section-alt" id="themes">
+  <span id="theme-glass" class="anchor-alias" aria-hidden="true"></span>
+  <span id="theme-win11" class="anchor-alias" aria-hidden="true"></span>
+  <span id="theme-breeze" class="anchor-alias" aria-hidden="true"></span>
+  <span id="theme-adwaita" class="anchor-alias" aria-hidden="true"></span>
+  <span id="theme-aqua" class="anchor-alias" aria-hidden="true"></span>
   <div class="section-inner">
-    <h2>One widget tree, 19 built-in&nbsp;themes</h2>
+    <h2>One widget tree, 19 built-in&nbsp;themes <a class="heading-anchor" href="#themes" aria-label="Link to One widget tree, 19 built-in themes">#</a></h2>
     <p class="section-lead">
       Switch between measured translucent glass, platform-faithful desktop themes, high-contrast modes,
       or your own <code>.theme.toml</code> without changing a line of widget code. Every screenshot below
@@ -104,17 +109,17 @@
     </p>
 
     <div class="theme-tabs" role="tablist" aria-label="Lumina UI built-in themes">
-      <button type="button" class="theme-tab" role="tab" id="tab-glass" aria-selected="true" aria-controls="panel-glass" onclick="selectTheme('glass')">Glass Dark</button>
-      <button type="button" class="theme-tab" role="tab" id="tab-win11" aria-selected="false" aria-controls="panel-win11" tabindex="-1" onclick="selectTheme('win11')">Windows 11</button>
-      <button type="button" class="theme-tab" role="tab" id="tab-breeze" aria-selected="false" aria-controls="panel-breeze" tabindex="-1" onclick="selectTheme('breeze')">Breeze Dark</button>
-      <button type="button" class="theme-tab" role="tab" id="tab-adwaita" aria-selected="false" aria-controls="panel-adwaita" tabindex="-1" onclick="selectTheme('adwaita')">Adwaita</button>
-      <button type="button" class="theme-tab" role="tab" id="tab-aqua" aria-selected="false" aria-controls="panel-aqua" tabindex="-1" onclick="selectTheme('aqua')">Aqua</button>
+      <button type="button" class="theme-tab" role="tab" id="tab-glass" aria-selected="true" aria-controls="panel-glass" onclick="selectTheme('glass', true)">Glass Dark</button>
+      <button type="button" class="theme-tab" role="tab" id="tab-win11" aria-selected="false" aria-controls="panel-win11" tabindex="-1" onclick="selectTheme('win11', true)">Windows 11</button>
+      <button type="button" class="theme-tab" role="tab" id="tab-breeze" aria-selected="false" aria-controls="panel-breeze" tabindex="-1" onclick="selectTheme('breeze', true)">Breeze Dark</button>
+      <button type="button" class="theme-tab" role="tab" id="tab-adwaita" aria-selected="false" aria-controls="panel-adwaita" tabindex="-1" onclick="selectTheme('adwaita', true)">Adwaita</button>
+      <button type="button" class="theme-tab" role="tab" id="tab-aqua" aria-selected="false" aria-controls="panel-aqua" tabindex="-1" onclick="selectTheme('aqua', true)">Aqua</button>
     </div>
 
     <!-- Glass Dark -->
     <div class="theme-panel active" id="panel-glass" role="tabpanel" aria-labelledby="tab-glass">
       <div class="theme-panel-header">
-        <h3>Glass Dark</h3>
+        <h3>Glass Dark <a class="heading-anchor" href="#theme-glass" aria-label="Link to Glass Dark theme">#</a></h3>
         <p>Measured translucent glass panels over a live GPU-blurred backdrop with rounded-corner masking and vibrancy.</p>
       </div>
       <figure class="ui-figure" style="margin-bottom: 0;">
@@ -133,7 +138,7 @@
     <!-- Windows 11 -->
     <div class="theme-panel" id="panel-win11" role="tabpanel" aria-labelledby="tab-win11">
       <div class="theme-panel-header">
-        <h3>Windows 11</h3>
+        <h3>Windows 11 <a class="heading-anchor" href="#theme-win11" aria-label="Link to Windows 11 theme">#</a></h3>
         <p>Fluent-inspired surface elevation, hairline strokes, and Windows 11 control geometry — with both light and dark variants.</p>
       </div>
       <figure class="ui-figure" style="margin-bottom: 0;">
@@ -152,7 +157,7 @@
     <!-- Breeze Dark -->
     <div class="theme-panel" id="panel-breeze" role="tabpanel" aria-labelledby="tab-breeze">
       <div class="theme-panel-header">
-        <h3>Breeze Dark</h3>
+        <h3>Breeze Dark <a class="heading-anchor" href="#theme-breeze" aria-label="Link to Breeze Dark theme">#</a></h3>
         <p>KDE Plasma's crisp border contrast, calm dark surfaces, and focused blue accents — paired with Breeze Light.</p>
       </div>
       <figure class="ui-figure" style="margin-bottom: 0;">
@@ -171,7 +176,7 @@
     <!-- Adwaita -->
     <div class="theme-panel" id="panel-adwaita" role="tabpanel" aria-labelledby="tab-adwaita">
       <div class="theme-panel-header">
-        <h3>Adwaita</h3>
+        <h3>Adwaita <a class="heading-anchor" href="#theme-adwaita" aria-label="Link to Adwaita theme">#</a></h3>
         <p>GNOME's neutral palette, pill-shaped toggles, and restrained elevation — paired with Adwaita Dark.</p>
       </div>
       <figure class="ui-figure" style="margin-bottom: 0;">
@@ -190,7 +195,7 @@
     <!-- Aqua -->
     <div class="theme-panel" id="panel-aqua" role="tabpanel" aria-labelledby="tab-aqua">
       <div class="theme-panel-header">
-        <h3>Aqua</h3>
+        <h3>Aqua <a class="heading-anchor" href="#theme-aqua" aria-label="Link to Aqua theme">#</a></h3>
         <p>Classic glossy gradients and highlights — showing that Lumina's theme layer drives shaders and geometry, not just flat hex colors.</p>
       </div>
       <figure class="ui-figure" style="margin-bottom: 0;">
@@ -210,7 +215,7 @@
       <strong>Full built-in catalog:</strong> Default, Frosted, Obsidian, Ember, Solstice, Glass Light &amp; Dark,
       Windows 11 Light &amp; Dark, Breeze Light &amp; Dark, Adwaita Light &amp; Dark, High Contrast Light &amp; Dark,
       Aqua (+ Graphite), and Vista (+ Graphite) — plus portable <code>.theme.toml</code> and <code>.json</code> themes
-      via <code>CustomTheme</code> (or designed interactively in <a href="/builder.html#workspaces">Builder's Theme Studio</a>).
+      via <code>CustomTheme</code> (or designed interactively in <a href="/builder.html#theme">Builder's Theme Studio</a>).
     </div>
   </div>
 </section>
@@ -218,7 +223,7 @@
 <!-- ─── WIDGET CATALOG (10 SECTIONS) ─── -->
 <section class="section" id="catalog">
   <div class="section-inner">
-    <h2>Ten widget categories out of the&nbsp;box</h2>
+    <h2>Ten widget categories out of the&nbsp;box <a class="heading-anchor" href="#catalog" aria-label="Link to Ten widget categories out of the box">#</a></h2>
     <p class="section-lead">
       Everything in <code>widgets_demo</code> is built from public <code>lumina-ui</code> APIs —
       composed with <code>NavigationStack</code>, <code>page</code>, a section drawer, and a root
@@ -337,7 +342,7 @@
 <!-- ─── ERGONOMICS & ARCHITECTURE ─── -->
 <section class="section section-alt" id="patterns">
   <div class="section-inner">
-    <h2>Reactive state without&nbsp;boilerplate</h2>
+    <h2>Reactive state without&nbsp;boilerplate <a class="heading-anchor" href="#patterns" aria-label="Link to Reactive state without boilerplate">#</a></h2>
     <p class="section-lead">
       Widgets bind directly to <code>Signal&lt;T&gt;</code> handles rather than threading a giant
       message enum through every parent view.
@@ -408,9 +413,10 @@ NavigationStack::new(&amp;nav)
 </section>
 
 <!-- ─── VISUAL TRACE SCOPE ─── -->
-<section class="section" id="diagnostics">
+<section class="section" id="trace-scope">
+  <span id="diagnostics" class="anchor-alias" aria-hidden="true"></span>
   <div class="section-inner">
-    <h2>Visual trace debugging, built&nbsp;in</h2>
+    <h2>Visual trace debugging, built&nbsp;in <a class="heading-anchor" href="#trace-scope" aria-label="Link to Visual trace debugging, built in">#</a></h2>
     <p class="section-lead">
       Lumina, <code>lumina-ui</code>, and your own <code>tracing</code> spans emit layout diffs,
       damage rects, state-machine transitions, and GPU pass timings every frame. Rather than
@@ -506,7 +512,7 @@ recorder.dump_to_file(<span class="str">"capture.lumina-trace"</span>)?;</code><
 <!-- ─── RUN IT ─── -->
 <section class="section section-cta" id="run">
   <div class="section-inner">
-    <h2>Try <code>lumina-ui</code></h2>
+    <h2>Try <code>lumina-ui</code> <a class="heading-anchor" href="#run" aria-label="Link to Try lumina-ui">#</a></h2>
     <p class="section-lead">
       Explore the full 10-section Widget Gallery right in your browser, add the crate to your project,
       or clone the repository to run all 35 native&nbsp;examples.
@@ -557,7 +563,7 @@ recorder.dump_to_file(<span class="str">"capture.lumina-trace"</span>)?;</code><
 <script src="site.js"></script>
 <script>
 const THEMES = ['glass', 'win11', 'breeze', 'adwaita', 'aqua'];
-function selectTheme(id) {
+function selectTheme(id, updateHash) {
   THEMES.forEach(function(name) {
     const tab = document.getElementById('tab-' + name);
     const panel = document.getElementById('panel-' + name);
@@ -570,7 +576,21 @@ function selectTheme(id) {
       panel.classList.toggle('active', active);
     }
   });
+  if (updateHash && window.history && window.history.replaceState) {
+    window.history.replaceState(null, '', '#theme-' + id);
+  }
 }
+
+function syncThemeFromHash() {
+  const raw = window.location.hash.replace(/^#/, '');
+  if (!raw) return;
+  const name = raw.replace(/^(?:theme-|panel-|tab-)/, '');
+  if (THEMES.indexOf(name) === -1) return;
+  selectTheme(name, false);
+}
+
+syncThemeFromHash();
+window.addEventListener('hashchange', syncThemeFromHash);
 
 document.querySelectorAll('.theme-tab').forEach(function(tab, idx) {
   tab.addEventListener('keydown', function(e) {
@@ -578,7 +598,7 @@ document.querySelectorAll('.theme-tab').forEach(function(tab, idx) {
       e.preventDefault();
       const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : THEMES.length - 1)) % THEMES.length;
       const nextId = THEMES[nextIdx];
-      selectTheme(nextId);
+      selectTheme(nextId, true);
       const nextTab = document.getElementById('tab-' + nextId);
       if (nextTab) nextTab.focus();
     }

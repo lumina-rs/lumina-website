@@ -210,6 +210,7 @@
 .docs-ecosystem,
 .docs-planned {
   margin-bottom: 48px;
+  scroll-margin-top: 80px;
 }
 
 .docs-quickref h2,
@@ -358,6 +359,7 @@
 
 .docs-article section {
   margin-bottom: 44px;
+  scroll-margin-top: 80px;
 }
 
 .docs-article h2 {
@@ -831,19 +833,16 @@
   scroll-margin-top: 80px;
 }
 
-.heading-anchor {
+.docs-article a.heading-anchor {
   color: var(--text-muted);
-  text-decoration: none !important;
-  font-weight: 400;
-  opacity: 0;
-  margin-left: 6px;
-  transition: opacity 0.12s, color 0.12s;
+  text-decoration: none;
 }
 
-.docs-article h2:hover .heading-anchor,
-.docs-article h3:hover .heading-anchor,
-.heading-anchor:focus-visible {
-  opacity: 1;
+.docs-article h2:hover a.heading-anchor,
+.docs-article h3:hover a.heading-anchor,
+.docs-article a.heading-anchor:hover,
+.docs-article a.heading-anchor:focus-visible,
+.docs-article a.heading-anchor.is-copied {
   color: var(--accent-link);
 }
 

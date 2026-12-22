@@ -121,4 +121,23 @@
       }
     });
   }
+
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+    var anchor = e.target && e.target.closest ? e.target.closest("a.heading-anchor") : null;
+    if (!anchor) return;
+    var href = anchor.getAttribute("href");
+    if (!href || href.charAt(0) !== "#") return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(anchor.href).then(function () {
+        anchor.classList.add("is-copied");
+        clearTimeout(anchor._copyTimer);
+        anchor._copyTimer = setTimeout(function () {
+          anchor.classList.remove("is-copied");
+        }, 1400);
+      }).catch(function () {});
+    }
+  });
 })();
