@@ -317,6 +317,10 @@
         <strong>Linear color blending</strong>
         <p>Compositing runs in linear light rather than gamma-encoded sRGB, avoiding dark halos around soft shadows and blurred edges.</p>
       </div>
+      <div class="arch-detail">
+        <strong>Binary flight-recorder tracing</strong>
+        <p><code>AppLoop</code> enters the canonical <code>lumina.frame</code> span automatically (and custom loops can call <code>lumina::trace_frame_span</code>). Add <code>lumina-devtools</code> with <code>features = ["trace-capture"]</code> (no <code>lumina-ui</code> or WebSocket deps) to capture compact <code>.lumina-trace</code> dumps and inspect them in Lumina Builder or Perfetto.</p>
+      </div>
     </div>
   </div>
 </section>

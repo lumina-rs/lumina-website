@@ -129,5 +129,14 @@ Selection works in both directions:
 
 `F12` picking works across both desktop and browser (WASM) targets — whether the target app has the full built-in `inspector` panel enabled (`--features devtools,inspector`) or uses the lightweight one-shot picker under `--features devtools` alone.
 
+## 5. Trace Scope (Flight-Recorder & Offline Traces)
+
+Live Connect includes a **Trace Scope** tab alongside the 3-pane **Inspect** workspace, embedding the same 5-lens `TraceScopePanel` that `lumina-ui` apps can mount in-process via `--features trace-viewer`:
+
+- **Remote capture over WebSocket:** While connected to any desktop or browser app built with `--features devtools`, click **Record Trace** to clear and arm the target's binary flight-recorder ring buffer, interact with the app, and click **Stop & Pull Trace** (or click **Dump Ring** at any time to grab the rolling buffer without stopping).
+- **Offline `.lumina-trace` files:** Click **Open `.lumina-trace`…** even while disconnected to inspect captures saved from `lumina-ui` (`F10` / `LUMINA_TRACE_OUT`), plain `lumina-engine` apps (`lumina-devtools` with `default-features = false, features = ["trace-capture"]`), CI runs, or mobile devices.
+- **5 linked lenses:** Frame Filmstrip & Anomaly Pins, CPU/GPU Flamegraph with rolling-median ghost diffs, Spatial Wireframe Heatmap (`Damage`, `Diff Churn`, `Render Cost` — clicking a wireframe box jumps straight to **Inspect** when connected), State-Machine Swimlanes (`Drag`, `Overlays`, `Menus`, `Back / IME`, `Transitions`), and Resource/Batching counters.
+- **Export:** Click **Save `.lumina-trace`** to archive a remote pull or **Export Perfetto JSON** to open the capture in `ui.perfetto.dev`.
+
 > [!TIP]
 > Live Connect tweaks live only in the target process's runtime memory. Once a layout or spacing adjustment looks right, click **Copy Rust** to paste it into hand-written Rust — or apply the matching change in [Screens & Layout](./screens-and-layout.md) / [Theme Studio](./theme-studio.md) and re-export with [Exported Crate & Re-Exporting](./export-and-codegen.md).

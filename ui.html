@@ -407,6 +407,80 @@ NavigationStack::new(&amp;nav)
   </div>
 </section>
 
+<!-- ─── VISUAL TRACE SCOPE ─── -->
+<section class="section" id="diagnostics">
+  <div class="section-inner">
+    <h2>Visual trace debugging, built&nbsp;in</h2>
+    <p class="section-lead">
+      Lumina, <code>lumina-ui</code>, and your own <code>tracing</code> spans emit layout diffs,
+      damage rects, state-machine transitions, and GPU pass timings every frame. Rather than
+      flooding stdout, enable <code>--features trace-viewer</code> and press <kbd>F10</kbd> to
+      freeze the in-memory binary flight recorder and inspect all five synchronized visual lenses
+      right inside your&nbsp;app.
+    </p>
+
+    <div class="catalog-grid">
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Frame Filmstrip &amp; Anomaly Pins</h3>
+          <span class="catalog-index">01</span>
+        </div>
+        <p>Every frame collapses into one bar against the frame budget, with pins flagging interaction events, layout node creation, glyph-shelf evictions, blur escalations, and warnings.</p>
+      </div>
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>CPU / GPU Flamegraph + Ghost Diff</h3>
+          <span class="catalog-index">02</span>
+        </div>
+        <p>Nested microsecond spans (including your own app spans) aligned above the GPU pass track, with rolling-median ghost markers highlighting exactly which span regressed.</p>
+      </div>
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>Spatial Wireframe Heatmap</h3>
+          <span class="catalog-index">03</span>
+        </div>
+        <p>Projects <code>DamageTracker</code> rects, layout diff churn, and blur/material hotspots directly onto the captured widget wireframe.</p>
+      </div>
+      <div class="catalog-card">
+        <div class="catalog-card-head">
+          <h3>State-Machine Swimlanes &amp; Batching</h3>
+          <span class="catalog-index">04 &ndash; 05</span>
+        </div>
+        <p>Discrete tracks for drag, overlays, menus, back/IME routing, and transitions alongside layout reuse ratios, quad instances vs. batches, and text cache hit counters.</p>
+      </div>
+    </div>
+
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-header">Built into any <code>lumina-ui</code> app (zero code changes)</div>
+        <pre><code><span class="cm"># Freeze last ~15 s and open Trace Scope on F10 (off in default release builds)</span>
+cargo run --features trace-viewer
+
+<span class="cm"># Capture-only flight recorder without the overlay UI (no WebSocket deps)</span>
+LUMINA_TRACE_OUT=capture.lumina-trace cargo run --features trace-capture</code></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-header">Plain <code>lumina-engine</code> apps (no <code>lumina-ui</code> required)</div>
+        <pre><code><span class="cm">// Cargo.toml: lumina-devtools = { version = "0.2", default-features = false, features = ["trace-capture"] }</span>
+<span class="kw">let</span> recorder = lumina_devtools::trace::install_flight_recorder(
+    lumina_devtools::TraceRingConfig::default().with_app_name(<span class="str">"my-engine-app"</span>),
+)?;
+<span class="cm">// AppLoop enters `lumina.frame` automatically; dump on hotkey or export Perfetto JSON:</span>
+recorder.dump_to_file(<span class="str">"capture.lumina-trace"</span>)?;</code></pre>
+      </div>
+    </div>
+
+    <div class="theme-panel-note">
+      <strong>Zero observer-effect distortion &amp; portable captures:</strong> pressing <kbd>F10</kbd>
+      freezes the ring buffer before rendering the overlay, so the viewer never pollutes the captured
+      frame timings. Save any frozen session as a compact binary <code>.lumina-trace</code> file to
+      inspect later in <a href="/docs/builder/live-connect.html#5-trace-scope-flight-recorder-offline-traces">Lumina Builder Live Connect</a>,
+      or click <strong>Export Perfetto JSON</strong> to open the CPU, GPU, and counter tracks in Perfetto.
+    </div>
+  </div>
+</section>
+
 <!-- ─── RUN IT ─── -->
 <section class="section section-cta" id="run">
   <div class="section-inner">
