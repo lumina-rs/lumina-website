@@ -488,12 +488,17 @@ recorder.dump_to_file(<span class="str">"capture.lumina-trace"</span>)?;</code><
     </div>
 
     <div class="theme-panel-note">
-      <strong>Freeze-first capture &amp; portable traces:</strong> pressing <kbd>F10</kbd>
-      freezes the ring buffer before rendering the overlay, so the viewer does not pollute the captured
-      frame timings. Save any frozen session as a compact binary <code>.lumina-trace</code> file to
-      inspect locally in the <a href="/try-trace.html">browser Trace Scope viewer</a> or in
+      <strong>Built for real team workflows:</strong> pressing <kbd>F10</kbd> (remappable via
+      <code>App::trace_hotkey</code> / <code>ACTION_TRACE_SCOPE</code>) freezes the ring buffer before rendering the overlay,
+      and <code>App::trace_recorder(handle)</code> composes cleanly with your own <code>tracing_subscriber</code> stack.
+      Emit zero-config app telemetry with <code>lumina.swimlane</code>, <code>lumina.counter</code>, <code>lumina.anomaly</code>,
+      or <code>recorder.mark(...)</code>; auto-snapshot rare hitches with <code>on_frame_spike</code> and crashes with
+      <code>install_panic_dump</code>; gate regressions in CI with <code>TraceSession::check_budget</code>; compare before/after
+      captures in A/B diff mode; redact dynamic strings before attaching to public issues; or let AI agents diagnose hitches
+      directly via <code>lumina-mcp</code> (<code>capture_trace</code>, <code>summarize_trace</code>, <code>inspect_trace_frame</code>).
+      Open any <code>.lumina-trace</code> locally in the <a href="/try-trace.html">browser Trace Scope viewer</a>,
       <a href="/docs/builder/live-connect.html#5-trace-scope-flight-recorder-offline-traces">Lumina Builder Live Connect</a>,
-      or click <strong>Export Perfetto JSON</strong> to open the CPU, GPU, and counter tracks in Perfetto.
+      or Perfetto.
     </div>
   </div>
 </section>

@@ -68,7 +68,9 @@
     <div class="try-bar-right">
       <span class="try-bar-note">Drop any <code>.lumina-trace</code> file &mdash; runs locally in your browser</span>
       <input type="file" id="trace-file-input" accept=".lumina-trace" style="display:none">
+      <input type="file" id="baseline-file-input" accept=".lumina-trace" style="display:none">
       <button type="button" class="try-bar-btn" onclick="document.getElementById('trace-file-input').click()">Open .lumina-trace&hellip;</button>
+      <button type="button" class="try-bar-btn" onclick="document.getElementById('baseline-file-input').click()">Compare Baseline&hellip;</button>
       <button type="button" class="try-bar-btn" onclick="reloadSampleTrace()">Demo capture</button>
       <button type="button" class="try-bar-btn" id="fullscreen-btn" onclick="toggleFullscreen()" aria-pressed="false">
         <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -137,12 +139,44 @@ document.addEventListener('fullscreenchange', updateFullscreenButton);
       fileInput.value = '';
     });
   }
+  const baselineInput = document.getElementById('baseline-file-input');
+  if (baselineInput) {
+    baselineInput.addEventListener('change', function() {
+      const file = baselineInput.files && baselineInput.files[0];
+      const iframe = document.getElementById('trace-iframe');
+      if (!file || !iframe || !iframe.contentWindow) return;
+      file.arrayBuffer().then(function(buf) {
+        iframe.contentWindow.postMessage({ type: 'lumina-load-baseline', bytes: buf, name: file.name }, '*', [buf]);
+        const status = document.getElementById('trace-status');
+        if (status) status.textContent = 'Comparing vs ' + file.name;
+      });
+      baselineInput.value = '';
+    });
+  }
+  let urlLoaded = false;
   window.addEventListener('message', function(e) {
     const status = document.getElementById('trace-status');
     if (e.data && e.data.type === 'lumina-trace-ready') {
       if (status) {
         status.textContent = 'Live WASM · WebGPU';
         status.classList.add('ready');
+      }
+      if (!urlLoaded) {
+        urlLoaded = true;
+        const params = new URLSearchParams(window.location.search);
+        const remoteUrl = params.get('url');
+        const iframe = document.getElementById('trace-iframe');
+        if (remoteUrl && iframe && iframe.contentWindow) {
+          fetch(remoteUrl).then(function(resp) {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.arrayBuffer();
+          }).then(function(buf) {
+            iframe.contentWindow.postMessage({ type: 'lumina-load-trace', bytes: buf, name: remoteUrl }, '*', [buf]);
+            if (status) status.textContent = 'Loaded remote trace';
+          }).catch(function(err) {
+            if (status) status.textContent = 'Failed to fetch trace URL: ' + err.message;
+          });
+        }
       }
     }
     if (e.data && e.data.type === 'lumina-trace-loaded') {

@@ -31,6 +31,19 @@ pub fn load_lumina_trace_bytes(bytes: &[u8]) -> Result<(), String> {
     })
 }
 
+/// Loads a second `.lumina-trace` capture as the A/B comparison baseline.
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen::prelude::wasm_bindgen]
+pub fn load_lumina_baseline_bytes(bytes: &[u8]) -> Result<(), String> {
+    ACTIVE_PANEL.with(|slot| {
+        let mut borrow = slot.borrow_mut();
+        let Some(panel) = borrow.as_mut() else {
+            return Err(String::from("Trace Scope panel not initialized yet"));
+        };
+        panel.set_baseline_bytes(bytes).map_err(|e| e.to_string())
+    })
+}
+
 /// Reloads the built-in 48-frame demo capture.
 #[cfg(target_arch = "wasm32")]
 #[wasm_bindgen::prelude::wasm_bindgen]
@@ -135,6 +148,12 @@ fn main() {
                             let arr = js_sys::Uint8Array::new(&buf);
                             let bytes = arr.to_vec();
                             let _ = load_lumina_trace_bytes(&bytes);
+                        } else if kind_str.as_deref() == Some("lumina-load-baseline")
+                            && let Ok(buf) = js_sys::Reflect::get(&data, &"bytes".into())
+                        {
+                            let arr = js_sys::Uint8Array::new(&buf);
+                            let bytes = arr.to_vec();
+                            let _ = load_lumina_baseline_bytes(&bytes);
                         } else if kind_str.as_deref() == Some("lumina-load-sample") {
                             load_sample_trace();
                         }
