@@ -32,13 +32,13 @@ Every `WidgetNode` supports three organizational flags in the Layers tree and In
 
 ## Widget Palette catalog
 
-Builder ships 41 built-in widgets plus a `Repeater` preset grouped across nine categories, alongside your project's reusable components and custom widgets:
+Builder ships 42 built-in widgets plus a `Repeater` preset grouped across nine categories, alongside your project's reusable components and custom widgets:
 
 | Category | Widgets |
 |---|---|
 | **Layout** | `VStack`, `HStack`, `ZStack`, `Spacer`, `Divider`, `RouteOutlet`, `ComponentSlot` |
 | **Containers** | `ScrollView`, `SplitView`, `Panel` |
-| **Input** | `Button`, `Checkbox`, `Toggle`, `RadioGroup`, `Slider`, `TextInput`, `TextArea`, `NumberInput`, `ColorPicker`, `DatePicker`, `Calendar`, `Select`, `Combobox` |
+| **Input** | `Button`, `Checkbox`, `Toggle`, `RadioGroup`, `SegmentedControl`, `Slider`, `TextInput`, `TextArea`, `NumberInput`, `ColorPicker`, `DatePicker`, `Calendar`, `Select`, `Combobox` |
 | **Display** | `Label`, `Image`, `Icon`, `Tabs`, `ProgressBar`, `Badge`, `Chip` |
 | **Data** | `Table`, `TreeView`, `ListView`, `Repeater` |
 | **Compound** | `RichLabel`, `IconButton`, `Menu` |
@@ -57,6 +57,7 @@ Each screen renders inside one or more **Artboards** sized in logical points. Wi
 - Choose from built-in **Phone**, **Tablet**, and **Desktop** presets (such as the quick `Desktop 880×620` preset) or define **Custom** presets for your target hardware.
 - Press <kbd>Shift+R</kbd> to cycle artboard size presets, or <kbd>Cmd+Shift+R</kbd> (<kbd>Ctrl+Shift+R</kbd>) to flip portrait/landscape orientation.
 - Choose **View → Fit Artboard to Content** to size the frame tightly around its widget tree.
+- Toggle **Transparent window** in the Screen Inspector to preview translucent/glass layouts over a transparency checkerboard in Canvas and Live Preview and emit `AppBuilder::transparent(true)` (plus a transparent `index.html` backdrop on Web).
 
 ## Responsive breakpoints and overrides
 

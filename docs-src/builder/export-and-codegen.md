@@ -42,14 +42,14 @@ Codegen is one-way (`.lumina` → Rust) — Builder cannot reconstruct a visual 
 |---|---|---|
 | `<crate>.lumina` | **Design source** | Portable JSON project file holding screens, themes, materials, reactions, and `export.directory`. |
 | `src/ui.rs` | **Regenerated** | `enum Screen`, `struct UiState` (control signals & node-state enums), custom `TOKEN_*` constants, `view(&AppState)` (with optional shared App Shell wrapping `NavigationStack`), per-screen builder functions, `transition_for` (route screens only — overlays and shell skipped), navigation & overlay wiring, toast/guard wiring. |
-| `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, initial `ThemeContext` installation (including Adaptive and High Contrast themes), app keyboard shortcuts, and `Escape → Back`. |
+| `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, optional `.direction(...)` and `.transparent(true)`, initial `ThemeContext` installation (including Adaptive and High Contrast themes), app keyboard shortcuts, and `Escape → Back`. |
 | `src/app.rs` | **Yours** | `struct AppState` (holds `nav`, `ui: UiState`, signal-native repeater collections `Signal<Vec<Item>>`, and any domain signals you add), `AppState::new()`, and one `pub fn` handler per named event. |
 | `src/slots.rs` | **Yours** | Custom view functions for manifest-less [Custom Widget Slots](./custom-widgets.md#manifest-less-slots-src-slots-rs). |
-| `Cargo.toml` | **Yours** | Standard Cargo manifest with lean `default-features = false` project-scoped `lumina-ui` features and a size-optimized `[profile.release]` (`opt-level = "z"`, fat LTO, `codegen-units = 1`, `panic = "abort"`, stripped). |
+| `Cargo.toml` | **Yours** | Standard Cargo manifest with lean `default-features = false` project-scoped `lumina-ui` features, opt-in `[features]` (`devtools`, `trace-capture`, `trace-viewer`) for Live Connect / Trace Scope, and a size-optimized `[profile.release]` (`opt-level = "z"`, fat LTO, `codegen-units = 1`, `panic = "abort"`, stripped). |
 
 ## How `UiState` and `AppState` work together
 
-Interactive inputs you design in Builder (`TextInput`, `TextArea`, `NumberInput`, `DatePicker`, `Calendar`, `Slider`, `Toggle`, `Checkbox`, `Select`, `Combobox`, `Tabs`, `RadioGroup`) and [Node States](./repeaters-and-states.md#node-states) automatically get reactive state handles (`Signal<T>`, `TextFieldState`, `NumberInputState`, `DatePickerState`, `CalendarState`, `ComboboxState`, `MultiComboboxState`) on `UiState` inside `src/ui.rs`.
+Interactive inputs you design in Builder (`TextInput`, `TextArea`, `NumberInput`, `DatePicker`, `Calendar`, `Slider`, `Toggle`, `Checkbox`, `Select`, `Combobox`, `Tabs`, `RadioGroup`, `SegmentedControl`) and [Node States](./repeaters-and-states.md#node-states) automatically get reactive state handles (`Signal<T>`, `TextFieldState`, `NumberInputState`, `DatePickerState`, `CalendarState`, `ComboboxState`, `MultiComboboxState`) on `UiState` inside `src/ui.rs`.
 
 `AppState` holds `pub ui: crate::ui::UiState`, so your handlers in `src/app.rs` read or mutate designed controls directly without wiring manual plumbing:
 

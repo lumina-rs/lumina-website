@@ -15,7 +15,7 @@ The **Distribute** workspace integrates [`cargo-ship`](https://github.com/lumina
 
 1. **Export Crate directory:** Point to the target Cargo crate folder. Before invoking `cargo-ship`, Builder regenerates `src/ui.rs` and `src/main.rs` (syncing missing repeater structs or untouched handler stubs into `src/app.rs` without touching your implemented handler bodies, and leaving `Cargo.toml` intact), co-locates `<crate-slug>.lumina` into the crate folder if the project hasn't been saved yet (and no file with that name exists there), and reads back the live `[[bin]]` / `[package]` name and version from `Cargo.toml` so manual edits to your manifest never cause a "binary not found" failure.
 2. **Target Platform & Package Formats:**
-   - **macOS:** `.app` application bundle, `.dmg` disk image.
+   - **macOS:** `.app` application bundle, `.dmg` disk image, optional universal binary (`arm64` + `x86_64`), and **Background app (`LSUIElement`)** toggle for menu-bar/agent apps.
    - **Linux:** `.deb`, `AppImage`, `pacman` package (with Freedesktop desktop entry category picker: `Utility`, `Development`, `Graphics`, `Office`, `AudioVideo`, `Network`, `Education`, `Game`, `Science`, `System`).
    - **Windows:** Portable `.exe`, NSIS installer. *(WiX `.msi` packages remain available via the `cargo-ship` CLI / `Ship.toml` for enterprise deployments.)*
    - **Web / PWA:** WebAssembly + WebGPU bundle via `trunk` with optional Progressive Web App manifest metadata.
@@ -30,7 +30,7 @@ The **Distribute** workspace integrates [`cargo-ship`](https://github.com/lumina
 
 ## Code signing & `SHIP_*` environment variables
 
-Signing secrets, certificates, and notarization passwords are **never** written to `.lumina` project files or `Cargo.toml`. Non-secret metadata (like an Apple ID email or public certificate thumbprint) can live in project settings, while credentials come strictly from environment variables (or your OS keychain).
+Signing secrets, certificates, and notarization passwords are **never** written to `.lumina` project files or `Cargo.toml`. Non-secret metadata (such as your signing identity name, App Store Connect API Key ID & Issuer UUID, Apple ID email, Team ID, or Windows certificate thumbprint) can live in project settings or **Preferences → Developer**, while credentials (`.p8` key path, Apple app-specific password, `.pfx` password) come strictly from environment variables (or your OS keychain).
 
 ### macOS signing & notarization
 
