@@ -322,6 +322,10 @@
         <strong>Binary flight-recorder tracing</strong>
         <p><code>AppLoop</code> enters the canonical <code>lumina.frame</code> span automatically (and custom loops can call <code>lumina::trace_frame_span</code>). Add <code>lumina-devtools</code> with <code>features = ["trace-capture"]</code> (no <code>lumina-ui</code> or WebSocket deps) to capture compact <code>.lumina-trace</code> dumps and inspect them in <a href="/ui.html#trace-scope">Trace Scope</a>, the <a href="/try-trace.html">browser viewer</a>, Lumina Builder, or Perfetto.</p>
       </div>
+      <div class="arch-detail">
+        <strong>Host-embedded rendering &amp; shared GPU resources</strong>
+        <p>Implement <code>PlatformBackend</code> and attach it via <code>Renderer::with_platform_backend</code> or <code>set_platform_backend</code> to embed Lumina inside game engines, DAW audio plugins (VST3/CLAP), or custom <code>raw-window-handle</code> hosts with edge-detected cursor/IME forwarding, resize negotiation, and redraw wakeups. Pass a single <code>SharedGpuResources</code> pool into <code>CompositorBuilder::shared</code> so multiple compositors on one <code>wgpu::Device</code> share compiled pipelines, glyph atlases, and a pre-scanned font database.</p>
+      </div>
     </div>
   </div>
 </section>
