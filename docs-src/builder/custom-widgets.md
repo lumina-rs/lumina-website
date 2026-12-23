@@ -111,3 +111,4 @@ pub fn live_audio_spectrum(_state: &AppState) -> View {
 ```
 
 - Like `src/app.rs`, **`src/slots.rs` is never overwritten on re-export.** When you add or remove slots in Builder, `.lumina-export-manifest.json` reports the added or unused slot functions so you can update `src/slots.rs` safely.
+- **Custom GPU viewports (`foreign_viewport` / `GpuCanvas`):** Register external `wgpu` textures, grab `ctx.foreign_textures()` / `ctx.device_arc()` / `ctx.queue_arc()`, and attach `ctx.on_pre_render(...)` inside user-owned `pub fn on_setup(state: &AppState, ctx: &mut SetupContext)` in `src/app.rs`, store the resulting `ForeignTextureId` or `GpuCanvas` handle on `AppState`, and render `foreign_viewport(id).on_input(...)` inside your `src/slots.rs` function — re-exporting layout edits never touches your GPU setup.

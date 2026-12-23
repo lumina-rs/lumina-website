@@ -42,8 +42,8 @@ Codegen is one-way (`.lumina` → Rust) — Builder cannot reconstruct a visual 
 |---|---|---|
 | `<crate>.lumina` | **Design source** | Portable JSON project file holding screens, themes, materials, reactions, and `export.directory`. |
 | `src/ui.rs` | **Regenerated** | `enum Screen`, `struct UiState` (control signals & node-state enums), custom `TOKEN_*` constants, `view(&AppState)` (with optional shared App Shell wrapping `NavigationStack`), per-screen builder functions, `transition_for` (route screens only — overlays and shell skipped), navigation & overlay wiring, toast/guard wiring. |
-| `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, optional `.direction(...)` and `.transparent(true)`, initial `ThemeContext` installation (including Adaptive and High Contrast themes), app keyboard shortcuts, and `Escape → Back`. |
-| `src/app.rs` | **Yours** | `struct AppState` (holds `nav`, `ui: UiState`, signal-native repeater collections `Signal<Vec<Item>>`, and any domain signals you add), `AppState::new()`, and one `pub fn` handler per named event. |
+| `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, optional `.direction(...)` and `.transparent(true)`, initial `ThemeContext` installation (including Adaptive and High Contrast themes), app keyboard shortcuts, `Escape → Back`, and `.on_setup(...)` delegation to `crate::app::on_setup(&state, ctx)`. |
+| `src/app.rs` | **Yours** | `struct AppState` (holds `nav`, `ui: UiState`, signal-native repeater collections `Signal<Vec<Item>>`, and any domain signals you add), `AppState::new()`, `pub fn on_setup(&AppState, &mut SetupContext)` for startup/GPU initialization, and one `pub fn` handler per named event. |
 | `src/slots.rs` | **Yours** | Custom view functions for manifest-less [Custom Widget Slots](./custom-widgets.md#manifest-less-slots-src-slots-rs). |
 | `Cargo.toml` | **Yours** | Standard Cargo manifest with lean `default-features = false` project-scoped `lumina-ui` features, opt-in `[features]` (`devtools`, `trace-capture`, `trace-viewer`) for Live Connect / Trace Scope, and a size-optimized `[profile.release]` (`opt-level = "z"`, fat LTO, `codegen-units = 1`, `panic = "abort"`, stripped). |
 
@@ -55,7 +55,7 @@ Interactive inputs you design in Builder (`TextInput`, `TextArea`, `NumberInput`
 
 ```rust
 use lumina::Signal;
-use lumina_ui::NavPath;
+use lumina_ui::{NavPath, SetupContext};
 
 use crate::ui::{Screen, UiState};
 
@@ -64,6 +64,12 @@ pub struct AppState {
     pub nav: NavPath<Screen>,
     pub ui: UiState,
     pub status: Signal<String>,
+}
+
+pub fn on_setup(_state: &AppState, _ctx: &mut SetupContext) {
+    // Runs once when the window and GPU device are ready, before the first frame.
+    // Register foreign textures (`ctx.register_foreign_texture`), attach
+    // `ctx.on_pre_render(...)`, or load custom fonts without editing `main.rs`.
 }
 
 pub fn save_clicked(state: &AppState) {
