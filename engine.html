@@ -326,6 +326,14 @@
         <strong>Host-embedded rendering &amp; shared GPU resources</strong>
         <p>Implement <code>PlatformBackend</code> and attach it via <code>Renderer::with_platform_backend</code> or <code>set_platform_backend</code> to embed Lumina inside game engines, DAW audio plugins (VST3/CLAP), or custom <code>raw-window-handle</code> hosts with edge-detected cursor/IME forwarding, resize negotiation, and redraw wakeups. Pass a single <code>SharedGpuResources</code> pool into <code>CompositorBuilder::shared</code> so multiple compositors on one <code>wgpu::Device</code> share compiled pipelines, glyph atlases, and a pre-scanned font database.</p>
       </div>
+      <div class="arch-detail">
+        <strong>Texture masks &amp; animated media</strong>
+        <p>Mask entire view subtrees (backgrounds, images, borders, backdrop blur, child views, and text) with any <code>TextureId</code> or declarative raster bytes via <code>Style::texture_mask_config</code> / <code>View::texture_mask_image_config</code> — supporting <code>MaskFit</code>, alpha or Rec.&nbsp;709 luminance modes, offset, invert, soft Gaussian mask blur, and silhouette-accurate drop shadows. Off-thread GIF, APNG, and animated WebP decoding supports per-view <code>LoopMode</code> playback and <code>prefers-reduced-motion</code>.</p>
+      </div>
+      <div class="arch-detail">
+        <strong>Smooth live window resize</strong>
+        <p>Native window resize events render synchronously inside the resize pass, paired with transactional Core Animation presentation on macOS (isolated in <code>lumina-macos-shell</code> while keeping <code>lumina-engine</code> <code>unsafe_code = "forbid"</code>) so dragging window edges stays crisp without trailing-frame jitter.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -346,7 +354,7 @@
       </div>
       <div class="text-feature">
         <strong>MTSDF glyph atlas</strong>
-        <p>Optional multi-channel signed distance field text (via <code>fontdf</code>) keeps zoomed and animated glyphs sharp without re-rasterizing the glyph atlas.</p>
+        <p>Optional multi-channel signed distance field text (via <code>fontdf</code>) keeps zoomed and animated glyphs sharp without re-rasterizing the glyph atlas, with multi-threaded batch generation (<code>parallel</code> feature) and startup ASCII warmup.</p>
       </div>
       <div class="text-feature">
         <strong>IME composition</strong>

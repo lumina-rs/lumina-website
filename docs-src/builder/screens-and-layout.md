@@ -86,12 +86,14 @@ Every widget inherits defaults from the active [Theme](./theme-studio.md). When 
 
 For panels and cards that need optical surfaces (frosted glass, acrylic, brushed metal, refractive lenses), pick a built-in preset or named project material right in the Inspector's **Material** picker, or click through to the [Materials](./materials.md) workspace to author one on the live GPU stage.
 
+For shaped cutouts, soft vignettes, or faded container edges, attach a raster **Texture Mask** (`NodeStyle::texture_mask`) inside the Inspector's **Visual** section on any widget or container subtree. Pick a PNG, WebP, GIF, or JPEG file (or type a project-relative path) and configure **Mask Fit** (`Fill`, `Cover`, `Contain`, `None (1:1)`), **Mask Mode** (`Alpha` or CSS Rec. 709 `Luminance`), **Invert Mask**, **Mask Blur** (`0–64 px`), and **Offset X / Y**. Masks preview live on both the Canvas and Live Preview and can be overridden per responsive size class.
+
 ## Icons browser & project Assets
 
 Two dedicated tabs in the left sidebar manage non-text media cleanly:
 
 - **Icons tab:** Search bundled **Lucide** and **Material** SVG icon sets plus any custom SVG directories in your project. Drag an icon directly onto the canvas as an `Icon` widget, or assign it to any widget's icon slot (`Button`, `IconButton`, `TreeView`, `Menu`).
-- **Assets tab:** Displays a `TreeView` of every image and SVG referenced across your project. Missing or moved files are flagged with a broken-reference warning — click **Re-link** to point every affected node to the updated file path in one step.
+- **Assets tab:** Displays a `TreeView` of every image, animated raster (`GIF`, `APNG`, animated `WebP`), SVG, and `texture_mask` asset referenced across your project (including responsive overrides). Animated `Image` nodes expose **Playing**, **Loop Mode** (`Loop`, `Ping-Pong`, `Once`, `Once & Hold`, `Repeat`), and **Repeat Count** controls in the Inspector while keeping sidebar thumbnails paused. Missing or moved files are flagged with a broken-reference warning — click **Re-link** to update every referencing `Image` and `texture_mask` slot in one step.
 
 ## Tooltips
 
