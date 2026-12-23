@@ -35,15 +35,15 @@ Below the appearance selector, choose how your exported app responds when the OS
 
 The right-hand editor is organized from broadest to finest control. Work left to right and drop into a deeper tab only when a macro control isn't specific enough:
 
-1. **DNA:** Macro sliders that move the whole visual system coherently — primary accent hue, surface polarity, corner radius scale, spacing density, and spring motion feel.
-2. **Tokens:** Direct editing of the semantic color matrix (`background`, `surface`, `primary`, `text`, `text_secondary`, `border`, status colors) and typography/spacing scales. To inspect token consumers across screens, bind custom tokens onto individual widgets, or run single-undo batch edits, see [Design Tokens & Reactive Theming](./design-tokens.md).
+1. **DNA:** Macro sliders that move the whole visual system coherently — primary accent hue, surface polarity, corner radius scale, **Rhythm & Typography** (UI and monospace font families, OpenType `zero`/`liga` toggles and extra feature tags, spacing density, type scale), and spring motion feel.
+2. **Tokens:** Direct editing of the semantic color matrix (`background`, `surface`, `primary`, `text`, `text_secondary`, `border`, status colors) and typography/spacing scales. To inspect token consumers across screens, edit per-tier size/line-height/letter-spacing, bind custom tokens onto individual widgets, or run single-undo batch edits, see [Design Tokens & Reactive Theming](./design-tokens.md).
 3. **Widgets:** Targeted per-widget overrides (buttons, inputs, panels, tabs, checkboxes, sliders) when one control family needs bespoke treatment beyond token inheritance.
 
 ## Verification tools on the center stage
 
 The center viewport provides four live inspection modes:
 
-- **Specimen:** A dense stress-test gallery rendering buttons, inputs, toggles, badges, tables, menus, and alerts simultaneously so you spot contrast or spacing issues immediately. Clicking any specimen control opens a sticky **Token Provenance** banner showing the driving semantic role and widget slot count, with **Edit Token** and **Override `<Widget>`** jump buttons.
+- **Specimen:** A dense stress-test gallery rendering buttons, inputs, toggles, badges, tables, menus, alerts, and a **Typography Ramp & Geometry Ruler** (including per-tier tracking, tabular numerals `tnum`, OpenType features, and live monospace preview) so you spot contrast, spacing, or typography issues immediately. Clicking any specimen control opens a sticky **Token Provenance** banner showing the driving semantic role and widget slot count, with **Edit Token** and **Override `<Widget>`** jump buttons.
 - **Current Screen:** Renders your actual active project screen under the edited theme in real time.
 - **Split Diff:** Compare your custom theme against any built-in reference using either an interactive **Curtain wipe** slider or **Side-by-Side** view.
 - **TOML / JSON Drawer:** Inspect or copy the exact serialized `.theme.toml` or `.theme.json` document generated from your edits.

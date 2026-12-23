@@ -30,7 +30,7 @@ Open the **Tokens** tab in the left sidebar of the **Screens** workspace to brow
 - **Visual preview chips & resolved values:** Each token row displays a live preview chip (color swatch, spacing bar, radius corner, shadow elevation, opacity check, or material badge), its current resolved value under the active Light/Dark pole, and its cross-screen usage count.
 - **Consumer rows & click-to-reveal:** Expand any token to see every widget referencing it across all screens. Click a consumer row to jump straight to that screen and select the widget.
 - **Live canvas propagation outline:** Selecting a token highlights every matching consumer on the active screen with an amber outline on the canvas so you see the exact blast radius before changing a value.
-- **Pinned inline editor & quick-bind:** When a token is selected in the tree, the bottom of the Token Inspector lets you edit its value inline (auto-forking a custom theme if you edit a built-in theme token) or quick-bind the token directly onto the currently selected widget's matching style slot.
+- **Pinned inline editor & quick-bind:** When a token is selected in the tree, the bottom of the Token Inspector lets you edit its value inline — including **Size (px)**, **Line Height**, and **Letter Spacing** on any Typography tier (auto-forking a custom theme if you edit a built-in theme token) — or quick-bind the token directly onto the currently selected widget's matching style slot.
 - **Custom tokens:** Create or delete project-scoped custom spacing, radius, and opacity tokens directly in the Token Inspector without leaving **Screens**.
 
 ## Binding tokens in the Inspector
