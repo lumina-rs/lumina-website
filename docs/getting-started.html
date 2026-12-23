@@ -382,7 +382,25 @@ count.update(|n| *n += <span class="num">1</span>);
             .padding(Space::Lg)
             .gap(Space::Sm),
     )
-    .children(vec![left, right]);</code></pre>
+    .children(vec![left, right]);
+
+<span class="cm">// Scale &amp; center a fixed-size stage in the same layout pass (no after_layout loop)</span>
+<span class="kw">let</span> stage = View::new()
+    .style(
+        Style::new()
+            .fill()
+            .padding(Space::Lg)
+            .overflow(Overflow::Hidden)
+            .content_fit(ContentFit::Contain)
+            .content_fit_scale_bounds(0.25, 4.0),
+    )
+    .child(scene_400x300);</code></pre>
+        <p>
+          Inside a <code>Style::content_fit</code> container (<code>Contain</code>,
+          <code>Cover</code>, <code>ScaleDown</code>, or <code>Scale(z)</code>), children keep
+          their own layout coordinates while hit testing, rendered bounds, and
+          <code>PointerEvent::scale</code> reflect the fitted transform in the same frame.
+        </p>
       </section>
 
       <!-- ─── Theming ─── -->
