@@ -273,7 +273,7 @@
           <span class="catalog-index">05</span>
         </div>
         <p>Moving within a screen or across a hierarchy, with menus and context menus layered cleanly.</p>
-        <div class="catalog-widgets">tabs &middot; breadcrumb &middot; menu_bar &middot; menu &middot; ContextMenu</div>
+        <div class="catalog-widgets">tabs &middot; breadcrumb &middot; menu_bar &middot; edit_menu &middot; menu &middot; ContextMenu</div>
       </div>
 
       <div class="catalog-card">
@@ -406,7 +406,7 @@ NavigationStack::new(&amp;nav)
       </div>
       <div class="property">
         <div class="property-title">One scene across desktop, WebGPU &amp; experimental mobile</div>
-        <p>The same widget scenes compile natively on macOS, Linux, and Windows (including transparent &amp; borderless floating windows via <code>AppBuilder::{transparent, decorations, window_attributes}</code> and <code>drag_window()</code>) and to WebAssembly/WebGPU for the browser, with experimental Android and iOS harnesses (<code>form_demo_android</code>, <code>form_demo_ios</code>) adding touch selection handles, magnifier loupes, keyboard-avoidance scrolling, and reactive safe-area insets.</p>
+        <p>The same widget scenes compile natively on macOS (including native screen-top menu bars with reactive <code>muda</code> diffing, unified shortcuts, and responder-chain <code>StandardCommand</code> routing via <code>AppBuilder::{menu_bar, menu_bar_style, on_command}</code>), Linux, and Windows (including transparent &amp; borderless floating windows via <code>AppBuilder::{transparent, decorations, window_attributes}</code> and <code>drag_window()</code>) and to WebAssembly/WebGPU for the browser, with experimental Android and iOS harnesses (<code>form_demo_android</code>, <code>form_demo_ios</code>) adding touch selection handles, magnifier loupes, keyboard-avoidance scrolling, and reactive safe-area insets.</p>
       </div>
     </div>
   </div>

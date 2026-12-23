@@ -435,6 +435,46 @@ ThemeContext::set_current(ThemeContext::new(custom.clone(), custom));</code></pr
         </p>
       </section>
 
+      <!-- ─── Application Menu Bar & Responder Commands ─── -->
+      <section id="menu-bar">
+        <h2>Application Menu Bar &amp; Responder Commands <a class="heading-anchor" href="#menu-bar" aria-label="Link to Application Menu Bar and Responder Commands">#</a></h2>
+        <p>
+          Declare your application's menus once via <code>AppBuilder::menu_bar</code> with zero
+          platform branches. On macOS, <code>MenuBarStyle::Platform</code> (the default) installs
+          them into the native screen-top bar via <code>muda</code>'s safe API—merging standard App
+          (with <code>⌘Q</code> routed through <code>on_close</code>), Edit, and Window menus and
+          updating labels, checkmarks, accelerators, and keyed lists (<code>MenuItem::key</code>)
+          with targeted diffs. On Windows, Linux, and WebAssembly (or on macOS with
+          <code>MenuBarStyle::Drawn</code>), the runner pins a drawn <code>MenuBar</code> above the
+          root view.
+        </p>
+
+        <pre class="code-block"><code><span class="kw">use</span> lumina_ui::prelude::*;
+
+lumina_ui::app(<span class="str">"Studio"</span>)
+    .menu_bar(|_cx| vec![
+        menu_bar_item(<span class="str">"File"</span>, vec![
+            menu_item(<span class="str">"Save"</span>).shortcut(Shortcut::save()).action(save).into(),
+        ]),
+        edit_menu(),
+    ])
+    .on_command(|cmd| <span class="kw">match</span> cmd {
+        StandardCommand::Undo =&gt; { undo_document(); <span class="kw">true</span> }
+        _ =&gt; <span class="kw">false</span>,
+    })
+    .build(|_cx| editor_view())
+    .run()?;</code></pre>
+
+        <p>
+          Every item's <code>.shortcut(...)</code> is a live binding on every platform, and
+          <code>edit_menu()</code> dispatches <code>StandardCommand</code> values through the
+          focused view's responder chain (<code>TextInput</code>, <code>TextArea</code>,
+          <code>NumberInput</code>, selectable text, <code>ListView</code>, <code>Table</code>,
+          and custom <code>View::on_command</code> handlers) before falling back to
+          <code>AppBuilder::on_command</code>.
+        </p>
+      </section>
+
       <!-- ─── Testing Your App ─── -->
       <section id="testing">
         <h2>Testing Your App <a class="heading-anchor" href="#testing" aria-label="Link to Testing Your App">#</a></h2>
