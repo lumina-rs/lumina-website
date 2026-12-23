@@ -269,9 +269,14 @@ lumina-ui = { version = "0.3", default-features = false, features = ["embedded"]
         </div>
 
         <p>
-          For rich formatted prose, enable the opt-in <code>markdown</code> feature to render
-          CommonMark and GFM documents (headings, inline links, lists, task checklists, callouts,
-          code blocks with copy buttons, and tables) through <code>markdown(source).on_link(...).build()</code>,
+          Any static text widget — <code>label(...).selectable(true)</code>,
+          <code>rich_label(...).selectable(true)</code>, or
+          <code>markdown(source).selectable(true)</code> — supports drag, double-click word,
+          triple-click line, and keyboard selection plus <code>Cmd/Ctrl+C</code> copy with zero
+          state boilerplate (or controlled via <code>SelectableTextState</code>). For rich formatted
+          prose, enable the opt-in <code>markdown</code> feature to render CommonMark and GFM
+          documents (headings, inline links, lists, task checklists, callouts, code blocks with
+          copy buttons, and tables) through <code>markdown(source).selectable(true).on_link(...).build()</code>,
           styled via <code>Theme::markdown()</code> (run <code>cargo run --example markdown_demo --features markdown</code>).
         </p>
       </section>
