@@ -284,8 +284,8 @@ impl DemoState {
                 Material::new()
                     .corner_smoothing(0.6)
                     .backdrop_blur(backdrop)
-                    .specular(0.65, 9.0)
-                    .fresnel(0.28)
+                    .specular(0.38, 18.0)
+                    .fresnel(0.42)
                     .light_position(0.35, 0.0)
                     .dynamic_lighting(LightingMode::Cursor, 0.48)
                     .bevel(0.12, 16.0)
@@ -308,7 +308,7 @@ impl DemoState {
                     .vibrancy(if dark { 1.25 } else { 1.15 })
                     .brightness(if dark { -0.06 } else { 0.04 });
                 backdrop.glass_fill_color = if dark {
-                    Color::srgba(0.14, 0.13, 0.12, 0.46)
+                    Color::srgba(0.14, 0.13, 0.12, 0.34)
                 } else {
                     Color::srgba(0.98, 0.97, 0.95, 0.52)
                 };
@@ -350,8 +350,8 @@ impl DemoState {
                 Material::new()
                     .corner_smoothing(0.6)
                     .backdrop_blur(backdrop)
-                    .specular(0.80, 14.0)
-                    .fresnel(0.36)
+                    .specular(0.45, 22.0)
+                    .fresnel(0.46)
                     .light_position(0.3, 0.0)
                     .dynamic_lighting(LightingMode::Cursor, 0.55)
                     .bevel(0.10, 12.0)
@@ -842,11 +842,16 @@ impl DemoState {
             format!("{blur:.0}px blur · {}", PRESET_LABELS[preset])
         };
 
+        let sub_color = if vibrant {
+            static_ink.with_alpha(0.88)
+        } else {
+            static_sub
+        };
         let mut sub_view = View::new()
             .key("lens-readout")
             .text(readout)
             .text_align(TextAlign::Center)
-            .text_color(static_sub)
+            .text_color(sub_color)
             .style(
                 Style::new()
                     .width_percent(100.0)
