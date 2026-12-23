@@ -346,7 +346,7 @@ ThemeContext::set_current(ThemeContext::new(
       </div>
       <div class="property">
         <div class="property-title"><code>unsafe_code = "forbid"</code></div>
-        <p>Both <code>lumina-engine</code> and <code>lumina-ui</code> forbid <code>unsafe</code> at the crate level — enforced by the compiler across every target.</p>
+        <p>Both <code>lumina-engine</code> and <code>lumina-ui</code> forbid <code>unsafe</code> at the crate level — enforced by the compiler across every target, with unavoidable OS FFI isolated into small, zero-<code>unsafe fn</code> platform bridge crates.</p>
       </div>
       <div class="property">
         <div class="property-title">Cross-platform GPU pipeline</div>
@@ -388,7 +388,7 @@ ThemeContext::set_current(ThemeContext::new(
       </div>
       <div class="security-item security-rust">
         <div class="security-label">Memory safety &amp; auditing</div>
-        <p><code>unsafe_code = "forbid"</code> across core crates, zero C dependencies in core, bounded GPU buffers, and CI checks against RustSec via <code>cargo-deny</code> and <code>cargo-audit</code>.</p>
+        <p><code>unsafe_code = "forbid"</code> across core crates (with unavoidable OS FFI quarantined in tiny, zero-<code>unsafe fn</code> platform bridge crates), zero C dependencies in core, bounded GPU buffers, and CI checks against RustSec via <code>cargo-deny</code> and <code>cargo-audit</code>.</p>
       </div>
       <div class="security-item security-honest">
         <div class="security-label">What still matters</div>
