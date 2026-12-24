@@ -10,7 +10,7 @@ publish = false
 [workspace]
 
 [dependencies]
-lumina-ui = { version = "0.3.0", features = ["example-scenes"] }
+lumina-ui = { version = "0.3.1", features = ["example-scenes"] }
 # Switch on the WebGPU backend via feature unification (matching form_demo_web).
 lumina = { package = "lumina-engine", version = "0.3.2", default-features = false, features = ["webgpu"] }
 
