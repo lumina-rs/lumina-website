@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internationalization Guide — Lumina</title>
+  <meta name="description" content="Pure-Rust internationalization for Lumina UI and Lumina Builder: ICU4X 2.4 formatting, 15 non-Gregorian calendars, CLDR RTL directionality, Project Fluent (.ftl) catalogs, and pseudolocalization.">
+  <meta property="og:title" content="Internationalization Guide — Lumina">
+  <meta property="og:description" content="ICU4X formatting, non-Gregorian calendars, automatic RTL directionality, Project Fluent catalogs, and live Builder locale simulation — zero unsafe, zero FFI.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lumina-rs.org/assets/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- chrome:theme-init -->
+  <script>
+  (function(){var t;try{t=localStorage.getItem('lumina-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();
+  </script>
+  <!-- /chrome:theme-init -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="docs-body">
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- chrome:nav active="docs-section" -->
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </a>
+    <div class="nav-links">
+      <a href="/engine.html">Engine</a>
+      <a href="/ui.html">UI</a>
+      <a href="/builder.html">Builder</a>
+      <a href="/docs/" class="nav-link-active">Docs</a>
+      <a href="https://github.com/lumina-rs/lumina" class="nav-link-github">GitHub</a>
+      <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" aria-label="Toggle light or dark theme" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/engine.html" onclick="closeMobileMenu()">Engine</a>
+    <a href="/ui.html" onclick="closeMobileMenu()">UI</a>
+    <a href="/builder.html" onclick="closeMobileMenu()">Builder</a>
+    <a href="/docs/" onclick="closeMobileMenu()">Docs</a>
+    <a href="https://github.com/lumina-rs/lumina" onclick="closeMobileMenu()">GitHub</a>
+  </div>
+</nav>
+<!-- /chrome:nav -->
+
+<div class="docs-layout">
+  <div class="docs-mobile-bar">
+    <button type="button" class="docs-sidebar-toggle" aria-expanded="false" aria-controls="docs-sidebar" onclick="toggleDocsSidebar(this)">
+      On this page
+    </button>
+  </div>
+
+  <aside class="docs-sidebar" id="docs-sidebar" aria-label="Internationalization guide">
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Internationalization</div>
+      <a href="#features" class="sidebar-link" onclick="closeDocsSidebar()">Cargo Features</a>
+      <a href="#locale-rtl" class="sidebar-link" onclick="closeDocsSidebar()">Ambient Locale &amp; RTL</a>
+      <a href="#formatting" class="sidebar-link" onclick="closeDocsSidebar()">ICU4X Formatting</a>
+      <a href="#calendars" class="sidebar-link" onclick="closeDocsSidebar()">Non-Gregorian Calendars</a>
+      <a href="#catalogs-fluent" class="sidebar-link" onclick="closeDocsSidebar()">Catalogs &amp; Project Fluent</a>
+      <a href="#pseudoloc-audit" class="sidebar-link" onclick="closeDocsSidebar()">Pseudoloc &amp; CI Auditing</a>
+      <a href="#builder-workflow" class="sidebar-link" onclick="closeDocsSidebar()">Lumina Builder Workflow</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Also see</div>
+      <a href="/docs/" class="sidebar-link">Docs Overview</a>
+      <a href="/docs/getting-started.html" class="sidebar-link">Getting Started</a>
+      <a href="/docs/testing.html" class="sidebar-link">Testing Guide</a>
+      <a href="/docs/builder/" class="sidebar-link">Builder Manual</a>
+      <a href="/ui.html" class="sidebar-link">Lumina UI &amp; Widgets</a>
+      <a href="https://github.com/lumina-rs/lumina-ui/blob/main/docs/reference/INTERNATIONALIZATION.md" class="sidebar-link">INTERNATIONALIZATION.md</a>
+    </div>
+  </aside>
+
+  <main id="main" class="docs-main">
+    <article class="docs-article">
+
+      <div class="article-header">
+        <div class="article-breadcrumb"><a href="/docs/">Docs</a> / Internationalization</div>
+        <h1>Internationalization (ICU4X &amp; Fluent)</h1>
+        <p class="article-lead">
+          Pure-Rust locale formatting, 15 non-Gregorian calendars, automatic CLDR RTL directionality,
+          and pluggable Project Fluent (<code>.ftl</code>) message catalogs — with zero <code>unsafe</code>,
+          zero system <code>libicu</code> FFI, and identical output on desktop, mobile, and WebAssembly.
+        </p>
+      </div>
+
+      <section id="features">
+        <h2>Cargo Features <a class="heading-anchor" href="#features" aria-label="Link to Cargo Features">#</a></h2>
+        <p>
+          Both internationalization features are opt-in so minimal and embedded builds stay lean when
+          locale formatting is not needed:
+        </p>
+        <pre><code><span class="kw">[dependencies]</span>
+<span class="cm"># Pure-Rust ICU4X 2.4 formatting, 15 calendars, CLDR RTL, and MessageCatalog hooks</span>
+lumina-ui = { version = <span class="str">"0.3"</span>, features = [<span class="str">"i18n"</span>] }
+
+<span class="cm"># Or enable Project Fluent (.ftl) bundles + built-in ICU4X Fluent functions (implies `i18n`)</span>
+lumina-ui = { version = <span class="str">"0.3"</span>, features = [<span class="str">"fluent"</span>] }</code></pre>
+      </section>
+
+      <section id="locale-rtl">
+        <h2>Ambient Locale, Subtree Scoping &amp; Automatic RTL <a class="heading-anchor" href="#locale-rtl" aria-label="Link to Ambient Locale and RTL">#</a></h2>
+        <p>
+          Configure a startup locale on <code>AppBuilder</code> (or follow the OS locale via
+          <code>.system_locale()</code>) and switch live at runtime with <code>i18n::set_locale(...)</code>.
+          Every view or <code>component()</code> that reads <code>current_locale()</code>, <code>t(...)</code>,
+          or any <code>format_*</code> helper rebuilds reactively.
+        </p>
+        <p>
+          When <code>AppBuilder::direction(...)</code> is not explicitly pinned, Lumina queries CLDR
+          script directionality automatically — switching to Arabic (<code>ar-SA</code>), Hebrew
+          (<code>he-IL</code>), or Persian (<code>fa-IR</code>) mirrors the root layout to
+          <code>Direction::Rtl</code> immediately. Use <code>i18n::with_locale(tag, || ...)</code> to
+          render an isolated subtree in a different locale and direction.
+        </p>
+        <pre><code><span class="kw">use</span> lumina_ui::i18n::{<span class="kw">self</span>, CurrencyCode, DateStyle, RelativeUnit};
+<span class="kw">use</span> lumina_ui::prelude::*;
+<span class="kw">use</span> lumina_ui::CivilDate;
+
+lumina_ui::app(<span class="str">"Global App"</span>)
+    .system_locale()
+    .build(|_cx| {
+        <span class="kw">let</span> price = i18n::format_currency(<span class="num">1234.50</span>, CurrencyCode::EUR);
+        <span class="kw">let</span> date = i18n::format_date(CivilDate::new(<span class="num">2026</span>, <span class="num">12</span>, <span class="num">23</span>).unwrap(), DateStyle::Long);
+        <span class="kw">let</span> ago = i18n::format_relative(-<span class="num">2</span>, RelativeUnit::Day);
+        vstack([
+            label(price).build(),
+            label(date).build(),
+            label(ago).build(),
+        ]).gap(Space::Sm).build()
+    })
+    .run()?;</code></pre>
+      </section>
+
+      <section id="formatting">
+        <h2>ICU4X Formatting API <a class="heading-anchor" href="#formatting" aria-label="Link to ICU4X Formatting API">#</a></h2>
+        <p>
+          All top-level helpers use a thread-local memoized <code>LocaleFormatter</code> (and you can
+          construct a <code>Send + Sync</code> <code>LocaleFormatter::new(locale)</code> directly for
+          background threads):
+        </p>
+        <ul>
+          <li><strong>Numbers &amp; Compact Notation:</strong> <code>format_int</code>, <code>format_number</code>, <code>format_number_with</code> (<code>NumberOptions</code>), <code>format_compact</code> (<code>CompactStyle::{Short, Long}</code>), honoring <code>-u-nu-*</code> numbering systems.</li>
+          <li><strong>Percentages &amp; Currencies:</strong> <code>format_percent</code>, <code>format_currency</code>, <code>format_currency_with</code> (ISO-4217 <code>CurrencyCode</code>, <code>CurrencyDisplay::{Symbol, NarrowSymbol, Code, Name}</code>, accounting format).</li>
+          <li><strong>Dates, Times &amp; Relative Time:</strong> <code>format_date</code>, <code>format_date_in_calendar</code>, <code>format_time</code>, <code>format_date_time</code>, <code>format_relative</code>, <code>format_relative_with</code>.</li>
+          <li><strong>Lists &amp; Plurals:</strong> <code>format_list</code> (<code>And</code> / <code>Or</code> / <code>Unit</code>), <code>plural_category</code>, <code>ordinal_category</code>.</li>
+        </ul>
+      </section>
+
+      <section id="calendars">
+        <h2>Non-Gregorian Calendars in <code>Calendar</code> &amp; <code>DatePicker</code> <a class="heading-anchor" href="#calendars" aria-label="Link to Non-Gregorian Calendars">#</a></h2>
+        <p>
+          <code>CalendarSystem</code> supports 15 CLDR calendars: <code>Gregorian</code>, <code>Iso</code>,
+          <code>Japanese</code> (Reiwa/Heisei eras), <code>Buddhist</code>, <code>Hebrew</code>
+          (12- and 13-month leap years with <em>Adar I</em> / <em>Adar II</em>),
+          <code>HijriUmmAlQura</code>, <code>HijriTabular</code>, <code>Persian</code>,
+          <code>Chinese</code>, <code>Dangi</code>, <code>Coptic</code>, <code>Ethiopian</code>,
+          <code>Indian</code>, <code>Roc</code>, and <code>Julian</code>.
+        </p>
+        <p>
+          Widgets continue to store and emit standard proleptic Gregorian <code>CivilDate</code> values
+          so your domain model stays calendar-agnostic, while projecting month grids, year/month
+          pickers, localized numerals, and CLDR week starts through ICU4X <code>AnyCalendar</code>.
+        </p>
+      </section>
+
+      <section id="catalogs-fluent">
+        <h2>Message Catalogs &amp; Project Fluent <a class="heading-anchor" href="#catalogs-fluent" aria-label="Link to Catalogs and Project Fluent">#</a></h2>
+        <p>
+          Install any <code>Send + Sync</code> <code>MessageCatalog</code> with <code>AppBuilder::catalog(...)</code>
+          or <code>i18n::set_catalog(...)</code>. Use <code>MapCatalog</code> for lightweight in-memory
+          bundles (<code>i18n</code> only), <code>CatalogChain</code> to layer overrides, or
+          <code>FluentCatalog</code> (<code>features = ["fluent"]</code>) for full Project Fluent
+          <code>.ftl</code> bundles with multi-locale BCP-47 fallback and 6 built-in ICU4X functions
+          (<code>DECIMAL</code>, <code>PERCENT</code>, <code>CURRENCY</code>, <code>DATETIME</code>,
+          <code>RELATIVE</code>, <code>LIST</code>).
+        </p>
+        <pre><code><span class="kw">use</span> std::sync::Arc;
+<span class="kw">use</span> lumina_ui::i18n::{<span class="kw">self</span>, FluentCatalog, MessageArgs};
+
+<span class="kw">let mut</span> catalog = FluentCatalog::new();
+catalog.add_ftl(<span class="str">"en-US"</span>, <span class="str">r#"
+greeting = Hello, { $name }!
+cart-total = Total: { CURRENCY($amount, currency: "USD") }
+"#</span>)?;
+i18n::set_catalog(Arc::new(catalog));
+
+<span class="kw">let</span> args = MessageArgs::new().with(<span class="str">"amount"</span>, <span class="num">1234.50_f64</span>);
+<span class="kw">let</span> text = i18n::t_args(<span class="str">"cart-total"</span>, &amp;args);</code></pre>
+        <p>
+          Built-in <code>Calendar</code>, <code>DatePicker</code>, and form validation rules
+          automatically look up optional <code>lumina-calendar-*</code>, <code>lumina-date-picker-*</code>,
+          and <code>lumina-validation-*</code> keys from the active catalog before falling back to English.
+        </p>
+      </section>
+
+      <section id="pseudoloc-audit">
+        <h2>Pseudolocalization, Testing &amp; CI Auditing <a class="heading-anchor" href="#pseudoloc-audit" aria-label="Link to Pseudolocalization and CI Auditing">#</a></h2>
+        <ul>
+          <li><strong><code>PseudoCatalog</code> &amp; <code>pseudolocalize</code>:</strong> Wraps any catalog with accented glyphs, +35% expansion, and brackets to expose truncation, clipping, and hardcoded copy before translators ever touch the app.</li>
+          <li><strong><code>audit_catalog(&amp;catalog, &amp;source, &amp;targets)</code>:</strong> Reports missing and extra keys across target locales inside a standard <code>cargo test</code> CI gate.</li>
+          <li><strong><code>TestHarness</code> integration:</strong> Pass <code>TestConfig::new(w, h).locale("ar-SA").catalog(cat)</code> to test localized layouts, RTL mirroring, and non-Gregorian calendars on CPU with automatic teardown cleanup.</li>
+        </ul>
+      </section>
+
+      <section id="builder-workflow">
+        <h2>Lumina Builder Workflow <a class="heading-anchor" href="#builder-workflow" aria-label="Link to Lumina Builder Workflow">#</a></h2>
+        <p>
+          Lumina Builder supports the entire internationalization loop visually and in standalone Rust codegen:
+        </p>
+        <ul>
+          <li><strong>Project Localization (Screen Inspector):</strong> Choose a <strong>Default Locale</strong> (including <em>System Locale (Auto)</em>) and toggle <strong>Fluent Localization (.ftl)</strong> to seed starter locale bundles.</li>
+          <li><strong>Widget Calendars:</strong> Select any of the 15 ICU4X <strong>Calendar Systems</strong> on <code>DatePicker</code> and <code>Calendar</code> widgets.</li>
+          <li><strong>Live Preview Simulation:</strong> Switch <strong>Preview Locale</strong> (with automatic RTL flipping for Arabic, Hebrew, and Persian) or toggle <strong>Pseudolocalize (+35%)</strong> in the A11y Simulation popover to stress-test layouts on the live canvas and in Preview.</li>
+          <li><strong>Lean Export Codegen:</strong> Projects without i18n add zero extra Cargo features; projects with locales or Fluent automatically enable <code>i18n</code> or <code>fluent</code>, emit <code>.locale(...)</code> / <code>.system_locale()</code> / <code>.catalog(build_catalog())</code> in <code>src/main.rs</code>, lower <code>"i18n:&lt;key&gt;"</code> bindings to <code>&amp;lumina_ui::i18n::t("...")</code>, and scaffold user-owned <code>locales/&lt;tag&gt;.ftl</code> files preserved across re-exports.</li>
+        </ul>
+      </section>
+
+      <section id="next">
+        <h2>Next Steps <a class="heading-anchor" href="#next" aria-label="Link to Next Steps">#</a></h2>
+        <div class="next-grid">
+          <a href="/docs/testing.html" class="next-card">
+            <h3>Testing Guide</h3>
+            <p>Combine <code>TestConfig::locale</code> and <code>TestConfig::catalog</code> with CPU AccessKit queries and GPU reftests.</p>
+          </a>
+          <a href="/docs/builder/export-and-codegen.html" class="next-card">
+            <h3>Builder Export &amp; Codegen</h3>
+            <p>See how Builder scaffolds <code>locales/*.ftl</code>, lean Cargo features, and <code>src/main.rs</code> locale wiring.</p>
+          </a>
+          <a href="https://github.com/lumina-rs/lumina-ui/blob/main/examples/i18n_demo.rs" class="next-card">
+            <h3>Run <code>i18n_demo</code></h3>
+            <p>Explore live LTR/RTL switching, Hebrew 13-month leap years, Japanese eras, and Fluent functions.</p>
+          </a>
+          <a href="/docs/getting-started.html" class="next-card">
+            <h3>Getting Started</h3>
+            <p>Build your first app, wire reactive signals, customize themes, and configure lean release builds.</p>
+          </a>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</div>
+
+<!-- chrome:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg class="logo-mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 2L22 12L12 22L2 12Z" fill="var(--mark-deep)"/>
+        <path d="M12 2L22 12H12Z" fill="var(--mark-light)"/>
+        <path d="M12 2V12H2Z" fill="var(--mark-mid)"/>
+        <path d="M12 7.5L16.5 12L12 16.5L7.5 12Z" fill="var(--mark-core)"/>
+      </svg>
+      Lumina
+    </div>
+    <div class="footer-meta">
+      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html">AI built</a> &middot; <a href="/gift.html">Gift</a></p>
+      <p>From state to pixel, the compiler has your&nbsp;back.</p>
+    </div>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+
+<script src="../site.js"></script>
+</body>
+</html>

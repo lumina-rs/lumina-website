@@ -405,6 +405,10 @@ NavigationStack::new(&amp;nav)
         <p>Enable <code>test-harness</code> in <code>[dev-dependencies]</code> for CPU-fast AccessKit queries, occlusion-checked clicks, IME, motion continuity gates, and async convergence—add <code>test-harness-gpu</code> for offscreen GPU reftests. <a href="/docs/testing.html">Read the Testing Guide&nbsp;&rarr;</a></p>
       </div>
       <div class="property">
+        <div class="property-title">Pure-Rust i18n (ICU4X &amp; Fluent)</div>
+        <p>Opt into <code>i18n</code> or <code>fluent</code> for zero-FFI ICU4X formatting (numbers, currencies, relative time, lists, plurals), 15 non-Gregorian calendars in <code>Calendar</code> and <code>DatePicker</code>, automatic CLDR RTL directionality, Project Fluent <code>.ftl</code> bundles, and pseudolocalization. <a href="/docs/internationalization.html">Read the i18n Guide&nbsp;&rarr;</a></p>
+      </div>
+      <div class="property">
         <div class="property-title">One scene across desktop, WebGPU &amp; experimental mobile</div>
         <p>The same widget scenes compile natively on macOS (including native screen-top menu bars with reactive <code>muda</code> diffing, unified shortcuts, and responder-chain <code>StandardCommand</code> routing via <code>AppBuilder::{menu_bar, menu_bar_style, on_command}</code>), Linux, and Windows (including transparent &amp; borderless floating windows via <code>AppBuilder::{transparent, decorations, window_attributes}</code> and <code>drag_window()</code>, plus opt-in wide-gamut Display P3 SDR swapchains via <code>AppBuilder::color_gamut(ColorGamut::DisplayP3)</code>) and to WebAssembly/WebGPU for the browser, with experimental Android and iOS harnesses (<code>form_demo_android</code>, <code>form_demo_ios</code>) adding touch selection handles, magnifier loupes, keyboard-avoidance scrolling, and reactive safe-area insets.</p>
       </div>

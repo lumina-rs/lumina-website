@@ -18,6 +18,7 @@ my-app/
 ├── .gitignore                   # User-owned — scaffolded once (/target, /dist, *.lumina.history/)
 ├── .lumina-export-manifest.json # Generated — structural baseline for re-export diffs
 ├── assets/                      # Copied project image/SVG assets
+├── locales/                     # USER-OWNED — Fluent .ftl bundles (when Fluent localization is enabled)
 └── src/
     ├── ui.rs                    # GENERATED — overwritten on every export
     ├── main.rs                  # GENERATED — overwritten on every export
@@ -42,7 +43,8 @@ Codegen is one-way (`.lumina` → Rust) — Builder cannot reconstruct a visual 
 |---|---|---|
 | `<crate>.lumina` | **Design source** | Portable JSON project file holding screens, themes, materials, reactions, and `export.directory`. |
 | `src/ui.rs` | **Regenerated** | `enum Screen`, `struct UiState` (control signals & node-state enums), custom `TOKEN_*` constants, `view(&AppState)` (with optional shared App Shell wrapping `NavigationStack`), per-screen builder functions with automatic `component(...)` granular rebuild isolation for reactive App Shell chrome and repeater items, `transition_for` (route screens only — overlays and shell skipped), navigation & overlay wiring, toast/guard wiring. |
-| `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, optional `.direction(...)` and `.transparent(true)`, initial `ThemeContext` installation (including Adaptive and High Contrast themes), app keyboard shortcuts, `Escape → Back`, and `.on_setup(...)` delegation to `crate::app::on_setup(&state, ctx)`. |
+| `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, optional `.direction(...)`, `.locale(...)` / `.system_locale()`, `.catalog(build_catalog())`, and `.transparent(true)`, initial `ThemeContext` installation (including Adaptive and High Contrast themes), app keyboard shortcuts, `Escape → Back`, and `.on_setup(...)` delegation to `crate::app::on_setup(&state, ctx)`. |
+| `locales/*.ftl` | **Yours** | Starter Project Fluent translation bundles (when Fluent localization or `"i18n:<key>"` bindings are enabled). Scaffolded once and preserved on re-export so translator edits are never overwritten. |
 | `src/app.rs` | **Yours** | `struct AppState` (holds `nav`, `ui: UiState`, signal-native repeater collections `Signal<Vec<Item>>`, and any domain signals you add), `AppState::new()`, `pub fn on_setup(&AppState, &mut SetupContext)` for startup/GPU initialization, and one `pub fn` handler per named event. |
 | `src/slots.rs` | **Yours** | Custom view functions for manifest-less [Custom Widget Slots](./custom-widgets.md#manifest-less-slots-src-slots-rs). |
 | `Cargo.toml` | **Yours** | Standard Cargo manifest with lean `default-features = false` project-scoped `lumina-ui` features, opt-in `[features]` (`devtools`, `trace-capture`, `trace-viewer`) for Live Connect / Trace Scope, and a size-optimized `[profile.release]` (`opt-level = "z"`, fat LTO, `codegen-units = 1`, `panic = "abort"`, stripped). |

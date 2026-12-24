@@ -109,6 +109,10 @@ label = "Testing Guide"
 href = "/docs/testing.html"
 
 [[external_links]]
+label = "Internationalization Guide"
+href = "/docs/internationalization.html"
+
+[[external_links]]
 label = "Lumina UI & Widgets"
 href = "/ui.html"
 

@@ -52,6 +52,7 @@ Toggle canvas-wide simulation modes from the **View** menu (active modes appear 
 - **Simulate High Contrast** — swaps the artboard to `HighContrastTheme` (light or dark pole) to verify borders, focus outlines, and token separation.
 - **Simulate Large Text (200%)** — scales the project's type ramp and explicit node `font_size` overrides to 200% so fixed-height clipping and cramped buttons show up immediately.
 - **Color Vision** — cycles **Normal Vision**, **Deuteranopia** (red-green, M-cone), **Protanopia** (red-green, L-cone), and **Tritanopia** (blue-yellow, S-cone) using a whole-artboard linear-RGB GPU `ColorMatrix` filter. Every pixel inside the artboard — theme tokens, badges, gradients, materials, icons, and raster images — is filtered in one pass while Builder's own chrome stays untouched.
+- **Preview Locale &amp; Pseudolocalize (+35%)** — override the artboard locale live (automatically flipping RTL layout for Arabic, Hebrew, and Persian, rendering 15 ICU4X calendar systems in `Calendar`/`DatePicker`, and resolving `"i18n:<key>"` bindings from the project's Fluent catalog) or enable **Pseudolocalize (+35%)** to expand localized and static copy with accented characters and brackets so clipping and truncation jump out immediately.
 
 ### Live Preview simulation (**A11y** bar)
 
