@@ -315,8 +315,8 @@
         <p>Only changed regions re-render, and the occlusion-aware frame pacer sleeps the event loop when nothing is moving or the window is hidden.</p>
       </div>
       <div class="arch-detail">
-        <strong>Linear color blending &amp; transparent windows</strong>
-        <p>Compositing runs in linear light rather than gamma-encoded sRGB, avoiding dark halos around soft shadows and blurred edges, with premultiplied alpha swapchain negotiation (<code>RendererConfig::transparent</code> / <code>AppLoop::transparent</code>) for translucent and floating HUD windows.</p>
+        <strong>Linear color, Display P3 &amp; transparent windows</strong>
+        <p>Compositing runs in linear extended sRGB rather than gamma-encoded sRGB, avoiding dark halos around soft shadows and blurred edges. Opt into wide-gamut SDR swapchains via <code>ColorGamut::DisplayP3</code> (<code>RendererConfig::with_color_gamut</code> / <code>AppLoop::color_gamut</code>) and <code>Color::display_p3</code> across Metal (10-bit <code>Rgb10a2Unorm</code> when opaque, 8-bit sRGB when transparent), Vulkan/Wayland, WebGPU (<code>"display-p3"</code>), and DX12 (P3-clamped scRGB) without enabling the <code>hdr</code> feature — keeping existing sRGB colors and images color-accurate, alongside premultiplied alpha swapchain negotiation (<code>RendererConfig::transparent</code> / <code>AppLoop::transparent</code>) for translucent and floating HUD windows.</p>
       </div>
       <div class="arch-detail">
         <strong>Binary flight-recorder tracing</strong>
