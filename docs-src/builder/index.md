@@ -74,7 +74,7 @@ Press <kbd>Cmd+P</kbd> (<kbd>Ctrl+P</kbd>) to enter **Live Preview**. Your app r
 Press <kbd>Cmd+Shift+E</kbd> (<kbd>Ctrl+Shift+E</kbd>) (or choose **File → Export**) and select a target directory. Builder writes a standalone Cargo crate:
 
 - `<crate-slug>.lumina` — **saved into the crate folder by default** when exporting an unsaved project (such as the Taskflow sample), with `export.directory = "."` so one repository holds both design and code.
-- `src/ui.rs` and `src/main.rs` — **generated** on every export.
+- `src/ui.rs`, `src/main.rs`, and `THIRD_PARTY_NOTICES.md` — **generated** on every export.
 - `src/app.rs` and `Cargo.toml` — **yours**, scaffolded once and never overwritten.
 
 In an exported sample like Taskflow, navigation, modals, toasts, and validation work immediately, while domain handlers (`create_task`, `toggle_task`, etc.) are scaffolded stubs in `src/app.rs` ready for you or your coding agent to wire against `state.ui` and reactive repeater collections (`Signal<Vec<TaskItem>>`):

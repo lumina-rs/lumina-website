@@ -17,6 +17,7 @@ my-app/
 ├── index.html                   # User-owned — Trunk web shell, scaffolded once
 ├── .gitignore                   # User-owned — scaffolded once (/target, /dist, *.lumina.history/)
 ├── .lumina-export-manifest.json # Generated — structural baseline for re-export diffs
+├── THIRD_PARTY_NOTICES.md       # GENERATED — Inter SIL OFL 1.1 + exported icon attribution notices
 ├── assets/                      # Copied project image/SVG assets
 ├── locales/                     # USER-OWNED — Fluent .ftl bundles (when Fluent localization is enabled)
 └── src/
@@ -44,6 +45,7 @@ Codegen is one-way (`.lumina` → Rust) — Builder cannot reconstruct a visual 
 | `<crate>.lumina` | **Design source** | Portable JSON project file holding screens, themes, materials, reactions, and `export.directory`. |
 | `src/ui.rs` | **Regenerated** | `enum Screen`, `struct UiState` (control signals & node-state enums), custom `TOKEN_*` constants, `view(&AppState)` (with optional shared App Shell wrapping `NavigationStack`), per-screen builder functions with automatic `component(...)` granular rebuild isolation for reactive App Shell chrome and repeater items, `transition_for` (route screens only — overlays and shell skipped), navigation & overlay wiring, toast/guard wiring. |
 | `src/main.rs` | **Regenerated** | `lumina_ui::app(...)` runner, window title/size, optional `.direction(...)`, `.locale(...)` / `.system_locale()`, `.catalog(build_catalog())`, and `.transparent(true)`, initial `ThemeContext` installation (including Adaptive and High Contrast themes), app keyboard shortcuts, `Escape → Back`, and `.on_setup(...)` delegation to `crate::app::on_setup(&state, ctx)`. |
+| `THIRD_PARTY_NOTICES.md` | **Regenerated** | Third-party attribution notices for the bundled Inter font family (SIL Open Font License 1.1) plus Feather MIT / Lucide ISC and Google Material Icons Apache-2.0 notices whenever bundled icons are exported. |
 | `locales/*.ftl` | **Yours** | Starter Project Fluent translation bundles (when Fluent localization or `"i18n:<key>"` bindings are enabled). Scaffolded once and preserved on re-export so translator edits are never overwritten. |
 | `src/app.rs` | **Yours** | `struct AppState` (holds `nav`, `ui: UiState`, signal-native repeater collections `Signal<Vec<Item>>`, and any domain signals you add), `AppState::new()`, `pub fn on_setup(&AppState, &mut SetupContext)` for startup/GPU initialization, and one `pub fn` handler per named event. |
 | `src/slots.rs` | **Yours** | Custom view functions for manifest-less [Custom Widget Slots](./custom-widgets.md#manifest-less-slots-src-slots-rs). |
