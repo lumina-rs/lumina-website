@@ -1367,9 +1367,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-engine"
-version = "0.3.2"
+version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e97dad065be5dc48eb817889802cc927c8a081f2b50e11a0badb62582bc51a49"
+checksum = "fdf4b4cb03e73cdbda8d48a9add217167bf3bf4465432bb85256c617e0490542"
 dependencies = [
  "accesskit",
  "accesskit_winit",
@@ -1439,9 +1439,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-ui"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "160c80a4023577ad888f6198587d0870a0c94b20bc2875c22100dd534cfc05dd"
+checksum = "8240fd6e1ab1d6a0c01263256ae1c7004ed5e89935e96804239ea2d0c7f87aa9"
 dependencies = [
  "console_error_panic_hook",
  "lumina-engine",

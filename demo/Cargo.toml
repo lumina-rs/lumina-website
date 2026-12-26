@@ -10,14 +10,14 @@ publish = false
 [workspace]
 
 [dependencies]
-lumina-ui = { version = "0.3.1", default-features = false, features = [
+lumina-ui = { version = "0.3.2", default-features = false, features = [
     "app-runner",
     "overlays",
     "a11y",
     "svg",
     "default-fonts",
 ] }
-lumina = { package = "lumina-engine", version = "0.3.2", default-features = false, features = [
+lumina = { package = "lumina-engine", version = "0.3.3", default-features = false, features = [
     "text",
     "default-fonts",
     "webgpu",
