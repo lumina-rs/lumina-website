@@ -33,6 +33,7 @@ impl NavActive {
 pub enum FooterActive {
     None,
     Ai,
+    Notices,
     Gift,
 }
 
@@ -41,6 +42,7 @@ impl FooterActive {
         match value {
             "none" => Ok(Self::None),
             "ai" => Ok(Self::Ai),
+            "notices" => Ok(Self::Notices),
             "gift" => Ok(Self::Gift),
             other => Err(format!("unknown chrome:footer active value `{other}`")),
         }
@@ -170,6 +172,10 @@ pub fn render_footer(active: FooterActive) -> String {
         FooterActive::Ai => " aria-current=\"page\"",
         _ => "",
     };
+    let notices_attrs = match active {
+        FooterActive::Notices => " aria-current=\"page\"",
+        _ => "",
+    };
     let gift_attrs = match active {
         FooterActive::Gift => " aria-current=\"page\"",
         _ => "",
@@ -184,7 +190,7 @@ pub fn render_footer(active: FooterActive) -> String {
       Lumina
     </div>
     <div class="footer-meta">
-      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html"{ai_attrs}>AI built</a> &middot; <a href="/gift.html"{gift_attrs}>Gift</a></p>
+      <p>&copy; 2026 The Lumina Project Developers &middot; MIT / Apache-2.0 &middot; <a href="/ai.html"{ai_attrs}>AI built</a> &middot; <a href="/notices.html"{notices_attrs}>Notices</a> &middot; <a href="/gift.html"{gift_attrs}>Gift</a></p>
       <p>From state to pixel, the compiler has your&nbsp;back.</p>
     </div>
   </div>
@@ -444,6 +450,14 @@ mod tests {
         let nav = render_nav(NavActive::Home);
         assert!(nav.contains("<a href=\"/\" class=\"logo\" aria-current=\"page\">"));
         assert!(!nav.contains("nav-link-active"));
+    }
+
+    #[test]
+    fn renders_notices_footer_active() {
+        let footer = render_footer(FooterActive::Notices);
+        assert!(footer.contains("<a href=\"/notices.html\" aria-current=\"page\">Notices</a>"));
+        assert!(!footer.contains("<a href=\"/ai.html\" aria-current=\"page\">"));
+        assert!(!footer.contains("<a href=\"/gift.html\" aria-current=\"page\">"));
     }
 
     #[test]

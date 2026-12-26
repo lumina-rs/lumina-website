@@ -121,6 +121,9 @@ jobs:
       - name: Generate manual HTML and sync site chrome
         run: ./build.sh docs
 
+      - name: Generate third-party notices for deployed WASM apps
+        run: cargo run --manifest-path docgen/Cargo.toml -- --root . --notices THIRD_PARTY_NOTICES.txt
+
       - name: Download built WASM apps
         uses: actions/download-artifact@v4
         with:
@@ -131,7 +134,8 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/demo _site/widgets-app _site/builder-app _site/trace-app
-          cp *.html *.css site.js favicon.svg _site/
+          cp *.html *.css site.js favicon.svg THIRD_PARTY_NOTICES.txt _site/
+          test -s _site/THIRD_PARTY_NOTICES.txt
           cp -r assets docs _site/
           for app in demo widgets-app builder-app trace-app; do
             cp -r "_wasm-dist/wasm-dist-${app}" "_site/${app}/dist"

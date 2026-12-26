@@ -3,6 +3,7 @@ mod chrome;
 mod highlight;
 mod markdown;
 mod nav;
+mod notices;
 mod search;
 mod template;
 
@@ -15,6 +16,7 @@ use crate::anchors::validate_static_html_anchors;
 use crate::chrome::{ChromeSyncReport, sync_static_pages};
 use crate::markdown::{RenderedMarkdown, render_markdown};
 use crate::nav::{FlatPage, NavManifest};
+use crate::notices::generate_wasm_notices;
 use crate::search::{SearchIndex, build_search_entry};
 use crate::template::render_page_html;
 
@@ -22,12 +24,17 @@ struct SiteReport {
     manual_pages: usize,
     chrome: ChromeSyncReport,
     check_only: bool,
+    notices_crates: Option<usize>,
 }
 
 fn main() -> ExitCode {
     match run() {
         Ok(report) => {
-            if report.check_only {
+            if let Some(crate_count) = report.notices_crates {
+                println!(
+                    "docgen: generated third-party notices for {crate_count} WASM runtime crates"
+                );
+            } else if report.check_only {
                 println!(
                     "docgen: validated {} manual pages; verified {} static HTML pages",
                     report.manual_pages, report.chrome.pages_checked
@@ -51,6 +58,7 @@ fn run() -> Result<SiteReport, String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut root: Option<PathBuf> = None;
     let mut check_only = false;
+    let mut notices_out: Option<PathBuf> = None;
 
     let mut i = 0;
     while i < args.len() {
@@ -60,6 +68,13 @@ fn run() -> Result<SiteReport, String> {
                     .get(i + 1)
                     .ok_or_else(|| "--root requires a directory path".to_string())?;
                 root = Some(PathBuf::from(val));
+                i += 2;
+            }
+            "--notices" => {
+                let val = args
+                    .get(i + 1)
+                    .ok_or_else(|| "--notices requires an output file path".to_string())?;
+                notices_out = Some(PathBuf::from(val));
                 i += 2;
             }
             "--check" => {
@@ -74,6 +89,16 @@ fn run() -> Result<SiteReport, String> {
         Some(r) => r,
         None => default_site_root()?,
     };
+
+    if let Some(out_path) = notices_out {
+        let count = generate_wasm_notices(&site_root, &out_path)?;
+        return Ok(SiteReport {
+            manual_pages: 0,
+            chrome: ChromeSyncReport::default(),
+            check_only: false,
+            notices_crates: Some(count),
+        });
+    }
 
     generate_site(&site_root, check_only)
 }
@@ -140,6 +165,7 @@ fn generate_site(site_root: &Path, check_only: bool) -> Result<SiteReport, Strin
             manual_pages: pages.len(),
             chrome,
             check_only: true,
+            notices_crates: None,
         });
     }
 
@@ -191,6 +217,7 @@ fn generate_site(site_root: &Path, check_only: bool) -> Result<SiteReport, Strin
         manual_pages: pages.len(),
         chrome,
         check_only: false,
+        notices_crates: None,
     })
 }
 

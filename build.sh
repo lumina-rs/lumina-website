@@ -7,8 +7,9 @@
 #   cargo install trunk                        # (for WASM targets)
 #
 # Usage:
-#   ./build.sh          # build docs + demo + full builder WASM apps
+#   ./build.sh          # build docs + notices + demo + full builder WASM apps
 #   ./build.sh docs     # build only the Markdown documentation (fast)
+#   ./build.sh notices  # regenerate THIRD_PARTY_NOTICES.txt from WASM lockfiles
 #   ./build.sh serve    # build everything, then start dev server on :8888
 
 set -euo pipefail
@@ -16,12 +17,21 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
+if [ "${1:-}" = "notices" ]; then
+    echo "==> Generating THIRD_PARTY_NOTICES.txt from WASM app lockfiles..."
+    cargo run --quiet --manifest-path docgen/Cargo.toml -- --root "$SCRIPT_DIR" --notices "$SCRIPT_DIR/THIRD_PARTY_NOTICES.txt"
+    exit 0
+fi
+
 echo "==> Generating Builder manual HTML from docs-src/ and syncing site chrome..."
 cargo run --quiet --manifest-path docgen/Cargo.toml -- --root "$SCRIPT_DIR"
 
 if [ "${1:-}" = "docs" ]; then
     exit 0
 fi
+
+echo "==> Generating THIRD_PARTY_NOTICES.txt from WASM app lockfiles..."
+cargo run --quiet --manifest-path docgen/Cargo.toml -- --root "$SCRIPT_DIR" --notices "$SCRIPT_DIR/THIRD_PARTY_NOTICES.txt"
 
 echo "==> Building WASM widget gallery demo (release)..."
 cd demo
