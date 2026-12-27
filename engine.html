@@ -337,6 +337,10 @@
         <strong>Smooth live window resize</strong>
         <p>Native window resize events render synchronously inside the resize pass, paired with transactional Core Animation presentation on macOS (isolated in <code>lumina-macos-shell</code> while keeping <code>lumina-engine</code> <code>unsafe_code = "forbid"</code>) so dragging window edges stays crisp without trailing-frame jitter.</p>
       </div>
+      <div class="arch-detail">
+        <strong>3D perspective layers (<code>preserve-3d</code>)</strong>
+        <p>Compose nested 3D transforms with <code>Style::preserve_3d</code>, <code>translate_z</code>, and <code>BackfaceVisibility::Hidden</code>: exact Newell plane-side depth sorting, perspective-projected text across all five text shaders, and inverse-homography backdrop blur so tilted frosted-glass cards and labels stay aligned on their 3D planes.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -423,7 +427,7 @@
   <div class="section-inner">
     <h2>Runnable examples <a class="heading-anchor" href="#examples" aria-label="Link to Runnable examples">#</a></h2>
     <p class="section-lead">
-      The <code>lumina</code> repository includes 40 runnable examples covering materials, optical
+      The <code>lumina</code> repository includes 42 runnable examples covering materials, optical
       effects, text, accessibility, and performance. Clone the repo and run any of them&nbsp;locally.
     </p>
 
@@ -460,6 +464,10 @@
           <div class="example-item">
             <code>vector_paths_demo</code>
             <span>Holed EvenOdd/NonZero curves, dashed Bézier strokes, clip-path: path(), curved glass, and live morphing</span>
+          </div>
+          <div class="example-item">
+            <code>perspective_3d_demo</code>
+            <span>Nested <code>preserve-3d</code> depth-sorted layers, projected text, tilted frosted glass, and double-sided flip cards</span>
           </div>
           <div class="example-item">
             <code>high_refresh_demo</code>
