@@ -75,8 +75,17 @@ Not every screen replaces the entire window. Any screen can be configured in the
 | **Sheet** | Bottom sheet sliding up, configurable with `SheetDetent` sizing. | `true` |
 | **Drawer** | Side panel sliding in from a logical edge (`Leading`, `Trailing`, `Top`, or `Bottom`) with configurable width/height. | `true` |
 | **Fullscreen** | Full-viewport overlay with a translucent backdrop. | `false` |
+| **Window** | Secondary native desktop OS window (`lumina_ui::WindowSpec` / `WindowManager`) with configurable title, launch behavior, multi-instance flag, resizability, titlebar decorations, transparency, and min/max bounds. | — |
 
 Wire a widget event to **Present Overlay** (`EventAction::PresentOverlay`) to open an overlay screen (optionally overriding the screen's default presentation style), and wire close buttons inside the overlay to **Dismiss Overlay** (`EventAction::DismissOverlay`). You can override whether tapping outside dismisses the overlay via `dismiss_on_backdrop`.
+
+## Secondary desktop windows & Close Behavior
+
+Desktop apps with floating tool palettes, inspectors, or tear-off editors can set any non-start screen's presentation to **Window** (`ScreenPresentation::Window`) in the Screen Inspector:
+
+- **Window properties:** Configure **Window Title** (defaults to the screen name), **Open on Launch** (spawns automatically at app startup via `.with_window(...)`), **Allow Multiple Copies** (opens a fresh instance on each trigger instead of focusing the existing window), **Resizable**, **Show Titlebar**, **Transparent Background**, and optional **Minimum Size** / **Maximum Size** constraints.
+- **Project Close Behavior:** In the Screen Inspector's **Project** section, choose whether **Closing main window quits app** (`ClosePolicy::ExitOnPrimaryClose`, default) or **Quit when last window closes** (`ClosePolicy::ExitWhenAllClosed`).
+- **Navigation & Flow:** Wire any button or event with **Navigate To** pointing at a **Window** screen — Flow renders a dashed **Opens window** edge, Live Preview opens a real secondary OS window on desktop (falling back to a floating preview frame on WebAssembly), and **Navigate Back** inside a secondary window closes that window. Design Lint flags unwired secondary windows with **Open on Launch** turned off (`UnreachableSecondaryWindow`) and offers a one-click **Enable Open on Launch** fix.
 
 > [!TIP]
 > Use **Overlay Screens** for custom-layout modals, slide-out filters, and inspector drawers. For simple "Are you sure? Confirm / Cancel" prompts or OK alerts, use [Confirmation Guards](./events-and-reactions.md#confirmation-guards) instead so you don't have to design a separate screen for each confirmation.

@@ -88,6 +88,14 @@ For panels and cards that need optical surfaces (frosted glass, acrylic, brushed
 
 For shaped cutouts, soft vignettes, or faded container edges, attach a raster **Texture Mask** (`NodeStyle::texture_mask`) inside the Inspector's **Visual** section on any widget or container subtree. Pick a PNG, WebP, GIF, or JPEG file (or type a project-relative path) and configure **Mask Fit** (`Fill`, `Cover`, `Contain`, `None (1:1)`), **Mask Mode** (`Alpha` or CSS Rec. 709 `Luminance`), **Invert Mask**, **Mask Blur** (`0–64 px`), and **Offset X / Y**. Masks preview live on both the Canvas and Live Preview and can be overridden per responsive size class.
 
+### 3D & Perspective layers
+
+Expand the collapsed-by-default **3D & Perspective** section in the Style Inspector to author CSS-style perspective cards, tilted panels, and layered floating badges without writing matrix math by hand:
+
+- **Container Camera:** Set **Perspective Depth** (presets `Subtle (1200)`, `Balanced (800)`, `Dramatic (400)`, or a custom distance) and **Perspective Origin** (X / Y vanishing point) on a parent container, and toggle **Keep Children in 3D** (`TransformStyle::Preserve3d`) on cards or containers whose descendants should share 3D depth space and sort back-to-front.
+- **3D Transform:** Adjust **Tilt X** (`rotation_x_deg`), **Turn Y** (`rotation_y_deg`), **Spin Z** (`rotation_z_deg`), **Depth Offset** (`translate_z`), and **Hide Back Face** (`BackfaceVisibility::Hidden`), or click **Reset 3D** to return the node to flat 2D.
+- **Live Canvas & Lint feedback:** Nodes with active 3D properties render with live GPU perspective projection on both the Canvas and Live Preview and display a compact **3D** pill on their selection outline. Design Lint flags tilted or depth-offset nodes missing an ancestor perspective camera (`Transform3dWithoutPerspective`) and 3D children flattened by a flat parent (`Nested3dFlattenedByParent`), each with a one-click fix.
+
 ## Icons browser & project Assets
 
 Two dedicated tabs in the left sidebar manage non-text media cleanly:
@@ -101,15 +109,15 @@ Any widget can carry a **Tooltip** (`TooltipConfig`) configured in the Inspector
 
 ## Design Lint
 
-Builder runs a live **Design Lint** pass (30 rules) across your screens, theme, and reactions on every edit, grouping findings into five categories:
+Builder runs a live **Design Lint** pass (33 rules) across your screens, theme, and reactions on every edit, grouping findings into five categories:
 
 | Category | What It Checks |
 |---|---|
 | **Contrast** | WCAG AA and AAA text/control contrast plus color-vision (Deuteranopia, Protanopia, Tritanopia) contrast across your active theme — and across **both** Light and Dark themes when **Follow OS** appearance is active. |
-| **Layout** | Minimum touch-target dimensions (desktop vs. touch artboards), overflow clipping, clipped shadows (`ShadowClipped`), overlapping widgets, clipped validation messages, expensive nested material stacks, and cramped geometry. |
+| **Layout** | Minimum touch-target dimensions (desktop vs. touch artboards), overflow clipping, clipped shadows (`ShadowClipped`), overlapping widgets, clipped validation messages, expensive nested material stacks, 3D transforms without ancestor perspective or flattened by a flat parent, and cramped geometry. |
 | **Readability** | Undersized text, overly long line lengths, and typography hierarchy issues. |
 | **Accessibility** | Missing accessible names, icon buttons missing tooltips, clickable containers missing semantic roles, mouse-only interactions, and keyboard focus-order backtracks. |
-| **Behavior** | Broken screen/overlay navigation targets, overlays without a dismiss path, unvalidated required inputs, orphaned reactions, inactive color-scheme toggles, duplicate or platform-conflicting shortcuts, and unguarded destructive events. |
+| **Behavior** | Broken screen/overlay navigation targets, overlays without a dismiss path, unreachable secondary desktop windows (`UnreachableSecondaryWindow`), unvalidated required inputs, orphaned reactions, inactive color-scheme toggles, duplicate or platform-conflicting shortcuts, and unguarded destructive events. |
 
 ### Where findings appear
 

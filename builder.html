@@ -128,10 +128,10 @@
         </div>
         <ul class="workspace-bullets">
           <li><strong>No mockup layer:</strong> what you arrange on the canvas is rendered by the same engine and theme tokens that ship in your app.</li>
-          <li><strong>Responsive &amp; dynamic:</strong> define Compact/Regular/Expanded overrides, Repeaters, Node States, Validation rules, and Custom Widgets.</li>
-          <li><strong>Live Design Linting &amp; Accessibility Auditing:</strong> flags WCAG AA/AAA contrast, color-blind contrast, touch-target, focus-order, role, and navigation issues with one-click fixes, a Keyboard Navigation Overlay (Shift+T), HTML/PDF/JSON reports, and a headless <code>lumina-builder audit</code> CI command.</li>
-          <li><strong>Live Preview (Cmd+P):</strong> test interactions, transitions, overlays, guards, toasts, and accessibility simulation modes (Screen Reader, Reduced Motion, High Contrast, 200% Text, and GPU Color Vision filters) inside the artboard frame.</li>
-          <li><strong>Live Connect (Runtime Inspector):</strong> attach Builder on desktop to any running desktop or browser (WASM) <code>lumina-ui</code> app (<code>--features devtools</code>) over WebSocket — dialing native apps or listening locally for browser tabs — to inspect its live widget tree, scaled layout wireframe, box model, and accessibility state, live-edit styles or text with <strong>Copy Rust</strong>, and pick elements bidirectionally with <code>F12</code>. <a href="/docs/builder/live-connect.html">Read the Live Connect guide &rarr;</a></li>
+          <li><strong>Responsive, 3D &amp; dynamic:</strong> define Compact/Regular/Expanded overrides, scoped <code>preserve-3d</code> perspective layers (with live 3D projection, <strong>3D</strong> selection badges, and lint quick-fixes), Repeaters, Node States, Validation rules, and Custom Widgets.</li>
+          <li><strong>Live Design Linting &amp; Accessibility Auditing:</strong> flags WCAG AA/AAA contrast, color-blind contrast, touch-target, 3D perspective/flattening, unreachable secondary windows, focus-order, role, and navigation issues with one-click fixes, a Keyboard Navigation Overlay (Shift+T), HTML/PDF/JSON reports, and a headless <code>lumina-builder audit</code> CI command.</li>
+          <li><strong>Live Preview (Cmd+P) &amp; Pop-Out Windows:</strong> test interactions, transitions, overlays, real secondary desktop OS windows, guards, toasts, and accessibility simulation modes inside the artboard frame — or pop Live Preview out into its own desktop window to edit the Canvas side-by-side.</li>
+          <li><strong>Live Connect (Runtime Inspector):</strong> attach Builder on desktop to any running desktop or browser (WASM) <code>lumina-ui</code> app (<code>--features devtools</code>) over WebSocket — dialing native apps or listening locally for browser tabs — with a multi-window switcher, Pop-Out desktop window mode, scaled layout wireframe, box model, accessibility state, live style/text editing with <strong>Copy Rust</strong>, and bidirectional <code>F12</code> element picking. <a href="/docs/builder/live-connect.html">Read the Live Connect guide &rarr;</a></li>
         </ul>
       </div>
       <figure class="builder-figure" style="margin-bottom: 0;">
@@ -155,7 +155,8 @@
           <p>
             See every screen card and directed transition arrow on one pannable graph. Configure
             <code>Push</code>, <code>Replace</code>, and <code>Reset</code> stack modes, pick
-            per-edge animations, design Modal/Sheet/Drawer/Fullscreen overlay screens, and preview
+            per-edge animations, design Modal/Sheet/Drawer/Fullscreen overlay screens and secondary
+            desktop <strong>Window</strong> screens (with dashed <em>Opens window</em> edges), and preview
             any transition live.
             <a href="/docs/builder/flow-and-navigation.html">Read the Flow &amp; Navigation guide &rarr;</a>
           </p>

@@ -3055,9 +3055,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-builder"
-version = "0.3.3"
+version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0880bc43316754b7f9be7f3972d59ba2df2c0001b70424ca7807518db464a02"
+checksum = "a19a11d858bc468935aecf64ce3a427eff0cd15fc972fef582bfaca771c3e7ab"
 dependencies = [
  "base64 0.22.1",
  "cargo-ship-cli",
@@ -3187,9 +3187,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-ui"
-version = "0.3.4"
+version = "0.3.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "52d690838b7a4b0e5a44a60b21324aaea0c239d70f2b5fb2bed7ab32b9a0af3a"
+checksum = "f51ad0d651e3392efccd2aaf727446425044447a8a39889a03784db2a15d8025"
 dependencies = [
  "console_error_panic_hook",
  "fixed_decimal",

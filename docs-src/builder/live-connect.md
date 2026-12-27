@@ -85,7 +85,10 @@ Open Lumina Builder on desktop and click **Connect** in the top-right toolbar, t
 
 ## 3. The 3-pane Live Connect workspace
 
-While connected, Live Connect presents three synchronized, resizable panes:
+While connected, Live Connect presents three synchronized, resizable panes plus two multi-window desktop controls in its top toolbar:
+
+- **Multi-window switcher:** Whenever the connected desktop app has more than one open OS window, a **Window Switcher** dropdown appears next to the **Inspect / Trace Scope** tabs showing each window's title, `Main` badge, and logical dimensions. Picking another window sends `SelectWindow`, switches the target app's remote inspection target, and refreshes the Live Widget Tree, Live Layout Wireframe, and Live Inspector cleanly.
+- **Pop Out / Dock Back desktop window:** Click the **Pop Out** button at the far right of the Live Connect toolbar on desktop to detach the entire Live Connect workspace (Inspect + Trace Scope) into its own OS window so you can keep it open beside your Builder Canvas or target app. Click **Dock Back** or close the detached window to return to docked mode without dropping your connection.
 
 ### Live Widget Tree (left pane)
 

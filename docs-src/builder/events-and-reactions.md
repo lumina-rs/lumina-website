@@ -80,7 +80,8 @@ Every rule accepts a custom error message, validates live inside **Live Preview*
 
 Press <kbd>Cmd+P</kbd> (<kbd>Ctrl+P</kbd>) — or click **Preview** in the toolbar or on any Flow card/edge — to replace editor chrome with an artboard-framed runtime preview:
 
-- Runs a pane-scoped `NavigationStack` with your real screen transitions (`SlidePush`, `Fade`, `None`) and overlay presentations (`Modal`, `Sheet`, `Drawer`, `Fullscreen`).
+- Runs a pane-scoped `NavigationStack` with your real screen transitions (`SlidePush`, `Fade`, `None`), overlay presentations (`Modal`, `Sheet`, `Drawer`, `Fullscreen`), and real secondary OS windows for **Window** screens on desktop (auto-launching `open_on_launch` windows and falling back to floating preview frames on WebAssembly).
+- On desktop, click the **Pop Out** icon button in the Preview toolbar to detach Live Preview into its own OS window so you can edit on the Canvas and watch Live Preview update side-by-side (click **Dock Back** or close the window to return).
 - Evaluates form validation rules, tooltips, toast reactions, and confirmation guards interactively (unbound named handlers can optionally show a fallback `"Event fired: …"` toast controlled under **Preferences → Editor**).
 - Mounts an out-of-flow **State Switcher** when the active screen or overlay contains stateful nodes — press <kbd>Alt+S</kbd> to cycle through [Node States](./repeaters-and-states.md#node-states) (`Default`, `loading`, `empty`, `error`, etc.) live without shifting the artboard.
 - Lets you test responsive overrides by resizing or switching artboard presets.
