@@ -196,9 +196,12 @@
           <div>
             <h3>SDF shape rendering <a class="heading-anchor" href="#sdf" aria-label="Link to SDF shape rendering">#</a></h3>
             <p>
-              Rounded rectangles, squircles, ellipses, stars, arbitrary-vertex polygons, and
-              analytical GPU polylines evaluated directly in the fragment shader — sharp at any
-              scale with smooth soft shadows and zero shape texture&nbsp;atlases.
+              Rounded rectangles, squircles, ellipses, stars, arbitrary-vertex polygons, analytical
+              GPU polylines, and curved GPU vector paths (<code>Shape::Path</code> / <code>VectorPath</code>:
+              multi-contour <code>NonZero</code>/<code>EvenOdd</code> fills, dashed Bézier strokes,
+              and SVG <code>d</code> parsing for <code>clip-path: path(...)</code>) evaluated
+              directly in the fragment shader — sharp at any scale with smooth soft shadows and
+              zero shape texture&nbsp;atlases.
             </p>
           </div>
           <code class="effect-api">.shape(Shape::star(5, 0.45))</code>
@@ -304,7 +307,7 @@
     <div class="arch-details">
       <div class="arch-detail">
         <strong>Instanced draw calls</strong>
-        <p>Shapes share a single unit-quad pipeline so thousands of rounded rects, ellipses, stars, and polygons batch into minimal GPU dispatches.</p>
+        <p>Shapes share a single unit-quad pipeline so thousands of rounded rects, ellipses, stars, polygons, polylines, and curved vector paths batch into minimal GPU dispatches.</p>
       </div>
       <div class="arch-detail">
         <strong>Compact GPU buffers</strong>
@@ -453,6 +456,10 @@
           <div class="example-item">
             <code>shapes_demo</code>
             <span>Ellipses, stars, hexagons, callouts, and arcs rendered via SDF</span>
+          </div>
+          <div class="example-item">
+            <code>vector_paths_demo</code>
+            <span>Holed EvenOdd/NonZero curves, dashed Bézier strokes, clip-path: path(), curved glass, and live morphing</span>
           </div>
           <div class="example-item">
             <code>high_refresh_demo</code>
