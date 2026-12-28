@@ -119,15 +119,14 @@ fn main() {
 
     #[cfg(target_arch = "wasm32")]
     {
-        panel.set_callbacks(TraceScopeCallbacks {
-            on_save_trace: Some(Rc::new(|bytes| {
+        panel.set_callbacks(TraceScopeCallbacks::build(|c| {
+            c.on_save_trace = Some(Rc::new(|bytes| {
                 trigger_browser_download("capture.lumina-trace", "application/octet-stream", bytes)
-            })),
-            on_export_json: Some(Rc::new(|json| {
+            }));
+            c.on_export_json = Some(Rc::new(|json| {
                 trigger_browser_download("lumina-trace.json", "application/json", json.as_bytes())
-            })),
-            on_select_view: None,
-        });
+            }));
+        }));
         ACTIVE_PANEL.with(|slot| {
             *slot.borrow_mut() = Some(panel.clone());
         });

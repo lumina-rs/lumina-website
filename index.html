@@ -117,7 +117,7 @@
         <div class="eco-card-role">Compositor &amp; Renderer</div>
         <h3>lumina-engine</h3>
         <p>
-          GPU compositor, SDF shapes, text shaping via <code>cosmic-text</code>, flexbox/grid
+          GPU compositor, SDF shapes, text shaping via <code>parley</code> &amp; <code>harfrust</code>, flexbox/grid
           layout via <code>taffy</code>, backdrop blur, glass materials, spring physics, and
           AccessKit integration. Imported in code as <code>use lumina::</code>.
         </p>
@@ -358,7 +358,7 @@ ThemeContext::set_current(ThemeContext::new(
       </div>
       <div class="property">
         <div class="property-title">Text shaping, IME &amp; i18n</div>
-        <p>Pure-Rust shaping via <code>cosmic-text</code> with Unicode line breaking, font fallback, rich text editing, and CJK IME composition.</p>
+        <p>Pure-Rust shaping via <code>parley</code> and <code>harfrust</code> with OpenType features, variable fonts, optical sizing, font fallback, rich text editing, and CJK IME composition.</p>
       </div>
       <div class="property">
         <div class="property-title">Spring motion &amp; zero-power idle</div>

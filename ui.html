@@ -488,7 +488,7 @@ LUMINA_TRACE_OUT=capture.lumina-trace cargo run --features trace-capture</code><
 
       <div class="code-card">
         <div class="code-card-header">Plain <code>lumina-engine</code> apps (no <code>lumina-ui</code> required)</div>
-        <pre><code><span class="cm">// Cargo.toml: lumina-devtools = { version = "0.3", default-features = false, features = ["trace-capture"] }</span>
+        <pre><code><span class="cm">// Cargo.toml: lumina-devtools = { version = "0.4", default-features = false, features = ["trace-capture"] }</span>
 <span class="kw">let</span> recorder = lumina_devtools::trace::install_flight_recorder(
     lumina_devtools::TraceRingConfig::default().with_app_name(<span class="str">"my-engine-app"</span>),
 )?;

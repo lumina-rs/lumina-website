@@ -44,15 +44,8 @@ impl Builder {
         let id = self.callsites.len() as u32;
         let name_i = self.s(name);
         let target_i = self.s(target);
-        self.callsites.push(CallsiteInfo {
-            id,
-            name: name_i,
-            target: target_i,
-            level,
-            kind,
-            file: None,
-            line: None,
-        });
+        self.callsites
+            .push(CallsiteInfo::new(id, name_i, target_i, level, kind));
         id
     }
 
@@ -235,63 +228,21 @@ pub fn build_sample_session() -> TraceSession {
     let k_metrics = b.s("card_metrics");
     let k_insp = b.s("card_inspector");
 
+    let wf = |view_id, parent_id, key, bounds| {
+        WireframeNode::new(view_id, s_role, bounds).with(|n| {
+            n.parent_id = parent_id;
+            n.key = Some(key);
+        })
+    };
     let wireframe = vec![
-        WireframeNode {
-            view_id: 1,
-            parent_id: None,
-            key: Some(k_root),
-            role: s_role,
-            bounds: [0.0, 0.0, 1280.0, 800.0],
-        },
-        WireframeNode {
-            view_id: 2,
-            parent_id: Some(1),
-            key: Some(k_sidebar),
-            role: s_role,
-            bounds: [0.0, 0.0, 240.0, 800.0],
-        },
-        WireframeNode {
-            view_id: 3,
-            parent_id: Some(1),
-            key: Some(k_main),
-            role: s_role,
-            bounds: [240.0, 0.0, 1040.0, 800.0],
-        },
-        WireframeNode {
-            view_id: 4,
-            parent_id: Some(3),
-            key: Some(k_toolbar),
-            role: s_role,
-            bounds: [240.0, 0.0, 1040.0, 48.0],
-        },
-        WireframeNode {
-            view_id: 5,
-            parent_id: Some(3),
-            key: Some(k_grid),
-            role: s_role,
-            bounds: [240.0, 48.0, 1040.0, 752.0],
-        },
-        WireframeNode {
-            view_id: 6,
-            parent_id: Some(5),
-            key: Some(k_orders),
-            role: s_role,
-            bounds: [264.0, 72.0, 320.0, 260.0],
-        },
-        WireframeNode {
-            view_id: 7,
-            parent_id: Some(5),
-            key: Some(k_metrics),
-            role: s_role,
-            bounds: [600.0, 72.0, 360.0, 260.0],
-        },
-        WireframeNode {
-            view_id: 8,
-            parent_id: Some(5),
-            key: Some(k_insp),
-            role: s_role,
-            bounds: [976.0, 72.0, 280.0, 520.0],
-        },
+        wf(1, None, k_root, [0.0, 0.0, 1280.0, 800.0]),
+        wf(2, Some(1), k_sidebar, [0.0, 0.0, 240.0, 800.0]),
+        wf(3, Some(1), k_main, [240.0, 0.0, 1040.0, 800.0]),
+        wf(4, Some(3), k_toolbar, [240.0, 0.0, 1040.0, 48.0]),
+        wf(5, Some(3), k_grid, [240.0, 48.0, 1040.0, 752.0]),
+        wf(6, Some(5), k_orders, [264.0, 72.0, 320.0, 260.0]),
+        wf(7, Some(5), k_metrics, [600.0, 72.0, 360.0, 260.0]),
+        wf(8, Some(5), k_insp, [976.0, 72.0, 280.0, 520.0]),
     ];
 
     let mut frames = Vec::with_capacity(48);
@@ -365,10 +316,7 @@ pub fn build_sample_session() -> TraceSession {
                 callsite_id: cs_ev_drag,
                 ts_us: cursor + 12,
                 message: Some(m_drag_new),
-                fields: vec![FieldEntry {
-                    name: f_view_id,
-                    value: FieldValue::ViewId(6),
-                }],
+                fields: vec![FieldEntry::new(f_view_id, FieldValue::ViewId(6))],
             });
         }
         if frame == 26 {
@@ -377,10 +325,7 @@ pub fn build_sample_session() -> TraceSession {
                 callsite_id: cs_ev_drag,
                 ts_us: cursor + 12,
                 message: Some(m_drag_enter),
-                fields: vec![FieldEntry {
-                    name: f_view_id,
-                    value: FieldValue::ViewId(7),
-                }],
+                fields: vec![FieldEntry::new(f_view_id, FieldValue::ViewId(7))],
             });
         }
         if is_spike {
@@ -389,10 +334,7 @@ pub fn build_sample_session() -> TraceSession {
                 callsite_id: cs_ev_drag,
                 ts_us: cursor + 25,
                 message: Some(m_drag_drop),
-                fields: vec![FieldEntry {
-                    name: f_view_id,
-                    value: FieldValue::ViewId(7),
-                }],
+                fields: vec![FieldEntry::new(f_view_id, FieldValue::ViewId(7))],
             });
         }
         cursor += in_dur;
@@ -438,22 +380,10 @@ pub fn build_sample_session() -> TraceSession {
                 ts_us: cursor + diff_dur,
                 message: Some(m_diff),
                 fields: vec![
-                    FieldEntry {
-                        name: f_created,
-                        value: FieldValue::U64(cr),
-                    },
-                    FieldEntry {
-                        name: f_style,
-                        value: FieldValue::U64(st),
-                    },
-                    FieldEntry {
-                        name: f_children,
-                        value: FieldValue::U64(ch),
-                    },
-                    FieldEntry {
-                        name: f_reused,
-                        value: FieldValue::U64(re),
-                    },
+                    FieldEntry::new(f_created, FieldValue::U64(cr)),
+                    FieldEntry::new(f_style, FieldValue::U64(st)),
+                    FieldEntry::new(f_children, FieldValue::U64(ch)),
+                    FieldEntry::new(f_reused, FieldValue::U64(re)),
                 ],
             });
             records.push(TraceRecord::SpanClose {
@@ -467,22 +397,10 @@ pub fn build_sample_session() -> TraceSession {
                 ts_us: cursor + 500,
                 message: Some(m_diff),
                 fields: vec![
-                    FieldEntry {
-                        name: f_created,
-                        value: FieldValue::U64(0),
-                    },
-                    FieldEntry {
-                        name: f_style,
-                        value: FieldValue::U64(1),
-                    },
-                    FieldEntry {
-                        name: f_children,
-                        value: FieldValue::U64(0),
-                    },
-                    FieldEntry {
-                        name: f_reused,
-                        value: FieldValue::U64(99),
-                    },
+                    FieldEntry::new(f_created, FieldValue::U64(0)),
+                    FieldEntry::new(f_style, FieldValue::U64(1)),
+                    FieldEntry::new(f_children, FieldValue::U64(0)),
+                    FieldEntry::new(f_reused, FieldValue::U64(99)),
                 ],
             });
         }
@@ -501,20 +419,14 @@ pub fn build_sample_session() -> TraceSession {
                 parent_id: Some(f_id),
                 callsite_id: cs_app,
                 ts_us: cursor,
-                fields: vec![FieldEntry {
-                    name: f_rows,
-                    value: FieldValue::U64(240),
-                }],
+                fields: vec![FieldEntry::new(f_rows, FieldValue::U64(240))],
             });
             records.push(TraceRecord::Event {
                 span_id: Some(app_id),
                 callsite_id: cs_ev_warn,
                 ts_us: cursor + 4_100,
                 message: Some(m_unkeyed),
-                fields: vec![FieldEntry {
-                    name: f_rows,
-                    value: FieldValue::U64(240),
-                }],
+                fields: vec![FieldEntry::new(f_rows, FieldValue::U64(240))],
             });
             cursor += app_dur;
             records.push(TraceRecord::SpanClose {
@@ -550,10 +462,7 @@ pub fn build_sample_session() -> TraceSession {
                     callsite_id: cs_ev_dmg,
                     ts_us: cursor + 200,
                     message: Some(m_dmg),
-                    fields: vec![FieldEntry {
-                        name: f_rect,
-                        value: FieldValue::Rect(rect),
-                    }],
+                    fields: vec![FieldEntry::new(f_rect, FieldValue::Rect(rect))],
                 });
             }
             records.push(TraceRecord::Event {
@@ -576,26 +485,11 @@ pub fn build_sample_session() -> TraceSession {
                 ts_us: cursor + 1_200,
                 message: Some(m_quad),
                 fields: vec![
-                    FieldEntry {
-                        name: f_instances,
-                        value: FieldValue::U64(168),
-                    },
-                    FieldEntry {
-                        name: f_batches,
-                        value: FieldValue::U64(14),
-                    },
-                    FieldEntry {
-                        name: f_has_blur,
-                        value: FieldValue::Bool(true),
-                    },
-                    FieldEntry {
-                        name: f_mat_count,
-                        value: FieldValue::U64(5),
-                    },
-                    FieldEntry {
-                        name: f_buffer,
-                        value: FieldValue::Str(s_fg),
-                    },
+                    FieldEntry::new(f_instances, FieldValue::U64(168)),
+                    FieldEntry::new(f_batches, FieldValue::U64(14)),
+                    FieldEntry::new(f_has_blur, FieldValue::Bool(true)),
+                    FieldEntry::new(f_mat_count, FieldValue::U64(5)),
+                    FieldEntry::new(f_buffer, FieldValue::Str(s_fg)),
                 ],
             });
             records.push(TraceRecord::Event {
@@ -604,14 +498,8 @@ pub fn build_sample_session() -> TraceSession {
                 ts_us: cursor + 1_600,
                 message: Some(m_text),
                 fields: vec![
-                    FieldEntry {
-                        name: f_glyphs,
-                        value: FieldValue::U64(640),
-                    },
-                    FieldEntry {
-                        name: f_pipeline,
-                        value: FieldValue::Str(s_styled),
-                    },
+                    FieldEntry::new(f_glyphs, FieldValue::U64(640)),
+                    FieldEntry::new(f_pipeline, FieldValue::Str(s_styled)),
                 ],
             });
         } else {
@@ -625,10 +513,7 @@ pub fn build_sample_session() -> TraceSession {
                 callsite_id: cs_ev_dmg,
                 ts_us: cursor + 120,
                 message: Some(m_dmg),
-                fields: vec![FieldEntry {
-                    name: f_rect,
-                    value: FieldValue::Rect(rect),
-                }],
+                fields: vec![FieldEntry::new(f_rect, FieldValue::Rect(rect))],
             });
             records.push(TraceRecord::Event {
                 span_id: Some(comp_id),
@@ -636,26 +521,11 @@ pub fn build_sample_session() -> TraceSession {
                 ts_us: cursor + 400,
                 message: Some(m_quad),
                 fields: vec![
-                    FieldEntry {
-                        name: f_instances,
-                        value: FieldValue::U64(if is_drag { 124 } else { 96 }),
-                    },
-                    FieldEntry {
-                        name: f_batches,
-                        value: FieldValue::U64(if is_drag { 4 } else { 3 }),
-                    },
-                    FieldEntry {
-                        name: f_has_blur,
-                        value: FieldValue::Bool(is_drag),
-                    },
-                    FieldEntry {
-                        name: f_mat_count,
-                        value: FieldValue::U64(2),
-                    },
-                    FieldEntry {
-                        name: f_buffer,
-                        value: FieldValue::Str(if is_drag { s_fg } else { s_bg }),
-                    },
+                    FieldEntry::new(f_instances, FieldValue::U64(if is_drag { 124 } else { 96 })),
+                    FieldEntry::new(f_batches, FieldValue::U64(if is_drag { 4 } else { 3 })),
+                    FieldEntry::new(f_has_blur, FieldValue::Bool(is_drag)),
+                    FieldEntry::new(f_mat_count, FieldValue::U64(2)),
+                    FieldEntry::new(f_buffer, FieldValue::Str(if is_drag { s_fg } else { s_bg })),
                 ],
             });
             records.push(TraceRecord::Event {
@@ -664,14 +534,8 @@ pub fn build_sample_session() -> TraceSession {
                 ts_us: cursor + 600,
                 message: Some(m_text),
                 fields: vec![
-                    FieldEntry {
-                        name: f_glyphs,
-                        value: FieldValue::U64(310),
-                    },
-                    FieldEntry {
-                        name: f_pipeline,
-                        value: FieldValue::Str(s_styled),
-                    },
+                    FieldEntry::new(f_glyphs, FieldValue::U64(310)),
+                    FieldEntry::new(f_pipeline, FieldValue::Str(s_styled)),
                 ],
             });
         }
@@ -700,18 +564,9 @@ pub fn build_sample_session() -> TraceSession {
                     ts_us: cursor,
                     message: Some(m_gpu_pass),
                     fields: vec![
-                        FieldEntry {
-                            name: f_gpu_frame,
-                            value: FieldValue::U64(prev),
-                        },
-                        FieldEntry {
-                            name: f_gpu_us,
-                            value: FieldValue::F64(us),
-                        },
-                        FieldEntry {
-                            name: f_pass,
-                            value: FieldValue::Str(pass_str),
-                        },
+                        FieldEntry::new(f_gpu_frame, FieldValue::U64(prev)),
+                        FieldEntry::new(f_gpu_us, FieldValue::F64(us)),
+                        FieldEntry::new(f_pass, FieldValue::Str(pass_str)),
                     ],
                 });
             }
@@ -721,14 +576,8 @@ pub fn build_sample_session() -> TraceSession {
                 ts_us: cursor,
                 message: Some(m_gpu_frame),
                 fields: vec![
-                    FieldEntry {
-                        name: f_gpu_frame,
-                        value: FieldValue::U64(prev),
-                    },
-                    FieldEntry {
-                        name: f_gpu_total,
-                        value: FieldValue::F64(total),
-                    },
+                    FieldEntry::new(f_gpu_frame, FieldValue::U64(prev)),
+                    FieldEntry::new(f_gpu_total, FieldValue::F64(total)),
                 ],
             });
         }
@@ -739,19 +588,13 @@ pub fn build_sample_session() -> TraceSession {
             duration_us: end_us.saturating_sub(start_us),
         });
 
-        frames.push(FrameChunk {
-            frame_number: frame,
-            start_us,
-            end_us,
-            viewport: (1280, 800),
-            dropped_before: 0,
-            records,
-            wireframe: if frame == 1 {
-                Some(wireframe.clone())
-            } else {
-                None
-            },
-        });
+        frames.push(
+            FrameChunk::new(frame, start_us, end_us, (1280, 800), records).with(|c| {
+                if frame == 1 {
+                    c.wireframe = Some(wireframe.clone());
+                }
+            }),
+        );
         clock_us = start_us + 16_667_u64.max(end_us - start_us + 200);
     }
 
@@ -761,12 +604,7 @@ pub fn build_sample_session() -> TraceSession {
     metadata.target_fps = 60.0;
     metadata.viewport = (1280, 800);
 
-    let capture = TraceCapture {
-        metadata,
-        strings: b.strings,
-        callsites: b.callsites,
-        frames,
-    };
+    let capture = TraceCapture::new(metadata, b.strings, b.callsites, frames);
     let encoded = capture.encode_bytes();
     TraceCapture::decode_bytes(&encoded)
         .unwrap_or(capture)

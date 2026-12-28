@@ -107,7 +107,7 @@
         </p>
         <div class="article-meta">
           <span>~5 min read</span>
-          <span>Rust 1.94+</span>
+          <span>Rust 1.96+</span>
           <span>macOS / Windows / Linux / WebGPU</span>
         </div>
       </div>
@@ -118,7 +118,7 @@
         <p>You need a current Rust toolchain. If you don't have one installed yet:</p>
         <pre class="code-block"><code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code></pre>
         <p>
-          Lumina requires <strong>Rust 1.94 or later</strong> and a GPU supporting Vulkan, Metal,
+          Lumina requires <strong>Rust 1.96 or later</strong> and a GPU supporting Vulkan, Metal,
           DirectX 12, or WebGPU.
         </p>
       </section>
@@ -150,10 +150,10 @@ cargo add lumina-engine --no-default-features</code></pre>
             file dialogs, or custom theme serialization as needed:
           </p>
           <pre><code># Enable opt-in Markdown widget, TOML theme serialization, file dialogs, or extra image codecs
-lumina-ui = { version = "0.3", features = ["markdown", "serde", "file-dialogs", "raster-images-extra"] }
+lumina-ui = { version = "0.4", features = ["markdown", "serde", "file-dialogs", "raster-images-extra"] }
 
 # Lean embedded profile (DRM/KMS + text)
-lumina-ui = { version = "0.3", default-features = false, features = ["embedded"] }</code></pre>
+lumina-ui = { version = "0.4", default-features = false, features = ["embedded"] }</code></pre>
         </div>
       </section>
 
@@ -505,7 +505,7 @@ lumina_ui::app(<span class="str">"Studio"</span>)
         </p>
 
         <pre class="code-block"><code><span class="kw">[dev-dependencies]</span>
-lumina-ui = { version = <span class="str">"0.3"</span>, features = [<span class="str">"test-harness"</span>] }</code></pre>
+lumina-ui = { version = <span class="str">"0.4"</span>, features = [<span class="str">"test-harness"</span>] }</code></pre>
 
         <pre class="code-block"><code><span class="kw">use</span> std::time::Duration;
 <span class="kw">use</span> lumina::Signal;
@@ -644,8 +644,8 @@ strip = <span class="str">"symbols"</span></code></pre>
         </p>
 
         <pre class="code-block"><code><span class="kw">[dependencies]</span>
-lumina = { package = <span class="str">"lumina-engine"</span>, version = <span class="str">"0.3"</span>, default-features = <span class="kw">false</span> }
-lumina-ui = { version = <span class="str">"0.3"</span>, default-features = <span class="kw">false</span>, features = [
+lumina = { package = <span class="str">"lumina-engine"</span>, version = <span class="str">"0.4"</span>, default-features = <span class="kw">false</span> }
+lumina-ui = { version = <span class="str">"0.4"</span>, default-features = <span class="kw">false</span>, features = [
   <span class="str">"a11y"</span>, <span class="str">"app-runner"</span>, <span class="str">"clipboard"</span>, <span class="str">"default-fonts"</span>, <span class="str">"overlays"</span>, <span class="str">"toast"</span>,
 ] }</code></pre>
       </section>
