@@ -341,6 +341,10 @@
         <strong>3D perspective layers (<code>preserve-3d</code>)</strong>
         <p>Compose nested 3D transforms with <code>Style::preserve_3d</code>, <code>translate_z</code>, and <code>BackfaceVisibility::Hidden</code>: exact Newell plane-side depth sorting, perspective-projected text across all five text shaders, and inverse-homography backdrop blur so tilted frosted-glass cards and labels stay aligned on their 3D planes.</p>
       </div>
+      <div class="arch-detail">
+        <strong>Pure-Rust vector PDF export (<code>pdf</code> feature)</strong>
+        <p>Walk any laid-out <code>ViewTree</code> directly on the CPU with <code>lumina::pdf</code> (<code>PdfDocument</code>, <code>export_view</code>, <code>add_paginated_view_tree</code>) to emit compressed PDF&nbsp;1.7 vector documents across desktop, mobile, headless CI, and WebAssembly — covering all seven Lumina shapes, linear/radial shadings, per-edge borders, clip regions, inline raster/SVG images, and <code>swash</code>-extracted vector glyph outlines paired with a searchable text layer.</p>
+      </div>
     </div>
   </div>
 </section>

@@ -409,6 +409,10 @@ NavigationStack::new(&amp;nav)
         <p>Opt into <code>i18n</code> or <code>fluent</code> for zero-FFI ICU4X formatting (numbers, currencies, relative time, lists, plurals), 15 non-Gregorian calendars in <code>Calendar</code> and <code>DatePicker</code>, automatic CLDR RTL directionality, Project Fluent <code>.ftl</code> bundles, and pseudolocalization. <a href="/docs/internationalization.html">Read the i18n Guide&nbsp;&rarr;</a></p>
       </div>
       <div class="property">
+        <div class="property-title">Zero-GPU vector PDF export (<code>pdf</code> feature)</div>
+        <p>Opt into <code>pdf</code> to export themed widget trees with <code>export_themed_view_to_pdf</code> or multi-page <code>PdfDocument</code>s across desktop, mobile, CI, and WebAssembly — keeping vector shapes, gradients, borders, and crisp variable-font typography selectable and resolution-independent.</p>
+      </div>
+      <div class="property">
         <div class="property-title">One scene across desktop, WebGPU &amp; experimental mobile</div>
         <p>The same widget scenes compile natively on macOS (including native screen-top menu bars with reactive <code>muda</code> diffing, unified shortcuts, and responder-chain <code>StandardCommand</code> routing via <code>AppBuilder::{menu_bar, menu_bar_style, on_command}</code>), Linux, and Windows — supporting multi-window desktop apps with shared reactive <code>Signal</code>s and per-window ambient isolation (<code>AppContext::open_window</code>, <code>WindowSpec</code>, <code>AppBuilder::{with_window, close_policy}</code>, see <code>multi_window_demo</code>), transparent &amp; borderless floating windows (<code>AppBuilder::{transparent, decorations, window_attributes}</code>, <code>drag_window()</code>), and opt-in wide-gamut Display P3 SDR swapchains (<code>AppBuilder::color_gamut(ColorGamut::DisplayP3)</code>) — and to WebAssembly/WebGPU for the browser, with experimental Android and iOS harnesses (<code>form_demo_android</code>, <code>form_demo_ios</code>) adding touch selection handles, magnifier loupes, keyboard-avoidance scrolling, and reactive safe-area insets.</p>
       </div>
