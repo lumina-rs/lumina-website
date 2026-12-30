@@ -60,16 +60,17 @@ Press <kbd>Cmd+,</kbd> (<kbd>Ctrl+,</kbd>) to open **Preferences**, organized in
 
 ### Custom keybindings (`Cmd+/`)
 
-Press <kbd>Cmd+/</kbd> (<kbd>Ctrl+/</kbd>) to open the **Keyboard Shortcuts** modal, which includes a live search filter and lets you remap any of Builder's **59** actions with live collision detection (right-click any binding to **Reset to Default** or **Unbind**). Custom bindings save to `keybindings.json` on desktop (or `lumina_builder.keybindings.v1` in web `localStorage`) and update menus, tooltips, and the View Guide popover immediately.
+Press <kbd>Cmd+/</kbd> (<kbd>Ctrl+/</kbd>) to open the **Keyboard Shortcuts** modal, which includes a live search filter and lets you remap any of Builder's **60** actions with live collision detection (right-click any binding to **Reset to Default** or **Unbind**). Custom bindings save to `keybindings.json` on desktop (or `lumina_builder.keybindings.v1` in web `localStorage`) and update menus, tooltips, the Command Palette, and the View Guide popover immediately.
 
 ## Default keyboard shortcuts
 
-On macOS, `Primary` is <kbd>Cmd</kbd>; on Linux and Windows, `Primary` is <kbd>Ctrl</kbd>. Press <kbd>Cmd+/</kbd> (<kbd>Ctrl+/</kbd>) anytime to search or remap all 59 bindings inside Builder.
+On macOS, `Primary` is <kbd>Cmd</kbd>; on Linux and Windows, `Primary` is <kbd>Ctrl</kbd>. Press <kbd>Cmd+/</kbd> (<kbd>Ctrl+/</kbd>) anytime to search or remap all 60 bindings inside Builder.
 
 ### File, Workspaces & App
 
 | Action | Default Shortcut |
 |---|---|
+| Open Command Palette | <kbd>Primary+K</kbd> |
 | Switch to Screens / Flow / Theme / Materials / Distribute | <kbd>Primary+1</kbd> … <kbd>Primary+5</kbd> |
 | New project | <kbd>Primary+N</kbd> |
 | Open project | <kbd>Primary+O</kbd> |

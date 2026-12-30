@@ -20,7 +20,9 @@ The **Screens** workspace is where you spend most of your design time. It splits
   - <kbd>Cmd+G</kbd> / <kbd>Ctrl+G</kbd> wraps selected widget(s) in a new `VStack`.
   - <kbd>Cmd+Shift+G</kbd> / <kbd>Ctrl+Shift+G</kbd> unwraps a container, promoting its children into its parent.
   - <kbd>Cmd+D</kbd> / <kbd>Ctrl+D</kbd> duplicates the selection as an adjacent sibling with fresh node IDs.
+  - <kbd>Cmd+K</kbd> / <kbd>Ctrl+K</kbd> opens the unified **Command Palette** to fuzzy-search every action, switch screens, launch a **Starter Template**, or insert any widget.
   - <kbd>Cmd+F</kbd> / <kbd>Ctrl+F</kbd> searches screens, widgets, and events across the project.
+- **Layers drag-to-reorder & reparent:** Drag any unlocked non-root row in the **Layers** tree onto a sibling to reorder in place, drop onto any container (or slotted component instance) to reparent and auto-expand it, or drag widgets straight from the **Widget Palette** onto any Layers row.
 
 ### Naming, locking, and hiding nodes
 
@@ -32,19 +34,19 @@ Every `WidgetNode` supports three organizational flags in the Layers tree and In
 
 ## Widget Palette catalog
 
-Builder ships 42 built-in widgets plus a `Repeater` preset grouped across nine categories, alongside your project's reusable components and custom widgets:
+Builder ships 46 built-in widgets plus a `Repeater` preset grouped across nine categories, alongside your project's reusable components, four curated **Starter Templates** (**File → New from Template** or the Welcome dialog), and custom widgets:
 
 | Category | Widgets |
 |---|---|
 | **Layout** | `VStack`, `HStack`, `ZStack`, `Spacer`, `Divider`, `RouteOutlet`, `ComponentSlot` |
 | **Containers** | `ScrollView`, `SplitView`, `Panel` |
-| **Input** | `Button`, `Checkbox`, `Toggle`, `RadioGroup`, `SegmentedControl`, `Slider`, `TextInput`, `TextArea`, `NumberInput`, `ColorPicker`, `DatePicker`, `Calendar`, `Select`, `Combobox` |
-| **Display** | `Label`, `Image`, `Icon`, `Tabs`, `ProgressBar`, `Badge`, `Chip` |
-| **Data** | `Table`, `TreeView`, `ListView`, `Repeater` |
+| **Input** | `Button`, `Checkbox`, `Toggle`, `RadioGroup`, `SegmentedControl` (with per-option icons & icon-only mode), `Slider`, `TextInput` (password masking, reveal toggle, clearable, leading icon, spell check), `TextArea`, `NumberInput`, `ColorPicker`, `DatePicker`, `Calendar`, `Select`, `Combobox` |
+| **Display** | `Label`, `Image`, `Icon`, `Tabs`, `ProgressBar` (determinate & indeterminate), `Badge`, `Chip` |
+| **Data** | `Table` (striped rows, sortable & resizable columns), `TreeView`, `ListView`, `Repeater` |
 | **Compound** | `RichLabel`, `IconButton`, `Menu` |
 | **Navigation** | `Breadcrumb`, `MenuBar` |
 | **Chrome** | `Toolbar`, `StatusBar` |
-| **Feedback** | `Spinner` |
+| **Feedback** | `Spinner`, `Alert`, `EmptyState`, `ErrorState`, `Skeleton` |
 | **Custom** | Manifested widgets from `<project>/widgets/*.json` and manifest-less Slots ([Custom Widgets & Slots](./custom-widgets.md)) |
 
 > [!NOTE]
