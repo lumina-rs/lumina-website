@@ -2083,9 +2083,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-engine"
-version = "0.4.1"
+version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2f3ea42646fe0ef7725dc29700717a67eae276f350d2c150842fba6f1575cdc4"
+checksum = "b2e60681f652cb79170f7710ac513f1bddae4419b3fb13db2fe564ae5db8198d"
 dependencies = [
  "accesskit",
  "accesskit_winit",
