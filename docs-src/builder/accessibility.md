@@ -85,7 +85,7 @@ Open the full **Accessibility Audit Report** modal from **View → Accessibility
 
 - **WCAG AA / AAA toggle:** Switch conformance target live and see pass/warning/fail counts and overall pass-rate update immediately.
 - **Failure-first review:** Filter by status (`All`, `Failures`, `Warnings`, `Passed`) or category (`Contrast`, `Color Vision`, `Screen Reader`, `Keyboard`, `Touch Target`, `Motion`). Click **Show me** on any row to close the modal, switch to that screen, and select the offending widget on the canvas.
-- **Export reports:** Save a standalone **HTML5** report, export a **PDF** document (zero external dependencies), or **Copy JSON** for archiving or diffing as a CI baseline.
+- **Export reports:** Save a standalone **HTML5** report, export a compressed vector **PDF 1.7** document (powered by `lumina::pdf` with full Unicode and searchable text, available on both desktop and WebAssembly), or **Copy JSON** for archiving or diffing as a CI baseline.
 
 ## Headless CI auditing (`lumina-builder audit`)
 

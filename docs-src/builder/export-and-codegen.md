@@ -132,3 +132,24 @@ Then drive your exported UI through real layout, hit-testing, AccessKit queries,
 ## Graduating to hand-written Rust
 
 Every line in `src/ui.rs` is formatted with `rustfmt`-clean, idiomatic `lumina-ui` Rust — no macros, no hidden DSL, and no binary runtime assets. If a screen eventually outgrows visual editing, you can stop re-exporting and maintain the crate directly as a normal Rust project with zero lock-in.
+
+## Vector PDF prototype decks (`File → Export Vector PDF…` & CLI)
+
+Share static design reviews or archive screen decks without screenshots or a GPU using **File → Export Vector PDF…** (`⌥⌘E` on macOS, `Ctrl+Alt+E` on Linux/Windows):
+
+- **Scope:** Export **All Screens** as a multi-page vector PDF 1.7 deck or **Current Screen** only.
+- **Page sizing:** Choose **Artboard Size (1:1)** for exact slide dimensions, or **US Letter** / **A4** (portrait or **Landscape**) with Fit-to-Page scaling.
+- **Headers & appearance:** Optionally add a vector screen-title header & page-number footer, and toggle **Light** vs **Dark** appearance on adaptive themes.
+- **Desktop & Browser:** Saves via the native file dialog on desktop and triggers an instant browser PDF download in the WebAssembly web app — preserving exact vector paths, linear/radial gradients, inline images/SVGs, variable font glyph outlines, and searchable text.
+
+For headless CI or automated design-review pipelines, run the zero-GPU CLI subcommand:
+
+```bash
+lumina-builder export-pdf path/to/app.lumina \
+  --output target/prototype-deck.pdf \
+  --page letter \
+  --landscape \
+  --headers
+```
+
+Pass `--screen <name>` to export a single screen, `--page auto` *(default)* for 1:1 artboard sizing, or `--dark` for the Dark theme pole.
