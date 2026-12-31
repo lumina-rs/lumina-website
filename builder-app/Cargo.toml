@@ -10,7 +10,7 @@ publish = false
 [workspace]
 
 [dependencies]
-lumina-builder = "0.4.2"
+lumina-builder = "0.4.3"
 
 [profile.release]
 opt-level = "s"
