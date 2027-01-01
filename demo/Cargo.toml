@@ -10,7 +10,7 @@ publish = false
 [workspace]
 
 [dependencies]
-lumina-ui = { version = "0.4.3", default-features = false, features = [
+lumina-ui = { version = "0.4.4", default-features = false, features = [
     "app-runner",
     "overlays",
     "a11y",

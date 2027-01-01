@@ -2178,9 +2178,9 @@ dependencies = [
 
 [[package]]
 name = "lumina-ui"
-version = "0.4.3"
+version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43f193dc16670c6659865198bacfe7a694e9535fa5fbed06e14ce496389d0293"
+checksum = "7c573e302dce7a037aeab35d3a2b21e3137eb046645cc6a4eb1dfa8ee1350ce1"
 dependencies = [
  "console_error_panic_hook",
  "lumina-devtools",
